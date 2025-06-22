@@ -69,7 +69,11 @@ class User extends Authenticatable
 
     public function informations(): HasMany
     {
-        return $this->hasMany(Information::class);
+        return $this->hasMany(Information::class)->orderBy('created_at', 'desc');
+    }
+    public function information()
+    {
+        return $this->hasOne(Information::class)->latestOfMany();
     }
 
     public function notifications(): HasMany
@@ -80,5 +84,15 @@ class User extends Authenticatable
     public function point(): HasOne
     {
         return $this->hasOne(Point::class);
+    }
+    public function scopeSearch($query, $value)
+    {
+        return $query->where('name', 'like', "%{$value}%")
+            ->orWhere('email', 'like', "%{$value}%")
+            ->orWhere('phone', 'like', "%{$value}%");
+    }
+    public function scopeRole($query, $value)
+    {
+        return $query->roles->where('name', $value);
     }
 }

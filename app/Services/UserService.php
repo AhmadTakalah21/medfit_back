@@ -3,6 +3,9 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
+use Spatie\QueryBuilder\AllowedFilter;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class UserService
 {
@@ -11,7 +14,19 @@ class UserService
         $users = User::withoutRole('admin')->latest()->paginate($num);
         return $users;
     }
-
+    public function getUsers($filters, $request)
+    {
+        $cacheKey = 'admin.users_' . md5(json_encode($filters) . $request->per_page);
+        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
+            return QueryBuilder::for(User::class)
+                ->allowedFilters([
+                    AllowedFilter::scope('role'),
+                    AllowedFilter::exact('status'),
+                    AllowedFilter::scope('search'),
+                ])
+                ->paginate($request->per_page);
+        });
+    }
     public function create($data)
     {
         $user = User::create($data);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserStatusEnum;
 use App\Models\Level;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -17,10 +18,13 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->string('phone');
-            $table->boolean('is_active');
-            $table->string('fcm_token');
-            $table->foreignIdFor(Level::class)->nullable()->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+            $table->string('phone')->nullable()->unique()->index();
+            $table->enum('gender', ['male', 'female'])->nullable();
+            $table->dateTime('birthday')->nullable();
+            $table->boolean('is_active')->default(1);
+            $table->string('fcm_token')->nullable();
+            $table->foreignId('level_id')->nullable()->constrained('levels')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->string('status')->default(UserStatusEnum::NONE->value)->index();
             $table->rememberToken();
             $table->timestamps();
         });

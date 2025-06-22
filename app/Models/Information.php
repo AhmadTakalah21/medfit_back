@@ -17,6 +17,12 @@ class Information extends Model
         'length',
         'chronic_diseases',
         'level_id',
+        'waist_circumference',
+        'chest',
+        'shoulder',
+        'thigh_circumference',
+        'forearm_circumference',
+        'user_id',
     ];
 
     public function user(): BelongsTo

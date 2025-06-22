@@ -2,56 +2,108 @@
 
 namespace App\Traits;
 
+use Illuminate\Http\Client\ResponseSequence;
+use Illuminate\Http\Resources\Json\JsonResource;
+
 trait ResponseTrait
 {
-    public function paginateSuccessResponse($data,$message,$code)
+
+    public function authSuccessResponse($message, $token, $data = null, $code = 200)
     {
-        $meta = [
-            'total' => $data->total(),
-            'count' => $data->count(),
-            'per_page' => $data->perPage(),
-            'current_page' => $data->currentPage(),
-            'total_pages' => $data->lastPage(),
+        // $data = array_merge($data->toArray(), ['token' => $token]);
+        return response()->json([
+            'status' => true,
+            // 'res_code' => $res_code,
+            'message' => $message,
+            'data' => array_merge($data->resolve(), ['token' => $token])
+        ], $code);
+    }
+    public function authSuccessResponseAdmin($message, $token, $data = null, $code = 200)
+    {
+        // $data = array_merge($data->toArray(), ['token' => $token]);
+        return response()->json([
+            'status' => true,
+            'message' => $message,
+            'data' => array_merge($data->toArray(), ['token' => $token])
+        ], $code);
+    }
+    public function paginateSuccessResponse($message, $data, $code = 200)
+    {
+        return response()->json([
+            'message' => $message,
+            'status' => true,
+            'data' =>  $data->items(),
+            'meta' => [
+                'total' => $data->total(),
+                'count' => $data->count(),
+                'per_page' => $data->perPage(),
+                'current_page' => $data->currentPage(),
+                'total_pages' => $data->lastPage(),
+            ],
+        ]);
+    }
+    public function dataSuccessResponse($message, $data,  $res_code = null, $code = 200)
+    {
+
+        return response()->json([
+            'status' => true,
+            'res_code' => $res_code,
+            'message' => $message,
+            'data' => $data,
+        ], $code);
+    }
+
+    public function noDataResponse($code = 204)
+    {
+        return response()->json([
+            'status' => true,
+        ], $code);
+    }
+    public function notFoundResponse($error_number, $message = 'not found', $code = 404)
+    {
+        return response()->json([
+            'message' => $message,
+            'status' => false,
+            'error_number' => $error_number
+        ], $code);
+    }
+    public function successResponse($message, $res_code = '', $code = 200)
+    {
+
+        return response()->json([
+            'status' => true,
+            'message' => $message,
+            'res_code' => $res_code,
+        ], $code);
+    }
+
+
+
+    public function errorResponse($message, $error_number = '', $code = 500)
+    {
+        return response()->json([
+            'status' => false,
+            'message' => $message,
+            'err-number' => $error_number
+        ], $code);
+    }
+
+
+    public function Response($status, $message, $token, $data, $code)
+    {
+
+        $response = [
+            'status' => $status,
+            'message' => $message,
+            '$code' => $code
         ];
-        return response()->json(['status' => true,'data' => $data,'meta' => $meta,'message' => $message],$code);
-    }
+        if ($data != null) {
+            $response['data'] = $data;
+        }
+        if ($token != null) {
+            $response['token'] = $token;
+        }
 
-    public function paginateErrorResponse($data,$message,$code)
-    {
-        $meta = [
-            'total' => $data->total(),
-            'count' => $data->count(),
-            'per_page' => $data->perPage(),
-            'current_page' => $data->currentPage(),
-            'total_pages' => $data->lastPage(),
-        ];
-        return response()->json(['status' => false,'data' => $data,'meta' => $meta,'message' => $message],$code);
-    }
-
-    public function successResponse($data,$message,$code)
-    {
-        $meta = [
-            'total' => 0,
-            'count' => 0,
-            'per_page' => 0,
-            'current_page' => 0,
-            'total_pages' => 0,
-        ];
-        return response()->json(['status' => true,'data' => $data,'meta' => $meta,'message' => $message],$code);
-    }
-
-    public function errorResponse($data,$message,$code)
-    {
-        return response()->json(['status' => false,'data' => $data,'message' => $message],$code);
-    }
-
-    public function messageSuccessResponse($message,$code)
-    {
-        return response()->json(['status' => true,'message' => $message],$code);
-    }
-
-    public function messageErrorResponse($message,$code = 400)
-    {
-        return response()->json(['status' => false,'message' => $message],$code);
+        return response()->json($response, $code);
     }
 }

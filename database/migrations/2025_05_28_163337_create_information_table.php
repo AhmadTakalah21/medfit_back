@@ -18,8 +18,16 @@ return new class extends Migration
             $table->integer('weight');
             $table->integer('length');
             $table->text('chronic_diseases')->nullable();
-            $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+
+            $table->float('waist_circumference', 5)->nullable(); // محيط الخصر
+            $table->float('chest', 5)->nullable();               // الصدر
+            $table->float('shoulder', 5)->nullable();            // الأكتاف
+            $table->float('thigh_circumference', 5)->nullable(); // محيط الفخذ
+            $table->float('forearm_circumference', 5)->nullable(); // محيط الزند
+
+            $table->foreignId('user_id')->index()->constrained('users')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamps();
+            $table->index('created_at');
         });
     }
 

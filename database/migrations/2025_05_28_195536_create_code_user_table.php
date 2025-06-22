@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\CodeUserStatusEnum;
 use App\Models\Code;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
@@ -15,9 +16,11 @@ return new class extends Migration
     {
         Schema::create('code_user', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->foreignIdFor(Code::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            
+            $table->foreignId('user_id')->index()->constrained('users')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('code_id')->index()->constrained('codes')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->string('status')->default(CodeUserStatusEnum::ACTIVE->value)->index();
+
+            $table->unique(['user_id', 'code_id']);
             $table->timestamps();
         });
     }

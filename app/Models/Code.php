@@ -13,5 +13,21 @@ class Code extends Model
     protected $fillable = [
         'code',
         'department_id',
+        'status',
+        'start_date',
+        'end_date'
     ];
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
+    }
+    public function users()
+    {
+        return $this->belongsToMany(User::class)->withTimestamps()->withPivot('status');
+    }
+    public function scopeSearch($query, $value)
+    {
+        return $query->where('code', 'like', "%{$value}%")
+            ->orWhere('status', 'like', "%{$value}%");
+    }
 }

@@ -11,18 +11,16 @@ use Illuminate\Http\Request;
 
 class AdvertisementController extends Controller
 {
-        public function __construct(private AdvertisementService $advertisementService)
-    {
-    }
+    public function __construct(private AdvertisementService $advertisementService) {}
 
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $advertisements = $this->advertisementService->showAll(request()->input('per_page',20));
+        $advertisements = $this->advertisementService->showAll(request()->input('per_page', 20));
         $data = AdvertisementResource::collection($advertisements);
-        return $this->successResponse($data,'found Successfully',200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -33,7 +31,7 @@ class AdvertisementController extends Controller
         $data = $request->validated();
         $item = $this->advertisementService->create($data);
         $data = AdvertisementResource::make($item);
-        return $this->successResponse($data,"Successfully",200);
+        return $this->dataSuccessResponse(__('messages.created'), $data);
     }
 
     /**
@@ -43,7 +41,7 @@ class AdvertisementController extends Controller
     {
         $user = $this->advertisementService->show($id);
         $data = AdvertisementResource::make($user);
-        return $this->successResponse($data,"Found Successfully",200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -52,9 +50,9 @@ class AdvertisementController extends Controller
     public function update(UpdateAdvertisementRequest $request, string $id)
     {
         $data = $request->validated();
-        $user = $this->advertisementService->update($id,$data);
+        $user = $this->advertisementService->update($id, $data);
         $data = AdvertisementResource::make($user);
-        return $this->successResponse($data,"Updated Successfully",200);
+        return $this->dataSuccessResponse(__('messages.updated'), $data);
     }
 
     /**
@@ -63,8 +61,8 @@ class AdvertisementController extends Controller
     public function destroy(string $id)
     {
         $delete = $this->advertisementService->destroy($id);
-        if($delete == 0)
-            return $this->messageErrorResponse("An error occurred in the operation",400);
-        return $this->messageSuccessResponse("Deleted Successfully",200);
+        if ($delete == 0)
+            return $this->errorResponse(__('messages.general_error'), '', 400);
+        return $this->successResponse(__('messages.deleted'));
     }
 }

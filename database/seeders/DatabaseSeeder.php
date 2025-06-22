@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Code;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -16,9 +17,15 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        $this->call(RoleSeeder::class);
+        $this->call(
+            [
+                RoleSeeder::class,
+                DepartmentSeeder::class,
+                CodeSeeder::class
+            ]
+        );
 
-        $admin = User::factory()->create([
+        $admin = User::create([
             'name' => 'admin',
             'email' => 'admin@example.com',
             'password' => Hash::make('password'),
@@ -27,6 +34,5 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $admin->assignRole(['admin']);
-
     }
 }

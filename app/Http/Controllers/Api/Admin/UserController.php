@@ -7,6 +7,7 @@ use App\Http\Requests\User\StoreUserRequest as UserStoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Resources\UserResource;
 use App\Services\UserService;
+use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
@@ -19,7 +20,7 @@ class UserController extends Controller
     {
         $users = $this->userService->all(request()->input('per_page', 20));
         $data = UserResource::collection($users);
-        return $this->successResponse($data, 'found Successfully', 200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -30,7 +31,7 @@ class UserController extends Controller
         $data = $request->validated();
         $admin = $this->userService->create($data);
         $data = UserResource::make($admin);
-        return $this->successResponse($data, "Successfully", 200);
+        return $this->dataSuccessResponse(__('messages.created'), $data);
     }
 
     /**
@@ -40,7 +41,7 @@ class UserController extends Controller
     {
         $user = $this->userService->show($id);
         $data = UserResource::make($user);
-        return $this->successResponse($data, "Found Successfully", 200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -51,7 +52,7 @@ class UserController extends Controller
         $data = $request->validated();
         $user = $this->userService->update($id, $data);
         $data = UserResource::make($user);
-        return $this->successResponse($data, "Updated Successfully", 200);
+        return $this->dataSuccessResponse(__('messages.updated'), $data);
     }
 
     /**
@@ -61,7 +62,16 @@ class UserController extends Controller
     {
         $delete = $this->userService->destroy($id);
         if ($delete == 0)
-            return $this->messageErrorResponse("An error occurred in the operation", 400);
-        return $this->messageSuccessResponse("Deleted Successfully", 200);
+            return $this->errorResponse(__('messages.general_error'), '', 400);
+        return $this->successResponse(__('messages.deleted'));
+    }
+    public function indexUser(Request $request)
+    {
+        $request->merge(['filter.role' => 'user']);
+
+        return $this->paginateSuccessResponse(
+            __('messages.done'),
+            UserResource::collection($this->userService->getUsers($request->filter, $request))
+        );
     }
 }

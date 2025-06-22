@@ -11,5 +11,5 @@ class DepartmentTranslation extends Model
     use HasFactory;
 
     public $timestamps = false;
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'locale', 'department_id'];
 }

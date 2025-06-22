@@ -2,15 +2,17 @@
 
 namespace App\Models;
 
+use App\Traits\HasTranslation;
 use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 use Astrotomic\Translatable\Translatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Department extends Model implements TranslatableContract
+class Department extends Model
 {
     /** @use HasFactory<\Database\Factories\DepartmentFactory> */
-    use HasFactory, Translatable;
+    use HasFactory, HasTranslation;
 
-    public $translatedAttributes = ['name'];
+    protected $fillable = ['is_active'];
+    public $timestamps = false;
 }

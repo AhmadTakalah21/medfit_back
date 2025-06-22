@@ -14,10 +14,13 @@ class CodeResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $data = [
+        return [
+            'id' => $this->id,
             'code' => $this->code,
-            'department_id' => $this->department_id,
+            'start_date' => $this->start_date,
+            'end_date' => $this->end_date,
+            'status' => $this->status,
+            'department' => new DepartmentResource($this->department),
         ];
-        return $data;
     }
 }

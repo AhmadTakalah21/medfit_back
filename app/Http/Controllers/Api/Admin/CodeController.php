@@ -11,18 +11,16 @@ use Illuminate\Http\Request;
 
 class CodeController extends Controller
 {
-    public function __construct(private CodeService $codeService)
-    {
-    }
+    public function __construct(private CodeService $codeService) {}
 
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $items = $this->codeService->all(request()->input('per_page',20));
+        $items = $this->codeService->all($request->filter, $request);
         $data = CodeResource::collection($items);
-        return $this->paginateSuccessResponse($data,'found Successfully',200);
+        return $this->paginateSuccessResponse(__('messages.done'), $data, 200);
     }
 
     /**
@@ -33,7 +31,7 @@ class CodeController extends Controller
         $data = $request->validated();
         $item = $this->codeService->create($data);
         $data = CodeResource::make($item);
-        return $this->successResponse($data,"Successfully",200);
+        return $this->successResponse($data, "Successfully", 200);
     }
 
     /**
@@ -43,7 +41,7 @@ class CodeController extends Controller
     {
         $user = $this->codeService->show($id);
         $data = CodeResource::make($user);
-        return $this->successResponse($data,"Found Successfully",200);
+        return $this->successResponse($data, "Found Successfully", 200);
     }
 
     /**
@@ -52,9 +50,9 @@ class CodeController extends Controller
     public function update(UpdateCodeRequest $request, string $id)
     {
         $data = $request->validated();
-        $user = $this->codeService->update($id,$data);
+        $user = $this->codeService->update($id, $data);
         $data = CodeResource::make($user);
-        return $this->successResponse($data,"Updated Successfully",200);
+        return $this->successResponse($data, "Updated Successfully", 200);
     }
 
     /**
@@ -63,8 +61,8 @@ class CodeController extends Controller
     public function destroy(string $id)
     {
         $delete = $this->codeService->destroy($id);
-        if($delete == 0)
-            return $this->messageErrorResponse("An error occurred in the operation",400);
-        return $this->messageSuccessResponse("Deleted Successfully",200);
+        if ($delete == 0)
+            return $this->messageErrorResponse("An error occurred in the operation", 400);
+        return $this->messageSuccessResponse("Deleted Successfully", 200);
     }
 }

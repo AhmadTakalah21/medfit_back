@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Traits\ResponseTrait;
+use Exception;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 
@@ -19,13 +21,11 @@ class AuthService
 
     public function login($user, $data)
     {
-        if($user && Hash::check($data['password'], $user->password))
-        {
+        if ($user && Hash::check($data['password'], $user->password)) {
             $tokenResult = $user->createToken('auth_token');
             $token = $tokenResult->plainTextToken;
             $fcmToken = $data['fcm_token'] ?? null;
-            if($fcmToken != null)
-            {
+            if ($fcmToken != null) {
                 $user->update([
                     'fcm_token' => $data['fcm_token'],
                 ]);
@@ -33,8 +33,7 @@ class AuthService
             $user['token'] = $token;
             return $user;
         }
-        return $this->messageErrorResponse('Login failed',400);
-
+        throw new AuthenticationException();
     }
 
     public function register($data)
@@ -45,7 +44,7 @@ class AuthService
 
     public function roles()
     {
-        $roles = Role::where('name', '!=','admin')->get();
+        $roles = Role::where('name', '!=', 'admin')->get();
         return $roles;
     }
 }
