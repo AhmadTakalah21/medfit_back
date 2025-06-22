@@ -25,4 +25,6 @@ return [
     'too_many_requests' => 'Too many requests. Please slow down.',
     'unexpected_error' => 'An unexpected error occurred. Please try again later.',
 
+
+    'user_invalid' => 'Your account is inactive, either the subscription has expired or it needs to be activated by the administrator, you should contact customer support.',
 ];

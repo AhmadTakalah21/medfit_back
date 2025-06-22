@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\UserStatusEnum;
 use App\Models\User;
 use App\Traits\ResponseTrait;
 use Exception;
@@ -22,6 +23,14 @@ class AuthService
     public function login($user, $data)
     {
         if ($user && Hash::check($data['password'], $user->password)) {
+            if (
+                $user->roles->pluck('name')->implode(', ') == 'user' &&
+                $user->status == UserStatusEnum::EXPIRED->value ||
+                $user->status == UserStatusEnum::PENDING->value ||
+                $user->status == UserStatusEnum::INACTIVE->value
+            ) {
+                throw new Exception(__('exception.user_invalid'));
+            }
             $tokenResult = $user->createToken('auth_token');
             $token = $tokenResult->plainTextToken;
             $fcmToken = $data['fcm_token'] ?? null;
