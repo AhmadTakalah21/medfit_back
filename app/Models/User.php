@@ -91,8 +91,10 @@ class User extends Authenticatable
             ->orWhere('email', 'like', "%{$value}%")
             ->orWhere('phone', 'like', "%{$value}%");
     }
-    public function scopeRole($query, $value)
+    public function scopeRole($query, $role)
     {
-        return $query->roles->where('name', $value);
+        return $query->whereHas('roles', function ($q) use ($role) {
+            $q->where('name', $role);
+        });
     }
 }

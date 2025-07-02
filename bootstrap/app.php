@@ -32,7 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
 
         $exceptions->render(function (Throwable $exception, Request $request) {
-            // return response($exception->getMessage());
+            return response()->json(['message' => $exception->getMessage()]);
 
             if ($request->is('api/*')) {
                 if ($exception instanceof NotFoundHttpException) {
