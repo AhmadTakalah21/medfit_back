@@ -22,12 +22,13 @@ class AuthService
 
     public function login($user, $data)
     {
+
         if ($user && Hash::check($data['password'], $user->password)) {
             if (
                 $user->roles->pluck('name')->implode(', ') == 'user' &&
-                $user->status == UserStatusEnum::EXPIRED->value ||
-                $user->status == UserStatusEnum::PENDING->value ||
-                $user->status == UserStatusEnum::INACTIVE->value
+                ($user->status == UserStatusEnum::EXPIRED->value ||
+                    $user->status == UserStatusEnum::PENDING->value ||
+                    $user->status == UserStatusEnum::INACTIVE->value)
             ) {
                 throw new Exception(__('exception.user_invalid'));
             }
