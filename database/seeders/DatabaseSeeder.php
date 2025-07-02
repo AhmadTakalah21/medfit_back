@@ -21,18 +21,46 @@ class DatabaseSeeder extends Seeder
             [
                 RoleSeeder::class,
                 DepartmentSeeder::class,
-                CodeSeeder::class
+                CodeSeeder::class,
+                SubscriptionSeeder::class
             ]
         );
 
         $admin = User::create([
             'name' => 'admin',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('password'),
+            'email' => 'admin@gmail.com',
+            'password' => 'password',
             'phone' => '0999999999',
             'is_active' => 1,
         ]);
 
+        $dietitian = User::create([
+            'name' => 'dietitian',
+            'email' => 'dietitian@gmail.com',
+            'password' =>'password',
+            'phone' => '0999999997',
+            'is_active' => 1,
+        ]);
+
+        $coach = User::create([
+            'name' => 'coach',
+            'email' => 'coach@gmail.com',
+            'password' => 'password',
+            'phone' => '0999999996',
+            'is_active' => 1,
+        ]);
+
+        $user = User::create([
+            'name' => 'user',
+            'email' => 'user@gmail.com',
+            'password' => 'password',
+            'phone' => '0999999998',
+            'is_active' => 1,
+        ]);
+
         $admin->assignRole(['admin']);
+        $dietitian->assignRole(['dietitian']);
+        $coach->assignRole(['coach']);
+        $user->assignRole(['user']);
     }
 }

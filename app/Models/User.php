@@ -101,6 +101,22 @@ class User extends Authenticatable
     {
         return $this->hasOne(Point::class);
     }
+
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class, 'user_id');
+    }
+
+    public function coachSubscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class, 'coach_id');
+    }
+
+    public function dietitianSubscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class, 'dietitian_id');
+    }
+
     public function scopeSearch($query, $value)
     {
         return $query->where('name', 'like', "%{$value}%")

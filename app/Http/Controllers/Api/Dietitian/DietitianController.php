@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Http\Controllers\Api\Dietitian;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Dietitian\UpdateSubscriberRequest;
+use App\Http\Resources\SubscriberHistoryResource;
+use App\Http\Resources\SubscriptionResource;
+use App\Http\Resources\UserResource;
+use App\Services\SubscriptionService;
+use Illuminate\Http\Request;
+
+class DietitianController extends Controller
+{
+    public function __construct(protected SubscriptionService $subscriptionService) {}
+
+    /**
+     * Get all subscribers assigned to the authenticated dietitian
+     */
+    public function getSubscribers(Request $request)
+    {
+        $dietitianId = auth('sanctum')->id();
+        $perPage = $request->get('per_page', 15);
+
+        $subscribers = $this->subscriptionService->getSubscribersByDietitian($dietitianId, $perPage);
+
+        return $this->dataSuccessResponse(__('messages.subscribers_retrieved'), SubscriptionResource::collection($subscribers));
+    }
+
+    /**
+     * Get detailed information about a specific subscriber
+     */
+    public function getSubscriberDetails(int $subscriptionId)
+    {
+        $dietitianId = auth('sanctum')->id();
+
+        $subscription = $this->subscriptionService->getSubscriberDetails($subscriptionId, $dietitianId);
+
+        return $this->dataSuccessResponse(__('messages.subscriber_details_retrieved'), new SubscriptionResource($subscription));
+    }
+
+    /**
+     * Update subscriber information (weight, height, etc.)
+     */
+    public function updateSubscriber(UpdateSubscriberRequest $request, int $subscriptionId)
+    {
+        $dietitianId = auth('sanctum')->id();
+
+        // Verify the subscription belongs to this dietitian
+        $subscription = $this->subscriptionService->getSubscriberDetails($subscriptionId, $dietitianId);
+
+        $data = $request->validated();
+        $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
+
+        return $this->dataSuccessResponse(__('messages.subscriber_updated_successfully'), new UserResource($updatedUser));
+    }
+
+    /**
+     * Get subscriber history (all information records and level changes)
+     */
+    public function getSubscriberHistory(int $subscriptionId)
+    {
+        $dietitianId = auth('sanctum')->id();
+
+        // Verify the subscription belongs to this dietitian
+        $subscription = $this->subscriptionService->getSubscriberDetails($subscriptionId, $dietitianId);
+
+        $subscriberHistory = $this->subscriptionService->getSubscriberHistory($subscription->user_id);
+
+        return $this->dataSuccessResponse(__('messages.subscriber_history_retrieved'), new SubscriberHistoryResource($subscriberHistory));
+    }
+}
