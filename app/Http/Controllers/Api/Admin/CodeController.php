@@ -31,7 +31,7 @@ class CodeController extends Controller
         $data = $request->validated();
         $item = $this->codeService->create($data);
         $data = CodeResource::make($item);
-        return $this->successResponse($data, "Successfully", 200);
+        return $this->dataSuccessResponse(__('messages.created'), $data);
     }
 
     /**
@@ -41,7 +41,7 @@ class CodeController extends Controller
     {
         $user = $this->codeService->show($id);
         $data = CodeResource::make($user);
-        return $this->successResponse($data, "Found Successfully", 200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -52,7 +52,7 @@ class CodeController extends Controller
         $data = $request->validated();
         $user = $this->codeService->update($id, $data);
         $data = CodeResource::make($user);
-        return $this->successResponse($data, "Updated Successfully", 200);
+        return $this->dataSuccessResponse(__('messages.updated'), $data);
     }
 
     /**
@@ -62,7 +62,7 @@ class CodeController extends Controller
     {
         $delete = $this->codeService->destroy($id);
         if ($delete == 0)
-            return $this->messageErrorResponse("An error occurred in the operation", 400);
-        return $this->messageSuccessResponse("Deleted Successfully", 200);
+            return $this->errorResponse(__('messages.error'), '', 500);
+        return $this->successResponse(__('messages.deleted'), '', 200);
     }
 }

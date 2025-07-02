@@ -11,18 +11,16 @@ use Illuminate\Http\Request;
 
 class LevelController extends Controller
 {
-        public function __construct(private LevelService $levelService)
-    {
-    }
+    public function __construct(private LevelService $levelService) {}
 
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $levels = $this->levelService->all(request()->input('per_page',20));
+        $levels = $this->levelService->all(request()->input('per_page', 20));
         $data = LevelResource::collection($levels);
-        return $this->successResponse($data,'found Successfully',200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -34,7 +32,7 @@ class LevelController extends Controller
         $data = $request->validated();
         $level = $this->levelService->create($data);
         $data = LevelResource::make($level);
-        return $this->successResponse($data,"Successfully",200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -44,7 +42,7 @@ class LevelController extends Controller
     {
         $level = $this->levelService->show($id);
         $data = LevelResource::make($level);
-        return $this->successResponse($data,"Found Successfully",200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -53,9 +51,9 @@ class LevelController extends Controller
     public function update(UpdateLevelRequest $request, string $id)
     {
         $data = $request->validated();
-        $level = $this->levelService->update($id,$data);
+        $level = $this->levelService->update($id, $data);
         $data = LevelResource::make($level);
-        return $this->successResponse($data,"Updated Successfully",200);
+        return $this->dataSuccessResponse(__('messages.updated'), $data);
     }
 
     /**
@@ -64,9 +62,8 @@ class LevelController extends Controller
     public function destroy(string $id)
     {
         $delete = $this->levelService->destroy($id);
-        if($delete == 0)
-            return $this->messageErrorResponse("An error occurred in the operation",400);
-        return $this->messageSuccessResponse("Deleted Successfully",200);
-
+        if ($delete == 0)
+            return $this->errorResponse(__('messages.error'), '', 500);
+        return $this->successResponse(__('messages.deleted'), '', 200);
     }
 }

@@ -11,18 +11,16 @@ use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
-    public function __construct(private OrderService $orderService)
-    {
-    }
+    public function __construct(private OrderService $orderService) {}
 
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $orders = $this->orderService->all(request()->input('per_page',20));
+        $orders = $this->orderService->all(request()->input('per_page', 20));
         $data = OrderResource::collection($orders);
-        return $this->paginateSuccessResponse($data,'found Successfully',200);
+        return $this->paginateSuccessResponse($data, 'found Successfully', 200);
     }
 
     /**
@@ -33,7 +31,7 @@ class OrderController extends Controller
         $data = $request->validated();
         $order = $this->orderService->create($data);
         $data = OrderResource::make($order);
-        return $this->successResponse($data,"Successfully",200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -43,7 +41,7 @@ class OrderController extends Controller
     {
         $order = $this->orderService->show($id);
         $data = OrderResource::make($order);
-        return $this->successResponse($data,"Found Successfully",200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -52,9 +50,9 @@ class OrderController extends Controller
     public function update(UpdateOrderRequest $request, string $id)
     {
         $data = $request->validated();
-        $order = $this->orderService->update($id,$data);
+        $order = $this->orderService->update($id, $data);
         $data = OrderResource::make($order);
-        return $this->successResponse($data,"Updated Successfully",200);
+        return $this->dataSuccessResponse(__('messages.updated'), $data);
     }
 
     /**
@@ -63,8 +61,8 @@ class OrderController extends Controller
     public function destroy(string $id)
     {
         $delete = $this->orderService->destroy($id);
-        if($delete == 0)
-            return $this->messageErrorResponse("An error occurred in the operation",400);
-        return $this->messageSuccessResponse("Deleted Successfully",200);
+        if ($delete == 0)
+            return $this->errorResponse(__('messages.error'), '', 500);
+        return $this->successResponse(__('messages.deleted'), '', 200);
     }
 }

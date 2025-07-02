@@ -20,7 +20,7 @@ class UserController extends Controller
     {
         $users = $this->userService->all(request()->input('per_page', 20));
         $data = UserResource::collection($users);
-        return $this->dataSuccessResponse(__('messages.done'), $data);
+        return $this->paginateSuccessResponse(__('messages.done'), $data);
     }
 
     /**

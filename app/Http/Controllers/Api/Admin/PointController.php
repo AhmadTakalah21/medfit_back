@@ -17,7 +17,7 @@ class PointController extends Controller
     {
         $point = $this->pointService->showUserPoints($id);
         $data = PointResource::make($point);
-        return $this->successResponse($data,"Found Successfully",200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
 
     }
 }

@@ -32,7 +32,7 @@ class OfferController extends Controller
         $data = $request->validated();
         $offer = $this->offerService->create($data);
         $data = OfferResource::make($offer);
-        return $this->successResponse($data,"Successfully",200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -42,7 +42,7 @@ class OfferController extends Controller
     {
         $offer = $this->offerService->show($id);
         $data = OfferResource::make($offer);
-        return $this->successResponse($data,"Found Successfully",200);
+        return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -53,7 +53,7 @@ class OfferController extends Controller
         $data = $request->validated();
         $offer = $this->offerService->update($id,$data);
         $data = OfferResource::make($offer);
-        return $this->successResponse($data,"Updated Successfully",200);
+        return $this->dataSuccessResponse(__('messages.updated'), $data);
     }
 
     /**
@@ -63,7 +63,7 @@ class OfferController extends Controller
     {
         $delete = $this->offerService->destroy($id);
         if($delete == 0)
-            return $this->messageErrorResponse("An error occurred in the operation",400);
-        return $this->messageSuccessResponse("Deleted Successfully",200);
+            return $this->errorResponse(__('messages.error'), '', 500);
+        return $this->successResponse(__('messages.deleted'), '', 200);
     }
 }
