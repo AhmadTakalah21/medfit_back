@@ -14,10 +14,9 @@ class LevelResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $data = [
-            'name',
-            'time',
+        return [
+            'name' => $this->name,
+            'time' => $this->time,
         ];
-        return $data;
     }
 }

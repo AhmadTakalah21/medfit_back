@@ -6,28 +6,25 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateAdvertisementRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
+
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
+
     public function rules(): array
     {
         return [
-            'title_en' => ['nullable', 'filled'],
-            'title_ar' => ['nullable', 'filled'],
-            'description_en' =>  ['nullable', 'filled', 'string', 'max:1200'],
-            'description_ar' =>  ['nullable', 'filled', 'string', 'max:1200'],
-            'start_date' => ['nullable', 'filled', 'date', 'before:end_date'],
-            'end_date' => ['nullable', 'filled', 'date', 'after:start_date'],
+            'title' => ['sometimes', 'array'],
+            'description' => ['nullable', 'array'],
+            'title.en' => ['sometimes', 'string'],
+            'title.ar' => ['sometimes', 'string'],
+            'description.en' => ['nullable', 'string', 'max:1200'],
+            'description.ar' => ['nullable', 'string', 'max:1200'],
+            'image' => ['sometimes', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'type' => ['sometimes', 'string', 'in:ad,offer'],
+            'end_date' => ['sometimes', 'date', 'after:start_date'],
         ];
     }
 }

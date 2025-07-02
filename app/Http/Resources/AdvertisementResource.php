@@ -14,16 +14,15 @@ class AdvertisementResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $data = [
+        return [
             'id' => $this->id,
-            'title' => $this->title,
-            'description' => $this->description,
+            'title' => $this->currentTranslation?->title,
+            'description' => $this->currentTranslation?->description,
+            'type' => $this->type,
+            'image_path' => baseUrl($this->image_path),
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
-            'translations' => $this->getTranslationsArray(),
+            'created_at' => $this->created_at->toDateTimeString(),
         ];
-        return $data;
     }
-
-    public $translatedAttributes = ['', ''];
 }

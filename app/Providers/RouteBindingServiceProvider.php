@@ -21,13 +21,11 @@ class RouteBindingServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        // Contact infos 
-        // Route::bind('myContactInfo', function ($value) {
-        //     return ContactInfo::where('id', $value)
-        //         ->where('user_id', user()->id)
-        //         ->firstOrFail();
-        // });
 
-
+        Route::bind('customer', function ($value) {
+            return User::where('id', $value)->whereHas('roles', function ($q) {
+                $q->where('name', 'user');
+            })->firstOrFail();
+        });
     }
 }

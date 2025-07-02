@@ -4,38 +4,41 @@ namespace App\Services;
 
 use App\Models\Advertisement;
 use App\Models\AdvertisementTranslation;
+use Spatie\QueryBuilder\QueryBuilder;
+use Spatie\QueryBuilder\AllowedFilter;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class AdvertisementService
 {
-    public function showAll($num)
+    public function getAdvertisements($filters, $request)
     {
-        $advertisements = Advertisement::paginate($num);
-        return $advertisements;
+        $cacheKey = 'advertisements_' . md5(json_encode($filters) . $request->per_page);
+        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
+            return QueryBuilder::for(Advertisement::class)
+                ->allowedFilters([
+                    AllowedFilter::scope('search'),
+                ])
+                ->paginate($request->per_page);
+        });
     }
 
     public function create($data)
     {
-        $arr = [
-            'en' => [
-                'title' => $data['title_en'],
-                'description' => $data['description_en'],
-            ],
-            'ar' => [
-            'title' => $data['title_ar'],
-            'description' => $data['description_ar'],
-            ],
-            'start_date' => $data['start_date'],
-            'end_date' => $data['end_date']
+        return DB::transaction(function () use ($data) {
+            $advertisement = new Advertisement();
+            $advertisement->type = $data['type'];
+            $advertisement->start_date = $data['start_date'];
+            $advertisement->end_date = $data['end_date'];
+            if (isset($data['image'])) {
+                $advertisement->image_path = uploadToPublic($data['image'], 'advertisements');
+            }
+            $advertisement->save();
+            $advertisement->syncTranslations($data, ['title', 'description']);
 
-        ];
-        $advertisement = Advertisement::create($arr);
-        if (isset($data['image']))
-        {
-            $extension = request()->file('image')->getClientOriginalExtension();
-            $randomFileName = str()->random(10) . '.' . $extension;
-            $advertisement->addMediaFromRequest('image')->usingFileName($randomFileName)->toMediaCollection('advertisement');
-        }
-        return $advertisement;
+            forgetCacheByPrefix('advertisements_');
+            return $advertisement;
+        });
     }
 
     public function show($id)
@@ -44,32 +47,32 @@ class AdvertisementService
         return $advertisement;
     }
 
-    public function update($id, $data)
+    public function update(Advertisement $advertisement, $data)
     {
-        Advertisement::whereId($id)->update([
-            'start_date' => $data['start_date'],
-            'end_date' => $data['end_date']
-        ]);
-        foreach (['en','ar'] as $lang)
-        {
-            AdvertisementTranslation::where('locale',$lang)->whereItemId($data['id'])->update([
-                'title' => $data['title_'.$lang],
-                'description' => $data['description_'.$lang],
-            ]);
-        }
-        $advertisement = $this->show($id);
-        if (isset($data['image']))
-        {
-            $advertisement->clearMediaCollection('item');
-            $extension = request()->file('image')->getClientOriginalExtension();
-            $randomFileName = str()->random(10) . '.' . $extension;
-            $advertisement->addMediaFromRequest('image')->usingFileName($randomFileName)->toMediaCollection('advertisement');
-        }
-        return $advertisement;
+        return DB::transaction(function () use ($advertisement, $data) {
+
+            if (isset($data['type'])) {
+                $advertisement->type = $data['type'];
+            }
+            if (isset($data['start_date'])) {
+                $advertisement->start_date = $data['start_date'];
+            }
+            if (isset($data['end_date'])) {
+                $advertisement->end_date = $data['end_date'];
+            }
+            if (isset($data['image'])) {
+                deleteFromPublic($advertisement->image_path);
+                $advertisement->image_path = uploadToPublic($data['image'], 'advertisements');
+            }
+            $advertisement->save();
+            $advertisement->syncTranslations($data, ['title', 'description'], true);
+            forgetCacheByPrefix('advertisements_');
+            return $advertisement;
+        });
     }
 
-    public function destroy($id)
+    public function destroy(Advertisement $advertisement)
     {
-        return Advertisement::whereId($id)->delete();
+        return $advertisement->delete();
     }
 }

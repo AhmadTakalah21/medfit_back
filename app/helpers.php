@@ -4,6 +4,7 @@ use App\Models\User;
 use App\Services\CacheService;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 if (!function_exists('user')) {
     function user(): User|Authenticatable|null
@@ -22,5 +23,48 @@ if (!function_exists('exceptionResponse')) {
     function exceptionResponse($message, $code = 500)
     {
         return response()->json(['success' => false, 'message' => $message], $code);
+    }
+}
+
+if (!function_exists('baseUrl')) {
+    function baseUrl($path)
+    {
+        return env('APP_URL') . Storage::url($path);
+    }
+}
+
+if (!function_exists('uploadToPublic')) {
+    function uploadToPublic($file, $path)
+    {
+        return Storage::disk('public')->put($path, $file);
+    }
+}
+
+if (!function_exists('moveFileFromPublic')) {
+    function moveFileFromPublic($from, $to)
+    {
+        Storage::disk('public')->move($from, $to);
+    }
+}
+
+if (!function_exists('pathFromPublic')) {
+    function pathFromPublic($path)
+    {
+        return Storage::disk('public')->path($path);
+    }
+}
+
+if (!function_exists('deleteFromPublic')) {
+    function deleteFromPublic($path)
+    {
+        return Storage::disk('public')->delete($path);
+    }
+}
+
+
+if (!function_exists('fileExistsInPublic')) {
+    function fileExistsInPublic($path)
+    {
+        return Storage::disk('public')->exists($path);
     }
 }

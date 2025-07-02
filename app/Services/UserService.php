@@ -51,7 +51,19 @@ class UserService
         $user = User::whereId($id)->update($data);
         return $user;
     }
-
+    public function updateUser($user, $data)
+    {
+        $user->name = $data['name'] ?? $user->name;
+        $user->email = $data['email'] ?? $user->email;
+        $user->phone = $data['phone'] ?? $user->phone;
+        $user->gender = $data['gender'] ?? $user->gender;
+        $user->birthday = $data['birthday'] ?? $user->birthday;
+        $user->is_active = $data['is_active'] ?? $user->is_active;
+        $user->level_id = $data['level_id'] ?? $user->level_id;
+        $user->status = $data['status'] ?? $user->status;
+        $user->save();
+        return $user->load('currentLevel');
+    }
     public function destroy(string $id)
     {
         return User::whereId($id)->delete();

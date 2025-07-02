@@ -67,6 +67,22 @@ class User extends Authenticatable
         return $this->belongsTo(Level::class);
     }
 
+    public function lastUserLevel()
+    {
+        return $this->hasOne(UserLevel::class)->latestOfMany();
+    }
+
+
+    public function currentLevel()
+    {
+        return $this->lastUserLevel?->level;
+    }
+    public function levels()
+    {
+        return $this->belongsToMany(Level::class, 'user_levels')
+            ->withTimestamps();
+    }
+
     public function informations(): HasMany
     {
         return $this->hasMany(Information::class)->orderBy('created_at', 'desc');

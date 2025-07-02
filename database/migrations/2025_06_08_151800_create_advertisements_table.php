@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('advertisements', function (Blueprint $table) {
             $table->id();
+            $table->string('type');
+            $table->string('image_path');
             $table->date('start_date');
             $table->date('end_date');
             $table->timestamps();

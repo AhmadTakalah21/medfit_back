@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\StoreUserRequest as UserStoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
+use App\Http\Requests\User\UpdateUserUserRequest;
 use App\Http\Resources\UserResource;
+use App\Models\User;
 use App\Services\UserService;
 use Illuminate\Http\Request;
 
@@ -72,6 +74,13 @@ class UserController extends Controller
         return $this->paginateSuccessResponse(
             __('messages.done'),
             UserResource::collection($this->userService->getUsers($request->filter, $request))
+        );
+    }
+    public function updateUser(UpdateUserUserRequest $request, User $user)
+    {
+        return $this->dataSuccessResponse(
+            __('messages.updated'),
+            new UserResource($this->userService->updateUser($user, $request->validated()))
         );
     }
 }

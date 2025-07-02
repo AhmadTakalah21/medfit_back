@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('title');
             $table->string('description')->nullable();
             $table->string('locale');
-            $table->foreignIdFor(Advertisement::class)->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->unique(['locale' , 'advertisement_id']);
+            $table->foreignId('advertisement_id')->constrained('advertisements')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->unique(['locale', 'advertisement_id']);
             $table->timestamps();
         });
     }

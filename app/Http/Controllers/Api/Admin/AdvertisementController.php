@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Advertisement\StoreAdvertisementRequest;
 use App\Http\Requests\Advertisement\UpdateAdvertisementRequest;
 use App\Http\Resources\AdvertisementResource;
+use App\Models\Advertisement;
 use App\Services\AdvertisementService;
 use Illuminate\Http\Request;
 
@@ -16,9 +17,9 @@ class AdvertisementController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $advertisements = $this->advertisementService->showAll(request()->input('per_page', 20));
+        $advertisements = $this->advertisementService->getAdvertisements($request->filter, $request);
         $data = AdvertisementResource::collection($advertisements);
         return $this->dataSuccessResponse(__('messages.done'), $data);
     }
@@ -28,41 +29,42 @@ class AdvertisementController extends Controller
      */
     public function store(StoreAdvertisementRequest $request)
     {
-        $data = $request->validated();
-        $item = $this->advertisementService->create($data);
-        $data = AdvertisementResource::make($item);
-        return $this->dataSuccessResponse(__('messages.created'), $data);
+        return $this->dataSuccessResponse(
+            __('messages.created'),
+            new AdvertisementResource($this->advertisementService->create($request->validated()))
+        );
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Advertisement $advertisement)
     {
-        $user = $this->advertisementService->show($id);
-        $data = AdvertisementResource::make($user);
-        return $this->dataSuccessResponse(__('messages.done'), $data);
+        return $this->dataSuccessResponse(
+            __('messages.done'),
+            new AdvertisementResource($advertisement)
+        );
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateAdvertisementRequest $request, string $id)
+    public function update(UpdateAdvertisementRequest $request, Advertisement $advertisement)
     {
-        $data = $request->validated();
-        $user = $this->advertisementService->update($id, $data);
-        $data = AdvertisementResource::make($user);
-        return $this->dataSuccessResponse(__('messages.updated'), $data);
+        return $this->dataSuccessResponse(
+            __('messages.updated'),
+            new AdvertisementResource($this->advertisementService->update($advertisement, $request->validated()))
+        );
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Advertisement $advertisement)
     {
-        $delete = $this->advertisementService->destroy($id);
+        $delete = $this->advertisementService->destroy($advertisement);
         if ($delete == 0)
-            return $this->errorResponse(__('messages.general_error'), '', 400);
+            return $this->errorResponse(__('messages.general_error'), '', 500);
         return $this->successResponse(__('messages.deleted'));
     }
 }
