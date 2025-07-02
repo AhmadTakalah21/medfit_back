@@ -15,6 +15,10 @@ class Subscription extends Model
         'coach_id',
         'dietitian_id',
         'status',
+        // 'start_date',
+        // 'end_date',
+        // 'duration',
+        // 'price',
     ];
 
     protected $casts = [
