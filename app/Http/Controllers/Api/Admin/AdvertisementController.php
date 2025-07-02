@@ -21,7 +21,7 @@ class AdvertisementController extends Controller
     {
         $advertisements = $this->advertisementService->getAdvertisements($request->filter, $request);
         $data = AdvertisementResource::collection($advertisements);
-        return $this->dataSuccessResponse(__('messages.done'), $data);
+        return $this->paginateSuccessResponse(__('messages.done'), $data);
     }
 
     /**
@@ -42,7 +42,7 @@ class AdvertisementController extends Controller
     {
         return $this->dataSuccessResponse(
             __('messages.done'),
-            new AdvertisementResource($advertisement)
+            new AdvertisementResource($advertisement->load('currentTranslation'))
         );
     }
 

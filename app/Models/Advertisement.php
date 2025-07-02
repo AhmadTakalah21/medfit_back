@@ -31,4 +31,9 @@ class Advertisement extends Model
                 });
         });
     }
+
+    public function scopeActive($query)
+    {
+        return $query->where('end_date', '>=', now()->toDateString());
+    }
 }

@@ -16,8 +16,10 @@ class AdvertisementService
         $cacheKey = 'advertisements_' . md5(json_encode($filters) . $request->per_page);
         return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
             return QueryBuilder::for(Advertisement::class)
+                ->with('currentTranslation')
                 ->allowedFilters([
                     AllowedFilter::scope('search'),
+                    AllowedFilter::scope('active'),
                 ])
                 ->paginate($request->per_page);
         });
