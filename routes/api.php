@@ -18,9 +18,11 @@ use Illuminate\Support\Facades\Route;
 // })->middleware('auth:sanctum');
 
 require __DIR__ . '/api/v1/users/users.php';
+require __DIR__ . '/api/v1/users/advertisements.php';
 
 require __DIR__ . '/api/v1/admin/codes.php';
 require __DIR__ . '/api/v1/admin/users.php';
+require __DIR__ . '/api/v1/admin/advertisements.php';
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'Login']);
