@@ -87,6 +87,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(Information::class)->orderBy('created_at', 'desc');
     }
+    
     public function information()
     {
         return $this->hasOne(Information::class)->latestOfMany();
