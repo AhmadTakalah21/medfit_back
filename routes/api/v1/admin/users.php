@@ -7,7 +7,7 @@ Route::controller(UserController::class)
     ->prefix('v1/admin/users')
     ->name('v1.admin.users.')
     ->group(function () {
-        Route::get('/customers', 'indexUser')->name('index');
+        Route::get('/customers', 'index')->name('index');
         Route::put('/customers/{customer}', 'updateUser')->name('update');
         // Route::post('/', action: 'store')->name('store');
         // Route::get('/{id}', 'show')->name('show');

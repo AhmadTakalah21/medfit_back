@@ -18,12 +18,12 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $users = $this->userService->all(request()->input('per_page', 20));
-        $data = UserResource::collection($users);
-        return $this->paginateSuccessResponse(__('messages.done'), $data);
-    }
+    // public function index()
+    // {
+    //     $users = $this->userService->all(request()->input('per_page', 20));
+    //     $data = UserResource::collection($users);
+    //     return $this->paginateSuccessResponse(__('messages.done'), $data);
+    // }
 
     /**
      * Store a newly created resource in storage.
@@ -67,9 +67,9 @@ class UserController extends Controller
             return $this->errorResponse(__('messages.general_error'), '', 400);
         return $this->successResponse(__('messages.deleted'));
     }
-    public function indexUser(Request $request)
+    public function index(Request $request)
     {
-        $request->merge(['filter.role' => 'user']);
+        // $request->merge(['filter.role' => 'user']);
 
         return $this->paginateSuccessResponse(
             __('messages.done'),
