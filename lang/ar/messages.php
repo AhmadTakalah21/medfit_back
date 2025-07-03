@@ -1,12 +1,32 @@
 <?php
 
 return [
-    'done' => 'Done',
-    'created' => 'Created',
-    'updated' => 'Updated',
-    'deleted' => 'Deleted',
+    'done' => 'تم الانجاز بنجاح',
+    'created' => 'تم الانشاء بنجاح',
+    'updated' => 'تم التحديث بنجاح',
+    'deleted' => 'تم الحذف بنجاح',
 
-    'general_error' => 'An error occurred in the operation',
+    'general_error' => 'حدث خطأ في العملية',
 
-    'user_registred' => 'تم انشاء الحساب بنجاح , يرجى الانتظار الان حتى يتم تأكيد حسابك من قبل المشرف .'
+    'user_registred' => 'تم انشاء الحساب بنجاح , يرجى الانتظار الان حتى يتم تأكيد حسابك من قبل المشرف .',
+    
+    // Dietitian messages
+    'subscribers_retrieved' => 'تم استرجاع المشتركين بنجاح',
+    'subscriber_details_retrieved' => 'تم استرجاع تفاصيل المشترك بنجاح',
+    'subscriber_updated_successfully' => 'تم تحديث معلومات المشترك بنجاح',
+    'subscriber_history_retrieved' => 'تم استرجاع تاريخ المشترك بنجاح',
+    'unauthorized' => 'غير مصرح لك بالوصول إلى هذا المورد',
+    
+    // Admin subscription messages
+    'subscriptions_retrieved' => 'تم استرجاع الاشتراكات بنجاح',
+    'subscription_assigned_successfully' => 'تم تعيين المشترك بنجاح',
+    'subscription_details_retrieved' => 'تم استرجاع تفاصيل الاشتراك بنجاح',
+    'subscription_updated_successfully' => 'تم تحديث الاشتراك بنجاح',
+    'subscription_deleted_successfully' => 'تم حذف الاشتراك بنجاح',
+    'user_not_found' => 'المستخدم غير موجود',
+    'coach_not_found' => 'المدرب غير موجود',
+    'dietitian_not_found' => 'أخصائي التغذية غير موجود',
+    'coaches_retrieved' => 'تم استرجاع المدربين بنجاح',
+    'dietitians_retrieved' => 'تم استرجاع أخصائيي التغذية بنجاح',
+    'users_retrieved' => 'تم استرجاع المستخدمين بنجاح'
 ];

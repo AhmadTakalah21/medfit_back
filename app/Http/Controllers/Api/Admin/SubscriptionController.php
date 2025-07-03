@@ -1,0 +1,203 @@
+<?php
+
+namespace App\Http\Controllers\Api\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\AssignSubscriberRequest;
+use App\Http\Resources\SubscriptionResource;
+use App\Models\Subscription;
+use App\Models\User;
+use App\Services\SubscriptionService;
+use Illuminate\Http\Request;
+
+class SubscriptionController extends Controller
+{
+    public function __construct(protected SubscriptionService $subscriptionService) {}
+
+    /**
+     * Get all subscriptions with pagination
+     */
+    public function index(Request $request)
+    {
+        $perPage = $request->get('per_page', 15);
+        
+        $subscriptions = Subscription::with(['user.information', 'coach', 'dietitian'])
+            ->latest()
+            ->paginate($perPage);
+        
+        return $this->dataSuccessResponse(
+            __('messages.subscriptions_retrieved'),
+            SubscriptionResource::collection($subscriptions)
+        );
+    }
+
+    /**
+     * Assign a subscriber to coach and/or dietitian
+     */
+    public function assignSubscriber(AssignSubscriberRequest $request)
+    {
+        $data = $request->validated();
+        
+        // Check if user exists and has user role
+        $user = User::role('user')->find($data['user_id']);
+        if (!$user) {
+            return $this->errorResponse(__('messages.user_not_found'), null, 404);
+        }
+
+        // Check if coach exists and has coach role (if provided)
+        if (isset($data['coach_id'])) {
+            $coach = User::role('coach')->find($data['coach_id']);
+            if (!$coach) {
+                return $this->errorResponse(__('messages.coach_not_found'), null, 404);
+            }
+        }
+
+        // Check if dietitian exists and has dietitian role (if provided)
+        if (isset($data['dietitian_id'])) {
+            $dietitian = User::role('dietitian')->find($data['dietitian_id']);
+            if (!$dietitian) {
+                return $this->errorResponse(__('messages.dietitian_not_found'), null, 404);
+            }
+        }
+
+        // Check if subscription already exists for this user
+        $existingSubscription = Subscription::where('user_id', $data['user_id'])->first();
+        
+        if ($existingSubscription) {
+            // Update existing subscription
+            $existingSubscription->update([
+                'coach_id' => $data['coach_id'] ?? $existingSubscription->coach_id,
+                'dietitian_id' => $data['dietitian_id'] ?? $existingSubscription->dietitian_id,
+                'status' => $data['status'] ?? $existingSubscription->status,
+            ]);
+            
+            $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian']);
+        } else {
+            // Create new subscription
+            $subscription = Subscription::create([
+                'user_id' => $data['user_id'],
+                'coach_id' => $data['coach_id'] ?? null,
+                'dietitian_id' => $data['dietitian_id'] ?? null,
+                'status' => $data['status'] ?? 1, // Default to active
+            ]);
+            
+            $subscription->load(['user.information', 'coach', 'dietitian']);
+        }
+
+        return $this->dataSuccessResponse(
+            __('messages.subscription_assigned_successfully'),
+            new SubscriptionResource($subscription)
+        );
+    }
+
+    /**
+     * Get subscription details
+     */
+    public function show(int $id)
+    {
+        $subscription = Subscription::with(['user.information', 'coach', 'dietitian'])
+            ->findOrFail($id);
+        
+        return $this->dataSuccessResponse(
+            __('messages.subscription_details_retrieved'),
+            new SubscriptionResource($subscription)
+        );
+    }
+
+    /**
+     * Update subscription
+     */
+    public function update(AssignSubscriberRequest $request, int $id)
+    {
+        $subscription = Subscription::findOrFail($id);
+        $data = $request->validated();
+
+        // Check if coach exists and has coach role (if provided)
+        if (isset($data['coach_id'])) {
+            $coach = User::role('coach')->find($data['coach_id']);
+            if (!$coach) {
+                return $this->errorResponse(__('messages.coach_not_found'), null, 404);
+            }
+        }
+
+        // Check if dietitian exists and has dietitian role (if provided)
+        if (isset($data['dietitian_id'])) {
+            $dietitian = User::role('dietitian')->find($data['dietitian_id']);
+            if (!$dietitian) {
+                return $this->errorResponse(__('messages.dietitian_not_found'), null, 404);
+            }
+        }
+
+        $subscription->update([
+            'coach_id' => $data['coach_id'] ?? null,
+            'dietitian_id' => $data['dietitian_id'] ?? null,
+            'status' => $data['status'] ?? $subscription->status,
+        ]);
+
+        $subscription->load(['user.information', 'coach', 'dietitian']);
+
+        return $this->dataSuccessResponse(
+            __('messages.subscription_updated_successfully'),
+            new SubscriptionResource($subscription)
+        );
+    }
+
+    /**
+     * Delete subscription
+     */
+    public function destroy(int $id)
+    {
+        $subscription = Subscription::findOrFail($id);
+        $subscription->delete();
+
+        return $this->successResponse(__('messages.subscription_deleted_successfully'));
+    }
+
+    /**
+     * Get available coaches
+     */
+    public function getCoaches()
+    {
+        $coaches = User::role('coach')
+            ->where('is_active', true)
+            ->select('id', 'name', 'email', 'phone')
+            ->get();
+
+        return $this->dataSuccessResponse(
+            __('messages.coaches_retrieved'),
+            $coaches
+        );
+    }
+
+    /**
+     * Get available dietitians
+     */
+    public function getDietitians()
+    {
+        $dietitians = User::role('dietitian')
+            ->where('is_active', true)
+            ->select('id', 'name', 'email', 'phone')
+            ->get();
+
+        return $this->dataSuccessResponse(
+            __('messages.dietitians_retrieved'),
+            $dietitians
+        );
+    }
+
+    /**
+     * Get available users (subscribers)
+     */
+    public function getUsers()
+    {
+        $users = User::role('user')
+            ->where('is_active', true)
+            ->select('id', 'name', 'email', 'phone')
+            ->get();
+
+        return $this->dataSuccessResponse(
+            __('messages.users_retrieved'),
+            $users
+        );
+    }
+} 
