@@ -4,7 +4,7 @@ use App\Http\Controllers\Api\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(AuthController::class)
-    ->prefix('/v1/auth')
+    ->prefix('/v1/users/auth')
     ->name('v1.auth.')
     ->group(function () {
         Route::post('/register', 'register');
