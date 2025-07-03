@@ -27,7 +27,7 @@ class AuthService
             if (
                 $user->roles->pluck('name')->implode(', ') == 'user' &&
                 ($user->status == UserStatusEnum::EXPIRED->value ||
-                    $user->status == UserStatusEnum::PENDING->value ||
+                    // $user->status == UserStatusEnum::PENDING->value ||
                     $user->status == UserStatusEnum::INACTIVE->value)
             ) {
                 throw new Exception(__('exception.user_invalid'));
