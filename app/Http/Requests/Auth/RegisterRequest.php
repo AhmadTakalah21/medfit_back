@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Enums\CodeStatusEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -23,11 +24,14 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['nullable'],
-            'email' => ['nullable',Rule::unique('users','email')],
-            'phone' =>  ['nullable',Rule::unique('users','phone'),'regex:/^\+?[0-9]{10,15}$/'],
-            'fcm_token' => ['nullable'],
-            'role' => ['nullable'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
+            'password' => ['required', 'min:8', 'confirmed'],
+            'code' => [
+                'required',
+                Rule::exists('codes', 'code')
+                    ->where('status', CodeStatusEnum::ACTIVE->value)
+            ],
         ];
     }
 }

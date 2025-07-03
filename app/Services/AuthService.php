@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Enums\CodeUserStatusEnum;
 use App\Enums\UserStatusEnum;
+use App\Models\Code;
 use App\Models\User;
 use App\Traits\ResponseTrait;
 use Exception;
@@ -49,6 +51,10 @@ class AuthService
     public function register($data)
     {
         $user = User::create($data);
+        $user->assignRole($data['role']);
+
+        $code = Code::where('code', $data['code'])->first();
+        $user->codes()->attach($code->id, ['status' => CodeUserStatusEnum::ACTIVE->value]);
         return $user;
     }
 

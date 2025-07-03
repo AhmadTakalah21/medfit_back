@@ -35,13 +35,7 @@ class UserService
         $user->assignRole($data['role']);
         return $user;
     }
-    public function handleCreate($data)
-    {
-        $user = $this->create($data);
-        $code = Code::where('code', $data['code'])->first();
-        $user->codes()->attach($code->id, ['status' => CodeUserStatusEnum::ACTIVE->value]);
-        return $user;
-    }
+
     public function show(string $id)
     {
         $user = User::findOrFail($id);

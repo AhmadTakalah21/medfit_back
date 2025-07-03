@@ -28,6 +28,7 @@ class StoreUserUserRequest extends FormRequest
                 // ->where('start_date', '<=', $now)
                 // ->where('end_date', '>=', $now),
             ],
+            'role' => ['required', 'string', 'in:user,coach,dietitian'],
 
         ];
     }

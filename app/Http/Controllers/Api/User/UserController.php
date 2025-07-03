@@ -17,12 +17,12 @@ class UserController extends Controller
     public function store(StoreUserUserRequest $request)
     {
         $data = $request->validated();
-        $data['role'] = 'user';
-        $data['status'] = UserStatusEnum::PENDING->value;
-        $user = $this->userService->handleCreate($data);
-
+        $data['status'] = UserStatusEnum::ACTIVE->value;
+        $user = $this->userService->create($data);
+        $data = UserResource::make($user);
+        
         forgetCacheByPrefix('admin.users');
-        return $this->dataSuccessResponse(__('messages.user_registred'), new UserResource($user));
+        return $this->dataSuccessResponse("Successfully", $data);
     }
 
     public function addInformation(StoreUserInformationRequest $request)
