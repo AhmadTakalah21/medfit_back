@@ -30,8 +30,8 @@ class AdvertisementService
         return DB::transaction(function () use ($data) {
             $advertisement = new Advertisement();
             $advertisement->type = $data['type'];
-            $advertisement->start_date = $data['start_date'];
-            $advertisement->end_date = $data['end_date'];
+            $advertisement->start_date = $data['start_date'] ?? now();
+            $advertisement->end_date = $data['end_date'] ?? now()->addDays(30);
             if (isset($data['image'])) {
                 $advertisement->image_path = uploadToPublic($data['image'], 'advertisements');
             }
@@ -75,6 +75,8 @@ class AdvertisementService
 
     public function destroy(Advertisement $advertisement)
     {
-        return $advertisement->delete();
+        $advertisement->delete();
+        forgetCacheByPrefix('advertisements_');
+        return true;
     }
 }

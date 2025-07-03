@@ -37,7 +37,7 @@ class DatabaseSeeder extends Seeder
         $dietitian = User::create([
             'name' => 'dietitian',
             'email' => 'dietitian@gmail.com',
-            'password' =>'password',
+            'password' => 'password',
             'phone' => '0999999997',
             'is_active' => 1,
         ]);
