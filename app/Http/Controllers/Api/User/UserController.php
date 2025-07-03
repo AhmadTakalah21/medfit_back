@@ -19,7 +19,8 @@ class UserController extends Controller
         $data = $request->validated();
         $data['role'] = 'user';
         $data['status'] = UserStatusEnum::PENDING->value;
-        $user = $this->userService->create($data);
+        $user = $this->userService->handleCreate($data);
+
         forgetCacheByPrefix('admin.users');
         return $this->dataSuccessResponse(__('messages.user_registred'), new UserResource($user));
     }

@@ -129,4 +129,11 @@ class User extends Authenticatable
             $q->where('name', $role);
         });
     }
+    public function codes()
+    {
+        return $this->belongsToMany(Code::class)
+            ->using(CodeUser::class)
+            ->withTimestamps()
+            ->withPivot('status');
+    }
 }
