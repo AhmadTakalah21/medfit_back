@@ -33,7 +33,7 @@ Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
     Route::apiResource('user', UserController::class);
     Route::apiResource('item', StoreController::class)->except(['update']);
     Route::post('item/{id}', [StoreController::class, 'update']);
-    Route::apiResource('advertisement', AdvertisementController::class);
+    // Route::apiResource('advertisement', AdvertisementController::class);
     Route::apiResource('department ', DepartmentController::class);
     Route::apiResource('level', LevelController::class);
     Route::apiResource('code', CodeController::class);
