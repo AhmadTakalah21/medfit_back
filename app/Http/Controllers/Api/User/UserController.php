@@ -14,17 +14,6 @@ class UserController extends Controller
 {
     public function __construct(protected UserService $userService) {}
 
-    public function store(StoreUserUserRequest $request)
-    {
-        $data = $request->validated();
-        $data['status'] = UserStatusEnum::ACTIVE->value;
-        $user = $this->userService->create($data);
-        $data = UserResource::make($user);
-        
-        forgetCacheByPrefix('admin.users');
-        return $this->dataSuccessResponse("Successfully", $data);
-    }
-
     public function addInformation(StoreUserInformationRequest $request)
     {
         $user = user();

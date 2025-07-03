@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
+use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\StoreUserRequest as UserStoreUserRequest;
 use App\Http\Requests\User\UpdateUserRequest;
@@ -29,10 +30,12 @@ class UserController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(UserStoreUserRequest $request)
-    {
+    {    
         $data = $request->validated();
-        $admin = $this->userService->create($data);
-        $data = UserResource::make($admin);
+        $data['status'] = UserStatusEnum::ACTIVE->value;
+        $user = $this->userService->create($data);
+        $data = UserResource::make($user);
+        forgetCacheByPrefix('admin.users');
         return $this->dataSuccessResponse(__('messages.created'), $data);
     }
 

@@ -29,6 +29,7 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
+        'status',
         'is_active',
         'level_id',
         'fcm_token'
