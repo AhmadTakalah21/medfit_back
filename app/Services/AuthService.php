@@ -54,6 +54,11 @@ class AuthService
         info($data['role']);
         $user->assignRole($data['role']);
 
+
+        $tokenResult = $user->createToken('auth_token');
+        $token = $tokenResult->plainTextToken;
+        $user['token'] = $token;
+
         $code = Code::where('code', $data['code'])->first();
         $user->codes()->attach($code->id, ['status' => CodeUserStatusEnum::ACTIVE->value]);
         return $user;
