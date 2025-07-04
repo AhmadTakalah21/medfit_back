@@ -40,7 +40,7 @@ class AuthController extends Controller
         $user = $this->authService->register($data);
 
         forgetCacheByPrefix('admin.users');
-        return $this->dataSuccessResponse(__('messages.user_registred'), new UserResource($user));
+        return $this->dataSuccessResponse(__('messages.user_registred'), new LoginResource($user));
     }
 
 

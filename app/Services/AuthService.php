@@ -51,7 +51,6 @@ class AuthService
     public function register($data)
     {
         $user = User::create($data);
-        info($data['role']);
         $user->assignRole($data['role']);
 
 
