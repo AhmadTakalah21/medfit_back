@@ -26,6 +26,7 @@ class UserService
                     AllowedFilter::exact('status'),
                     AllowedFilter::scope('search'),
                 ])
+                ->with('information')
                 ->paginate($request->per_page);
         });
     }

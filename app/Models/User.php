@@ -31,6 +31,8 @@ class User extends Authenticatable
         'phone',
         'status',
         'is_active',
+        'gender',
+        'birthday	',
         'level_id',
         'fcm_token'
     ];
@@ -88,8 +90,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Information::class)->orderBy('created_at', 'desc');
     }
-    
-    public function information()
+
+    public function information(): HasOne
     {
         return $this->hasOne(Information::class)->latestOfMany();
     }

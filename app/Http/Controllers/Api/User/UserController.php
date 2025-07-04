@@ -17,7 +17,7 @@ class UserController extends Controller
     public function addInformation(StoreUserInformationRequest $request)
     {
         $user = user();
-        $user->gender = $request->gender;
+        $user->gender = $request['gender'];
         $user->save();
 
         $user->information()->create($request->validated());
@@ -29,6 +29,6 @@ class UserController extends Controller
     }
     // public function show()
     // {
-    //     // 
+    //     //
     // }
 }
