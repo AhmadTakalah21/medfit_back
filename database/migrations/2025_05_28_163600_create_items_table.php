@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
+            $table->string('image_path')->nullable();
+            $table->string('link')->nullable();
+            $table->foreignId('level_id')->constrained('levels');
             $table->double('price');
             $table->timestamps();
         });
