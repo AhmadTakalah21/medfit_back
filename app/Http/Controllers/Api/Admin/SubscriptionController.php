@@ -20,11 +20,11 @@ class SubscriptionController extends Controller
     public function index(Request $request)
     {
         $perPage = $request->get('per_page', 15);
-        
+
         $subscriptions = Subscription::with(['user.information', 'coach', 'dietitian'])
             ->latest()
             ->paginate($perPage);
-        
+
         return $this->dataSuccessResponse(
             __('messages.subscriptions_retrieved'),
             SubscriptionResource::collection($subscriptions)
@@ -37,12 +37,15 @@ class SubscriptionController extends Controller
     public function assignSubscriber(AssignSubscriberRequest $request)
     {
         $data = $request->validated();
-        
+
         // Check if user exists and has user role
         $user = User::role('user')->find($data['user_id']);
         if (!$user) {
             return $this->errorResponse(__('messages.user_not_found'), null, 404);
         }
+
+        $user->level_id = $data['level_id'];
+        $user->save();
 
         // Check if coach exists and has coach role (if provided)
         if (isset($data['coach_id'])) {
@@ -62,7 +65,7 @@ class SubscriptionController extends Controller
 
         // Check if subscription already exists for this user
         $existingSubscription = Subscription::where('user_id', $data['user_id'])->first();
-        
+
         if ($existingSubscription) {
             // Update existing subscription
             $existingSubscription->update([
@@ -70,7 +73,7 @@ class SubscriptionController extends Controller
                 'dietitian_id' => $data['dietitian_id'] ?? $existingSubscription->dietitian_id,
                 'status' => $data['status'] ?? $existingSubscription->status,
             ]);
-            
+
             $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian']);
         } else {
             // Create new subscription
@@ -80,7 +83,7 @@ class SubscriptionController extends Controller
                 'dietitian_id' => $data['dietitian_id'] ?? null,
                 'status' => $data['status'] ?? 1, // Default to active
             ]);
-            
+
             $subscription->load(['user.information', 'coach', 'dietitian']);
         }
 
@@ -97,7 +100,7 @@ class SubscriptionController extends Controller
     {
         $subscription = Subscription::with(['user.information', 'coach', 'dietitian'])
             ->findOrFail($id);
-        
+
         return $this->dataSuccessResponse(
             __('messages.subscription_details_retrieved'),
             new SubscriptionResource($subscription)
@@ -200,4 +203,4 @@ class SubscriptionController extends Controller
             $users
         );
     }
-} 
+}

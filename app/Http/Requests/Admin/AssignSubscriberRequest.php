@@ -15,6 +15,7 @@ class AssignSubscriberRequest extends FormRequest
     {
         return [
             'user_id' => ['required', 'integer', 'exists:users,id'],
+            'level_id' => ['required', 'integer', 'exists:levels,id'],
             'coach_id' => ['nullable', 'integer', 'exists:users,id'],
             'dietitian_id' => ['nullable', 'integer', 'exists:users,id'],
             'status' => ['nullable', 'integer', 'in:0,1'], // 0 = inactive, 1 = active
@@ -45,4 +46,4 @@ class AssignSubscriberRequest extends FormRequest
             }
         });
     }
-} 
+}
