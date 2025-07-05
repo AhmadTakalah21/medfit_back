@@ -26,7 +26,7 @@ class UserResource extends JsonResource
             'status' => $this['status'],
             'role' => $this->roles->pluck('name')->implode(', '),
             'information' => new UserInformationResource($this->whenLoaded('information')),
-            'created_at' => $this->created_at->toDateTimeString(),
+            'created_at' => $this['created_at']->toDateTimeString(),
         ];
     }
 }

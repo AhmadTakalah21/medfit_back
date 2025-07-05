@@ -6,11 +6,12 @@ use Illuminate\Support\Facades\Route;
 Route::controller(UserController::class)
     ->prefix('v1/admin/users')
     ->name('v1.admin.users.')
+    ->middleware('auth:sanctum')
     ->group(function () {
         Route::get('/customers', 'index')->name('index');
-        Route::put('/customers/{customer}', 'updateUser')->name('update');
+//        Route::put('/customers/{customer}', 'updateUser')->name('update');
         Route::post('/','store')->name('store');
          Route::get('/{id}', 'show')->name('show');
-         Route::put('/{id}', 'update')->name('update');
+         Route::put('/{user}', 'update')->name('update');
          Route::delete('/{id}', 'destroy')->name('destroy');
     });

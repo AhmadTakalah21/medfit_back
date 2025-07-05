@@ -67,16 +67,18 @@ class UserService
     }
     public function updateUser($user, $data)
     {
-        $user->name = $data['name'] ?? $user->name;
-        $user->email = $data['email'] ?? $user->email;
-        $user->phone = $data['phone'] ?? $user->phone;
-        $user->gender = $data['gender'] ?? $user->gender;
-        $user->birthday = $data['birthday'] ?? $user->birthday;
-        $user->is_active = $data['is_active'] ?? $user->is_active;
-        $user->level_id = $data['level_id'] ?? $user->level_id;
-        $user->status = $data['status'] ?? $user->status;
-        $user->save();
-        return $user->load('currentLevel');
+        $user->update([
+            'name' => $data['name'] ?? $user->name,
+            'email' => $data['email'] ?? $user->email,
+            'phone' => $data['phone'] ?? $user->phone,
+            'gender' => $data['gender'] ?? $user->gender,
+            'birthday' => $data['birthday'] ?? $user->birthday,
+            'is_active' => $data['is_active'] ?? $user->is_active,
+            'level_id' => $data['level_id'] ?? $user->level_id,
+            'status' => $data['status'] ?? $user->status,
+        ]);
+//        return $user->load('currentLevel');
+        return $user;
     }
     public function destroy(string $id)
     {
