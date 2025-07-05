@@ -10,7 +10,7 @@ Route::controller(UserController::class)
         Route::get('/customers', 'index')->name('index');
         Route::put('/customers/{customer}', 'updateUser')->name('update');
         Route::post('/','store')->name('store');
-        // Route::get('/{id}', 'show')->name('show');
-        // Route::put('/{id}', 'update')->name('update');
-        // Route::delete('/{id}', 'destroy')->name('destroy');
+         Route::get('/{id}', 'show')->name('show');
+         Route::put('/{id}', 'update')->name('update');
+         Route::delete('/{id}', 'destroy')->name('destroy');
     });

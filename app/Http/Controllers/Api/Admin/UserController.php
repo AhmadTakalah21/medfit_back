@@ -14,7 +14,9 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    public function __construct(private UserService $userService) {}
+    public function __construct(private UserService $userService)
+    {
+    }
 
     /**
      * Display a listing of the resource.
@@ -30,7 +32,7 @@ class UserController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(UserStoreUserRequest $request)
-    {    
+    {
         $data = $request->validated();
         $data['status'] = UserStatusEnum::ACTIVE->value;
         $user = $this->userService->create($data);
@@ -52,12 +54,19 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateUserRequest $request, string $id)
+//    public function update(UpdateUserRequest $request, string $id)
+//    {
+//        $data = $request->validated();
+//        $user = $this->userService->update($id, $data);
+//        $data = UserResource::make($user);
+//        return $this->dataSuccessResponse(__('messages.updated'), $data);
+//    }
+    public function update(UpdateUserUserRequest $request, User $user)
     {
-        $data = $request->validated();
-        $user = $this->userService->update($id, $data);
-        $data = UserResource::make($user);
-        return $this->dataSuccessResponse(__('messages.updated'), $data);
+        return $this->dataSuccessResponse(
+            __('messages.updated'),
+            new UserResource($this->userService->updateUser($user, $request->validated()))
+        );
     }
 
     /**
@@ -70,6 +79,7 @@ class UserController extends Controller
             return $this->errorResponse(__('messages.general_error'), '', 400);
         return $this->successResponse(__('messages.deleted'));
     }
+
     public function index(Request $request)
     {
         // $request->merge(['filter.role' => 'user']);
@@ -79,6 +89,7 @@ class UserController extends Controller
             UserResource::collection($this->userService->getUsers($request->filter, $request))
         );
     }
+
     public function updateUser(UpdateUserUserRequest $request, User $user)
     {
         return $this->dataSuccessResponse(
