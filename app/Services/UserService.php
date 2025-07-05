@@ -19,17 +19,25 @@ class UserService
     public function getUsers($filters, $request)
     {
         $cacheKey = 'admin.users_' . md5(json_encode($filters) . $request->per_page);
+
         return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
-            return QueryBuilder::for(User::class)
+            $query = QueryBuilder::for(User::class)
                 ->allowedFilters([
                     AllowedFilter::scope('role'),
                     AllowedFilter::exact('status'),
                     AllowedFilter::scope('search'),
                 ])
-                ->with('information')
-                ->paginate($request->per_page);
+                ->with('information');
+
+            // If no 'role' filter is set, exclude admins
+            if (empty($filters['filter']['role'])) {
+                $query->where('role', '!=', 'admin');
+            }
+
+            return $query->paginate($request->per_page);
         });
     }
+
     public function create($data)
     {
         $user = User::create($data);
