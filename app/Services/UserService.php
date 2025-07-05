@@ -20,7 +20,7 @@ class UserService
     {
         $cacheKey = 'admin.users_' . md5(json_encode($filters) . $request->per_page);
 
-        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
+//        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
             $query = QueryBuilder::for(User::class)
                 ->allowedFilters([
                     AllowedFilter::scope('role'),
@@ -30,14 +30,15 @@ class UserService
                 ->with('information');
 
             // If no 'role' filter is set, exclude admins
-            if (empty($filters['filter']['role'])) {
+            if (empty($filters['role'])) {
+                info('enter');
                 $query->whereDoesntHave('roles', function ($q) {
                     $q->whereIn('name', ['admin','user']);
                 });
             }
 
             return $query->paginate($request->per_page);
-        });
+//        });
     }
 
     public function create($data)
