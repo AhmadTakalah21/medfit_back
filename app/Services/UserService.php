@@ -31,7 +31,9 @@ class UserService
 
             // If no 'role' filter is set, exclude admins
             if (empty($filters['filter']['role'])) {
-                $query->whereNotIn('role', ['admin','user']);
+                $query->whereDoesntHave('roles', function ($q) {
+                    $q->whereIn('name', ['admin','user']);
+                });
             }
 
             return $query->paginate($request->per_page);
