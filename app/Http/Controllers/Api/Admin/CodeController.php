@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Code\StoreCodeRequest;
 use App\Http\Requests\Code\UpdateCodeRequest;
 use App\Http\Resources\CodeResource;
+use App\Models\Code;
 use App\Services\CodeService;
 use Illuminate\Http\Request;
 
@@ -37,32 +38,32 @@ class CodeController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Code  $code)
     {
-        $user = $this->codeService->show($id);
-        $data = CodeResource::make($user);
+        $data = CodeResource::make($code->with('department'));
         return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateCodeRequest $request, string $id)
+    public function update(Code  $code,UpdateCodeRequest $request)
     {
         $data = $request->validated();
-        $user = $this->codeService->update($id, $data);
+        $user = $this->codeService->update($code, $data);
         $data = CodeResource::make($user);
+        
         return $this->dataSuccessResponse(__('messages.updated'), $data);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Code $code)
     {
-        $delete = $this->codeService->destroy($id);
-        if ($delete == 0)
-            return $this->errorResponse(__('messages.error'), '', 500);
+        $delete = $this->codeService->destroy($code);
+        if (!$delete)
+            return $this->errorResponse(__('messages.general_error'), '', 500);
         return $this->successResponse(__('messages.deleted'), '', 200);
     }
 }
