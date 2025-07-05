@@ -15,12 +15,13 @@ class UpdateUserUserRequest extends FormRequest
 
     public function rules(): array
     {
-        $userId = user()->id;
+        $userId = $this->route()->parameters['user']->id;
+        info($userId);
         return [
             'name'      => ['sometimes', 'string', 'max:255'],
-            'email'     => ['sometimes', 'email', 'max:255', Rule::unique('users', 'email')->ignore($userId)  . $this->route('customer')],
+            'email'     => ['sometimes', 'email', 'max:255', Rule::unique('users')->ignore($userId)],
             'password'  => ['sometimes', 'string', 'min:8'],
-            'phone'     => ['sometimes', 'string', 'max:20', Rule::unique('users', 'phone')->ignore($userId) . $this->route('customer')],
+            'phone'     => ['sometimes', 'string', 'max:20', Rule::unique('users')->ignore($userId) . $this->route('update')],
             'gender'    => ['sometimes', 'in:male,female'],
             'birthday'  => ['sometimes', 'date'],
             'is_active' => ['sometimes', 'boolean'],
