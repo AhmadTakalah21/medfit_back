@@ -27,8 +27,14 @@ class UserController extends Controller
             new UserResource($user->load('information'))
         );
     }
-    // public function show()
-    // {
-    //     //
-    // }
+
+    public function show()
+    {
+
+
+        return $this->dataSuccessResponse(
+            __('messages.done'),
+            new UserResource(user())
+        );
+    }
 }
