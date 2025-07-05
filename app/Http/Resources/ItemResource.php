@@ -14,14 +14,14 @@ class ItemResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $data = [
+        return [
             'id' => $this->id,
-            'name' => $this->name,
+            'name' => $this->currentTranslation?->name,
+            'description' => $this->currentTranslation?->description,
             'price' => $this->price,
-            'description' => $this->description,
-            'translations' => $this->getTranslationsArray(),
-            'image' => $this->getFirstMediaUrl('item'),
+            'link' => $this->link,
+            'level' => new LevelResource($this->level),
+            'image_path' => baseUrl($this->image_path),
         ];
-        return $data;
     }
 }

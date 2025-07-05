@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 
 require __DIR__ . '/api/v1/users/users.php';
 require __DIR__ . '/api/v1/users/advertisements.php';
+require __DIR__ . '/api/v1/users/items.php';
 
 require __DIR__ . '/api/v1/admin/codes.php';
 require __DIR__ . '/api/v1/admin/users.php';
@@ -26,13 +27,13 @@ require __DIR__ . '/api/v1/admin/subscriptions.php';
 require __DIR__ . '/api/v1/dietitian.php';
 require __DIR__ . '/api/v1/auth.php';
 require __DIR__ . '/api/v1/admin/advertisements.php';
-
+require __DIR__ . '/api/v1/admin/items.php';
 
 Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
     Route::apiResource('user', UserController::class);
     Route::apiResource('item', StoreController::class)->except(['update']);
     Route::post('item/{id}', [StoreController::class, 'update']);
-    Route::apiResource('advertisement', AdvertisementController::class);
+    // Route::apiResource('advertisement', AdvertisementController::class);
     Route::apiResource('department ', DepartmentController::class);
     Route::apiResource('level', LevelController::class);
     Route::apiResource('code', CodeController::class);

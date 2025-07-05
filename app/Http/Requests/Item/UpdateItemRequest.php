@@ -22,12 +22,16 @@ class UpdateItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'price' => ['nullable', 'filled','min:1','numeric'],
-            'name_en' => ['nullable', 'filled'],
-            'name_ar' => ['nullable', 'filled'],
-            'description_en' =>  ['nullable', 'filled','string','max:1200'],
-            'description_ar' =>  ['nullable', 'filled','string','max:1200'],
-            'image' => ['nullable'],
+            'name' => ['sometimes', 'array'],
+            'description' => ['nullable', 'array'],
+            'name.en' => ['sometimes', 'string'],
+            'name.ar' => ['sometimes', 'string'],
+            'description.en' => ['nullable', 'string', 'max:1200'],
+            'description.ar' => ['nullable', 'string', 'max:1200'],
+            'image' => ['sometimes', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'price' => ['sometimes', 'min:1', 'numeric'],
+            'link' => ['sometimes', 'url'],
+            'level_id' => ['sometimes', 'exists:levels,id'],
         ];
     }
 }

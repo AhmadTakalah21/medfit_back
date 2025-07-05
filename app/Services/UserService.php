@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Enums\CodeUserStatusEnum;
+use App\Models\Code;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Spatie\QueryBuilder\AllowedFilter;
@@ -24,6 +26,7 @@ class UserService
                     AllowedFilter::exact('status'),
                     AllowedFilter::scope('search'),
                 ])
+                ->with('information')
                 ->paginate($request->per_page);
         });
     }

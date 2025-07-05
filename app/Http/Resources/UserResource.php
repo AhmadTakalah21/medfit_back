@@ -16,14 +16,14 @@ class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
-            'name' => $this->name,
-            'email' => $this->email,
-            'phone' => $this->phone,
-            'gender' => $this->gender,
-            'birthday' => $this->birthday,
+            'id' => $this['id'],
+            'name' => $this['name'],
+            'email' => $this['email'],
+            'phone' => $this['phone'],
+            'gender' => $this['gender'],
+            'birthday' => $this['birthday'],
             'level' => new LevelResource($this->whenLoaded('currentLevel')),
-            'status' => $this->status,
+            'status' => $this['status'],
             'role' => $this->roles->pluck('name')->implode(', '),
             'information' => new UserInformationResource($this->whenLoaded('information')),
             'created_at' => $this->created_at->toDateTimeString(),

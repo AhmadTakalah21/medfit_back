@@ -22,12 +22,16 @@ class StoreItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'price' => ['required','min:1','numeric'],
-            'name_en' => ['required'],
-            'name_ar' => ['required'],
-            'description_en' =>  ['nullable','string','max:1200'],
-            'description_ar' =>  ['nullable','string','max:1200'],
-            'image' => ['nullable'],
+            'name' => ['required', 'array'],
+            'name.en' => ['required', 'string'],
+            'name.ar' => ['required', 'string'],
+            'description' => ['nullable', 'array'],
+            'description.en' => ['nullable', 'string', 'max:1200'],
+            'description.ar' => ['nullable', 'string', 'max:1200'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'link' => ['nullable', 'url'],
+            'price' => ['required', 'min:1', 'numeric'],
+            'level_id' => ['required', 'exists:levels,id'],
         ];
     }
 }

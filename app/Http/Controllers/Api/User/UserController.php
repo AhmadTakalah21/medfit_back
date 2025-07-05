@@ -14,20 +14,10 @@ class UserController extends Controller
 {
     public function __construct(protected UserService $userService) {}
 
-    public function store(StoreUserUserRequest $request)
-    {
-        $data = $request->validated();
-        $data['role'] = 'user';
-        $data['status'] = UserStatusEnum::PENDING->value;
-        $user = $this->userService->create($data);
-        forgetCacheByPrefix('admin.users');
-        return $this->dataSuccessResponse(__('messages.user_registred'), new UserResource($user));
-    }
-
     public function addInformation(StoreUserInformationRequest $request)
     {
         $user = user();
-        $user->gender = $request->gender;
+        $user->gender = $request['gender'];
         $user->save();
 
         $user->information()->create($request->validated());
@@ -37,8 +27,14 @@ class UserController extends Controller
             new UserResource($user->load('information'))
         );
     }
-    // public function show()
-    // {
-    //     // 
-    // }
+
+    public function show()
+    {
+
+
+        return $this->dataSuccessResponse(
+            __('messages.done'),
+            new UserResource(user())
+        );
+    }
 }

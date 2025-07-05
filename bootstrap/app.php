@@ -27,14 +27,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->alias([    
+        $middleware->alias([
             'check.role' => \App\Http\Middleware\CheckRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
 
         $exceptions->render(function (Throwable $exception, Request $request) {
-            return response()->json(['message' => $exception->getMessage()]);
+//            return response()->json(['message' => $exception->getMessage()]);
 
             if ($request->is('api/*')) {
                 if ($exception instanceof NotFoundHttpException) {

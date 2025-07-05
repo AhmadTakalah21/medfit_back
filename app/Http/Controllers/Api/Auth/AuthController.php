@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Auth;
 
+use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
@@ -34,9 +35,12 @@ class AuthController extends Controller
     public function register(RegisterRequest $request)
     {
         $data = $request->validated();
+        $data['role'] = 'user';
+        $data['status'] = UserStatusEnum::PENDING->value;
         $user = $this->authService->register($data);
-        $data = UserResource::make($user);
-        return $this->dataSuccessResponse("Successfully", $data);
+
+        forgetCacheByPrefix('admin.users');
+        return $this->dataSuccessResponse(__('messages.user_registred'), new LoginResource($user));
     }
 
 

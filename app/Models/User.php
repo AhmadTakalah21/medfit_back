@@ -29,7 +29,10 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
+        'status',
         'is_active',
+        'gender',
+        'birthday	',
         'level_id',
         'fcm_token'
     ];
@@ -87,7 +90,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Information::class)->orderBy('created_at', 'desc');
     }
-    public function information()
+
+    public function information(): HasOne
     {
         return $this->hasOne(Information::class)->latestOfMany();
     }
@@ -128,5 +132,12 @@ class User extends Authenticatable
         return $query->whereHas('roles', function ($q) use ($role) {
             $q->where('name', $role);
         });
+    }
+    public function codes()
+    {
+        return $this->belongsToMany(Code::class)
+            ->using(CodeUser::class)
+            ->withTimestamps()
+            ->withPivot('status');
     }
 }
