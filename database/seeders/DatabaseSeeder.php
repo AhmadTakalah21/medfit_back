@@ -22,7 +22,8 @@ class DatabaseSeeder extends Seeder
                 RoleSeeder::class,
                 DepartmentSeeder::class,
                 CodeSeeder::class,
-                SubscriptionSeeder::class
+                SubscriptionSeeder::class,
+                SettingSeeder::class 
             ]
         );
 

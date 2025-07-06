@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('description');
             $table->string('locale');
-            $table->foreignIdFor('item_id')->constrained('items')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('item_id')->constrained('items')->cascadeOnDelete()->cascadeOnUpdate();
             $table->unique(['locale', 'item_id']);
             // $table->timestamps();
         });
