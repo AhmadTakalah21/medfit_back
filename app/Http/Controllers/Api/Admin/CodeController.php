@@ -40,7 +40,7 @@ class CodeController extends Controller
      */
     public function show(Code  $code)
     {
-        $data = CodeResource::make($code->with('department'));
+        $data = CodeResource::make($code);
         return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 
