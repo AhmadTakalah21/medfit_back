@@ -22,11 +22,11 @@ class UpdateSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=>['sometimes','string','max:255'],
-            'app_url_android'=>['nullable','string','max:255'],
-            'app_url_ios'=>['nullable','string','max:255'],
-            'email'=>['sometimes','email'],
-            'support_phone_number'=>['sometimes','string','max:255']
+            'name' => ['sometimes', 'string', 'max:255'],
+            'app_url_android' => ['nullable', 'string', 'max:255'],
+            'app_url_ios' => ['nullable', 'string', 'max:255'],
+            'email' => ['sometimes', 'email'],
+            'support_phone_number' => ['sometimes', 'string', 'max:255']
         ];
     }
 }

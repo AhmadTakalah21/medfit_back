@@ -10,23 +10,23 @@ use Illuminate\Http\Request;
 
 class SettingController extends Controller
 {
-    public function __construct(protected SettingService $settingService){}
-    
-    public function show(){
+    public function __construct(protected SettingService $settingService) {}
 
-        $settings=$this->settingService->show();
+    public function show()
+    {
 
-        return $this->dataSuccessResponse(__('messages.done'),new SettingResource($settings));
+        $settings = $this->settingService->show();
 
+        return $this->dataSuccessResponse(__('messages.done'), new SettingResource($settings));
     }
 
 
-    public function update(UpdateSettingRequest $request){
-        
-        $data=$request->validated();
-        $settings=$this->settingService->update($data);
+    public function update(UpdateSettingRequest $request)
+    {
 
-        return $this->dataSuccessResponse(__('messages.done'),new SettingResource($settings));
+        $data = $request->validated();
+        $settings = $this->settingService->update($data);
+
+        return $this->dataSuccessResponse(__('messages.done'), new SettingResource($settings));
     }
-
 }

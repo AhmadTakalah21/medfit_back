@@ -4,25 +4,22 @@ namespace App\Services;
 
 use App\Models\Setting;
 
-class SettingService{
-    
+class SettingService
+{
 
-    public function show(){
+
+    public function show()
+    {
 
         return Setting::firstOrFail();
-
     }
 
 
-    public function update(array $data):Setting
+    public function update(array $data): Setting
     {
 
         $settings = Setting::firstOrFail();
         $settings->update($data);
         return $settings;
     }
-
-
-
-
 }
