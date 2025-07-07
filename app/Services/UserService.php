@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\CodeUserStatusEnum;
 use App\Models\Code;
 use App\Models\User;
+use App\Notifications\NewUserRegisteredNotification;
 use Illuminate\Support\Facades\Cache;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
@@ -71,4 +72,17 @@ class UserService
     {
         return User::whereId($id)->delete();
     }
+
+    public function sendNotificaionToAdmins(User $newUser){
+
+        $admins=$this->getAdmins();
+
+        $admins->each->notify(new NewUserRegisteredNotification($newUser));
+    }
+
+
+    public function getAdmins(){
+        return User::where('role','admin')->get();
+    }
+
 }
