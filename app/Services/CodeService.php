@@ -11,30 +11,33 @@ class CodeService
 {
     public function all($filters, $request)
     {
-        
-        return Cache::remember('admin.codes_' . md5(json_encode($filters) . $request->per_page), now()->addMinutes(10), function () use ($request) { 
+
+        return Cache::remember('admin.codes_' . md5(json_encode($filters) . $request->per_page), now()->addMinutes(10), function () use ($request) {
             return QueryBuilder::for(Code::class)
                 ->allowedFilters([
-                    AllowedFilter::scope('search') 
-                ])->latest()->paginate($request->per_page); 
-        }); 
-    } 
+                    AllowedFilter::scope('search')
+                ])->latest()->paginate($request->per_page);
+        });
+    }
 
     public function create($data)
     {
         $code = Code::create($data);
+        forgetCacheByPrefix('admin.codes_');
         return $code;
     }
 
-    public function update(Code $code , array $data)
+    public function update(Code $code, array $data)
     {
         $code->update($data);
-        
+        forgetCacheByPrefix('admin.codes_');
         return $code->fresh();
     }
 
     public function destroy(Code  $code)
     {
-        return $code->delete();
+        $code->delete();
+        forgetCacheByPrefix('admin.codes_');
+        return true;
     }
 }

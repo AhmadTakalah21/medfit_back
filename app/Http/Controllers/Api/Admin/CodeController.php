@@ -47,12 +47,12 @@ class CodeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Code  $code,UpdateCodeRequest $request)
+    public function update(Code  $code, UpdateCodeRequest $request)
     {
         $data = $request->validated();
         $user = $this->codeService->update($code, $data);
         $data = CodeResource::make($user);
-        
+
         return $this->dataSuccessResponse(__('messages.updated'), $data);
     }
 
