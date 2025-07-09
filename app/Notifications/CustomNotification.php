@@ -49,7 +49,7 @@ class CustomNotification extends Notification implements ShouldQueue
     {
         return array_merge($this->data, [
             'sender_id' => $this->sender?->id,
-            'sender_role' => $this->sender?->role,
+            'sender_role' => $this->sender?->getRoleNames()->first(),
             'sender_name' => $this->sender?->name,
             'click_action' => 'FLUTTER_NOTIFICATION_CLICK',
             'timestamp' => now()->toISOString()

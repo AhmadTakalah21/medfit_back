@@ -88,7 +88,7 @@ class NotificationService {
     protected function prepareNotificationData(array $data): array
     {
         return array_merge($data['data'] ?? [], [
-            'sender_role' => user()->role,
+            'sender_role' => user()->getRoleNames()->first(),
             'sent_at' => now()->toISOString()
         ]);
     }
