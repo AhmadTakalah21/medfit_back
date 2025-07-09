@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('body');
             $table->json('data')->nullable();
-            $table->string('sender_id')->nullable()->constrained('users')->cascadeOnDelete();
+            $table->foreignId('sender_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->foreignId('receiver_id')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });

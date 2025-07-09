@@ -22,12 +22,7 @@ class SendNotificationToUsersRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required','string','max:255'],
-            'body' => ['required','string'],
-            'user_ids' => ['nullable','array'],
-            'user_ids.*' => ['exists:users,id'],
-            'send_to_all' => ['nullable','boolean'],
-            'data' => ['nullable','array'],
+          
         ];
     }
 }

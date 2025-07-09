@@ -14,10 +14,16 @@ class Notification extends Model
     protected $fillable = [
         'title',
         'body',
-        'user_id',
+        'data',
+        'sender_id',
+        'receiver_id'
     ];
 
 
+    protected $casts = [
+        'data' => 'array'
+    ];
+    
     public function sender()
     {
         return $this->belongsTo(User::class, 'sender_id');
