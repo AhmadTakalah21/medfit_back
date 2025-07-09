@@ -12,4 +12,5 @@ Route::controller(NotificationController::class)
     ->middleware(['auth:sanctum', 'check.role:admin'])
     ->group(function () {
         Route::post('/send', 'send')->name('send');
+        Route::get('/','getForAdmin')->name('get');
     });
