@@ -29,6 +29,9 @@ if (!function_exists('exceptionResponse')) {
 if (!function_exists('baseUrl')) {
     function baseUrl($path)
     {
+        if (is_null($path)) {
+            return null;
+        }
         return env('APP_URL') . Storage::url($path);
     }
 }
