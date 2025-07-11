@@ -11,8 +11,14 @@ class CodeService
 {
     public function all($filters, $request)
     {
+        $cacheKey = 'admin.codes_' . md5(json_encode([
+            'filters' => $filters,
+            'per_page' => $request->per_page,
+            'page' => $request->page,
+        ]));
 
-        return Cache::remember('admin.codes_' . md5(json_encode($filters) . $request->per_page), now()->addMinutes(10), function () use ($request) {
+        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($request) {
+
             return QueryBuilder::for(Code::class)
                 ->allowedFilters([
                     AllowedFilter::scope('search')

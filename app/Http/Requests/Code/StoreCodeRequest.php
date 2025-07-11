@@ -25,7 +25,7 @@ class StoreCodeRequest extends FormRequest
     {
         return [
             'code' => ['required', 'string', 'max:255', 'unique:codes,code'],
-            'status' => ['nullable', 'string', Rule::in(CodeStatusEnum::values())],
+            // 'status' => ['nullable', 'string', Rule::in(CodeStatusEnum::values())],
             'start_date' => ['required', 'date', 'after_or_equal:now', 'before:end_date'],
             'end_date' => ['required', 'date', 'after:start_date'],
         ];
