@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\NotificationController;
 use App\Http\Controllers\Api\Dietitian\DietitianController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,3 +21,15 @@ Route::controller(DietitianController::class)
         // Get subscriber history (all information records and level changes)
         Route::get('/subscribers/{subscriptionId}/history', 'getSubscriberHistory')->name('subscribers.history');
     }); 
+
+
+
+
+Route::controller(NotificationController::class)
+    ->prefix('/v1/dietitian/notifications')
+    ->name('v1.dietitian.notifications.')
+    ->middleware(['auth:sanctum', 'check.role:dietitian'])
+    ->group(function () {
+        Route::post('/send', 'sendToSubscribers')->name('send');
+        Route::get('/','getForDietitian')->name('get');
+    });

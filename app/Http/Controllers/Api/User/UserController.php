@@ -30,11 +30,11 @@ class UserController extends Controller
 
     public function show()
     {
-
-
+        $user = user();
+        $user->load('information');
         return $this->dataSuccessResponse(
             __('messages.done'),
-            new UserResource(user())
+            new UserResource($user)
         );
     }
 }

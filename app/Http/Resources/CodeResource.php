@@ -20,7 +20,6 @@ class CodeResource extends JsonResource
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'status' => $this->status,
-            // 'department' => new DepartmentResource($this->department),
         ];
     }
 }

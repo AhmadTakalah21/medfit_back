@@ -12,15 +12,12 @@ class Code extends Model
 
     protected $fillable = [
         'code',
-        'department_id',
         'status',
         'start_date',
         'end_date'
     ];
-    public function department()
-    {
-        return $this->belongsTo(Department::class);
-    }
+   
+    
     public function users()
     {
         return $this->belongsToMany(User::class)->withTimestamps()->withPivot('status');
