@@ -34,8 +34,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
 
         $exceptions->render(function (Throwable $exception, Request $request) {
-            return response()->json(['message' => $exception->getMessage()]);
-
+            // return response()->json(['message' => $exception->getMessage()]);
+            return exceptionResponse($exception->getMessage(), 500);
             if ($request->is('api/*')) {
                 if ($exception instanceof NotFoundHttpException) {
                     return exceptionResponse(__('exception.not_found'), 404);
