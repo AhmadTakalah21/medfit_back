@@ -17,7 +17,7 @@ class LevelResource extends JsonResource
         return [
             'id' => $this['id'],
             'name' => $this['name'],
-            'type' => $this['type'],
+            'type' => (int)$this['type'],
             'description' => $this['description'],
             'image' => $this['image'] ? baseUrl($this['image']) : null,
             'time' => $this->time ?? null,
