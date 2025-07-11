@@ -95,7 +95,7 @@ class UserService
 
 
     public function getAdmins(){
-        return User::where('role','admin')->get();
+        return User::role('admin')->get();
     }
 
 }
