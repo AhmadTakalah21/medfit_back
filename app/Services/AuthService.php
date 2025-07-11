@@ -51,7 +51,7 @@ class AuthService
     public function register($data)
     {
         $user = User::create($data);
-        $user->assignRole($data['role']);
+        $user->assignRole('user');
 
 
         $tokenResult = $user->createToken('auth_token');
