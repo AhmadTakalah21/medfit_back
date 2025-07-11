@@ -12,7 +12,9 @@ class ItemService
 {
     public function getItems($filters, $request)
     {
-        $cacheKey = 'items_' . md5(json_encode($filters) . $request->per_page);
+        $page = $request->get('page', 1); // استخراج رقم الصفحة أو 1 كافتراضي
+        $cacheKey = 'items_' . md5(json_encode($filters) . $request->per_page . $page);
+
         return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
             return QueryBuilder::for(Item::class)
                 ->with(['currentTranslation', 'level'])
@@ -23,6 +25,7 @@ class ItemService
                 ->paginate($request->per_page);
         });
     }
+
 
     public function create($data)
     {
