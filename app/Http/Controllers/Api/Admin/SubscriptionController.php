@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
+use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\AssignSubscriberRequest;
 use App\Http\Resources\SubscriptionResource;
@@ -45,6 +46,7 @@ class SubscriptionController extends Controller
         }
 
         $user->level_id = $data['level_id'];
+        $user->status = UserStatusEnum::ACTIVE->value;
         $user->save();
 
         // Check if coach exists and has coach role (if provided)
