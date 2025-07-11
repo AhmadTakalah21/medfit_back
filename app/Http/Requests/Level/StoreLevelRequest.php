@@ -24,6 +24,9 @@ class StoreLevelRequest extends FormRequest
         return [
             'name' => ['required'],
             'time' => ['nullable'],
+            'type' => 'required|in:1,2,3', // adjust if more types exist
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|max:2048', // max 2MB
         ];
     }
 }

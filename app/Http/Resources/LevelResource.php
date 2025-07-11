@@ -15,8 +15,11 @@ class LevelResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'name' => $this->name,
-            'time' => $this->time,
+            'name' => $this['name'],
+            'type' => $this['type'],
+            'description' => $this['description'],
+            'image' => $this['image'] ? baseUrl($this['image']) : null,
+            'time' => $this->time ?? null,
         ];
     }
 }

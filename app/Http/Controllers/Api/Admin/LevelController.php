@@ -11,14 +11,16 @@ use Illuminate\Http\Request;
 
 class LevelController extends Controller
 {
-    public function __construct(private LevelService $levelService) {}
+    public function __construct(private LevelService $levelService)
+    {
+    }
 
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $levels = $this->levelService->all(request()->input('per_page', 20));
+        $levels = $this->levelService->all($request->all(), $request);
         $data = LevelResource::collection($levels);
         return $this->dataSuccessResponse(__('messages.done'), $data);
     }
@@ -28,7 +30,6 @@ class LevelController extends Controller
      */
     public function store(StoreLevelRequest $request)
     {
-
         $data = $request->validated();
         $level = $this->levelService->create($data);
         $data = LevelResource::make($level);

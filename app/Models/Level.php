@@ -14,6 +14,9 @@ class Level extends Model
     protected $fillable = [
         'name',
         'time',
+        'type',
+        'description',
+        'image',
     ];
 
     public function users(): HasMany

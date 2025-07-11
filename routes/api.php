@@ -31,8 +31,12 @@ require __DIR__ . '/api/v1/admin/advertisements.php';
 require __DIR__ . '/api/v1/admin/items.php';
 require __DIR__ . '/api/v1/admin/settings.php';
 require __DIR__ . '/api/v1/admin/notifications.php';
+require __DIR__ . '/api/v1/admin/levels.php';
+
 
 require __DIR__ . '/api/v1/coach/notifications.php';
+
+
 
 
 Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
