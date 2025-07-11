@@ -22,7 +22,7 @@ class LevelController extends Controller
     {
         $levels = $this->levelService->all($request->all(), $request);
         $data = LevelResource::collection($levels);
-        return $this->dataSuccessResponse(__('messages.done'), $data);
+        return $this->paginateSuccessResponse(__('messages.done'), $data);
     }
 
     /**
