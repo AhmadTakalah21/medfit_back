@@ -16,36 +16,26 @@ class NotificationController extends Controller
 
     public function sendToUsers(SendNotificationToUsersRequest $request)
     {
-
         $this->notificationService->sendToUsers($request->validated());
-
-
         return $this->successResponse(__('messages.done'));
     }
 
 
     public function sendToSubscribers(SendNotificationTOSubscribersRequest $request)
     {
-
         $this->notificationService->sendToSubscribers($request->validated());
-
-
         return $this->successResponse(__('messages.done'));
     }
 
     public function getForAdmin()
     {
         $notifications = $this->notificationService->getForAdmin();
-
         return $this->dataSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
     }
 
     public function getForDietitian()
     {
-
-
         $notifications = $this->notificationService->getForDietitian();
-
         return $this->dataSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
     }
 

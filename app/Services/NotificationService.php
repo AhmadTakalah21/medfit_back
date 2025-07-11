@@ -8,33 +8,34 @@ use App\Models\Subscription;
 use App\Models\User;
 use App\Notifications\CustomNotification;
 
-class NotificationService {
+class NotificationService
+{
 
-    public static function create(User $receiver,?User $sender,string $type,array $translationData,array $data = []): Notification 
+    public static function create(User $receiver, ?User $sender, string $type, array $translationData, array $data = []): Notification
     {
-        
-        $locale=app()->getLocale();
+
+        $locale = app()->getLocale();
 
         return Notification::create([
-            'title' => __('notifications.'.$type.'.title', [], $locale),
-            'body' => __('notifications.'.$type.'.body', $translationData, $locale),
+            'title' => __('notifications.' . $type . '.title', [], $locale),
+            'body' => __('notifications.' . $type . '.body', $translationData, $locale),
             'sender_id' => $sender?->id,
             'receiver_id' => $receiver->id,
             'data' => $data
         ]);
     }
 
-    
+
 
     public function sendToUsers(array $data)
-    {   
+    {
 
 
         $usersQuery = User::whereNotNull('fcm_token');
-    
-        if (isset($data['user_ids'])) 
+
+        if (isset($data['user_ids']))
             $usersQuery->whereIn('id', $data['user_ids']);
-        
+
         $usersQuery->chunk(200, function ($users) use ($data) {
             foreach ($users as $user) {
                 $user->notify(new CustomNotification(
@@ -44,33 +45,29 @@ class NotificationService {
                 ));
             }
         });
-
     }
 
     public function sendToSubscribers(array $data)
-    {   
+    {
 
 
         $subscriberIds = $data['subscribers_ids'] ?? user()->subscriptions()->pluck('id');
-    
+
         $this->getSubscribers($subscriberIds)
-        ->chunk(200, function ($users) use ($data) {
-            $this->dispatchNotifications($users, $data);
-        });
-
-        
-
+            ->chunk(200, function ($users) use ($data) {
+                $this->dispatchNotifications($users, $data);
+            });
     }
 
 
     public function getSubscribers($subscriptionIds)
     {
         return Subscription::whereIn('id', $subscriptionIds)
-        ->whereHas('user', fn($q) => $q->whereNotNull('fcm_token'))
-        ->with('user:id,name,fcm_token')
-        ->get()
-        ->pluck('user')
-        ->filter();
+            ->whereHas('user', fn($q) => $q->whereNotNull('fcm_token'))
+            ->with('user:id,name,fcm_token')
+            ->get()
+            ->pluck('user')
+            ->filter();
     }
 
     protected function dispatchNotifications($users, array $data): void
@@ -95,29 +92,20 @@ class NotificationService {
 
     public function getForAdmin()
     {
-
-        $notifications=user()->notifications;
-
+        $notifications = user()->notifications;
         return $notifications;
-
     }
-    
+
     public function getForDietitian()
     {
 
-
-        $notifications=user()->notifications;
-
+        $notifications = user()->notifications;
         return $notifications;
-
     }
 
     public function getForCoach()
     {
-
-        $notifications=user()->notifications;
-
+        $notifications = user()->notifications;
         return $notifications;
-
     }
 }
