@@ -21,7 +21,7 @@ class LevelService
 
     public function create($data)
     {
-        if ($data['image']) {
+        if (isset($data['image'])) {
             $path = $data['image']->store('levels', 'public');
             $data['image'] = $path;
         }
