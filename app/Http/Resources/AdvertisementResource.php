@@ -14,7 +14,7 @@ class AdvertisementResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        dd($this->translations);
+        dd($this->translations->title);
         $data = [
             'id' => $this->id,
             // 'title' => $this->currentTranslation?->title,
