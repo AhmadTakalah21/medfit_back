@@ -90,10 +90,11 @@ class NotificationService
         ]);
     }
 
-    public function getForAdmin()
+    public function getForAdmin($request)
     {
-        $notifications = user()->notifications;
-        return $notifications;
+        // $notifications = user()->notifications;
+        // return $notifications;
+        return Notification::where('receiver_id', user()->id)->paginate($request->per_page);
     }
 
     public function getForDietitian()

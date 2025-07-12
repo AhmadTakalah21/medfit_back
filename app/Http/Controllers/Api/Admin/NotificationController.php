@@ -27,10 +27,10 @@ class NotificationController extends Controller
         return $this->successResponse(__('messages.done'));
     }
 
-    public function getForAdmin()
+    public function getForAdmin(Request $request)
     {
-        $notifications = $this->notificationService->getForAdmin();
-        return $this->dataSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
+        $notifications = $this->notificationService->getForAdmin($request);
+        return $this->paginateSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
     }
 
     public function getForDietitian()
