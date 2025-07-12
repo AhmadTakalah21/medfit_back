@@ -18,11 +18,18 @@ class AdvertisementResource extends JsonResource
             'id' => $this->id,
             'title' => $this->currentTranslation?->title,
             'description' => $this->currentTranslation?->description,
-            'type' => $this->type,
+            'type' => $this->getType(),
             'image_path' => baseUrl($this->image_path),
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'created_at' => $this->created_at->toDateTimeString(),
         ];
+    }
+    private function getType()
+    {
+        return match ($this->type) {
+            'ad' => 1,
+            'offer' => 2,
+        };
     }
 }
