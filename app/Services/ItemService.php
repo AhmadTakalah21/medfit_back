@@ -12,7 +12,7 @@ class ItemService
 {
     public function getItems($filters, $request)
     {
-        $page = $request->get('page', 1); // استخراج رقم الصفحة أو 1 كافتراضي
+        $page = $request->get('page', 1);
         $cacheKey = 'items_' . md5(json_encode($filters) . $request->per_page . $page);
 
         return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
