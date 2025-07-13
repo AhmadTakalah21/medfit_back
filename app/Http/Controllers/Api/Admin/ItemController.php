@@ -29,6 +29,7 @@ class ItemController extends Controller
      */
     public function store(StoreItemRequest $request)
     {
+        // return $request;
         return $this->dataSuccessResponse(
             __('messages.created'),
             new ItemResource($this->itemService->create($request->validated()))

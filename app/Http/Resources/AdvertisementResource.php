@@ -16,9 +16,15 @@ class AdvertisementResource extends JsonResource
     {
         $user = user();
         $isAdmin = $user && $user->roles->pluck('name')->implode(', ') == 'admin';
-
+        $data = [
+            'id' => $this->id,
+            'type' => $this->getType(),
+            'image_path' => baseUrl($this->image_path),
+            'start_date' => $this->start_date,
+            'end_date' => $this->end_date,
+            'created_at' => $this->created_at->toDateTimeString(),
+        ];
         if ($isAdmin) {
-            // إرجاع جميع الترجمات لكل حقل
             $translations = $this->translations->groupBy('locale');
             $titles = [];
             $descriptions = [];
@@ -26,27 +32,11 @@ class AdvertisementResource extends JsonResource
                 $titles[$locale] = $trans->first()->title;
                 $descriptions[$locale] = $trans->first()->description;
             }
-            $data = [
-                'id' => $this->id,
-                'title' => $titles,
-                'description' => $descriptions,
-                'type' => $this->getType(),
-                'image_path' => baseUrl($this->image_path),
-                'start_date' => $this->start_date,
-                'end_date' => $this->end_date,
-                'created_at' => $this->created_at->toDateTimeString(),
-            ];
+            $data['title'] = $titles;
+            $data['description'] = $descriptions;
         } else {
-            $data = [
-                'id' => $this->id,
-                'title' => $this->currentTranslation?->title,
-                'description' => $this->currentTranslation?->description,
-                'type' => $this->getType(),
-                'image_path' => baseUrl($this->image_path),
-                'start_date' => $this->start_date,
-                'end_date' => $this->end_date,
-                'created_at' => $this->created_at->toDateTimeString(),
-            ];
+            $data['title'] = $this->currentTranslation?->title;
+            $data['description'] = $this->currentTranslation?->description;
         }
         return $data;
     }
