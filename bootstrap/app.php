@@ -35,6 +35,12 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (Throwable $exception, Request $request) {
             // return response()->json(['message' => $exception->getMessage()]);
+            if ($exception instanceof AuthenticationException) {
+                return exceptionResponse(__('exception.unauthenticated'), 401);
+            }
+            if ($exception instanceof ValidationException) {
+                return exceptionResponse($exception->getMessage(), 422);
+            }
             return exceptionResponse($exception->getMessage(), 500);
             if ($request->is('api/*')) {
                 if ($exception instanceof NotFoundHttpException) {
