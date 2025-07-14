@@ -1,9 +1,11 @@
 <?php
+
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Storage;
 use App\Models\User;
 
 class CustomNotification extends Notification implements ShouldQueue
@@ -12,8 +14,9 @@ class CustomNotification extends Notification implements ShouldQueue
 
     public function __construct(
         public string $title,
-        public string $body,
-        public array $data = [],
+        public string $message,
+        public ?string $imageUrl = null,
+        public ?array $data = [],
         public ?User $sender = null,
     ) {}
 
@@ -26,7 +29,8 @@ class CustomNotification extends Notification implements ShouldQueue
     {
         return [
             'title' => $this->title,
-            'body' => $this->body,
+            'message' => $this->message,
+            'image_url' => $this->imageUrl,
             'data' => $this->data,
             'sender_id' => $this->sender?->id,
             'created_at' => now()->toISOString()
@@ -35,14 +39,33 @@ class CustomNotification extends Notification implements ShouldQueue
 
     public function toFcm($notifiable)
     {
-        return [
+        $notification = [
             'notification' => [
                 'title' => $this->title,
-                'body' => $this->body,
+                'body' => $this->message,
                 'sound' => 'default',
             ],
             'data' => $this->data
         ];
+
+        // Add image to FCM notification if available
+        if ($this->imageUrl) {
+            $notification['notification']['image'] = $this->imageUrl;
+        }
+
+        return $notification;
     }
 
+    /**
+     * Handle the uploaded image file
+     */
+    public static function handleImageUpload($imageFile): ?string
+    {
+        if (!$imageFile) {
+            return null;
+        }
+
+        $path = $imageFile->store('public/notification_images');
+        return Storage::url($path);
+    }
 }

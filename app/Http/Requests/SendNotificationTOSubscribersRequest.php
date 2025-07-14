@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class SendNotificationTOSubscribersRequest extends FormRequest
 {
@@ -19,18 +20,34 @@ class SendNotificationTOSubscribersRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
+   
+
     public function rules(): array
     {
         return [
-            'title' => ['required','string','max:255'],
-            'body' => ['required','string'],
-            'subscribers_ids' => ['required_without:send_to_all','array'],
-            'subscribers_ids.*' => ['exists:subscriptions,user_id',function($attribute,$value,$fail){
-                if(!user()->subscriptions()->where('user_id',$value)->exists())
-                    $fail('you don\'t have permission');
-            }],
-            'send_to_all' => ['nullable','boolean'],
-            'data' => ['nullable','array'],
+            'isAll' => ['required', 'boolean'],
+            'userIds' => [
+                'required_if:isAll,false','array','min:1',Rule::prohibitedIf($this->isAll),
+            ],
+            'userIds.*' => ['exists:users,id', Rule::requiredIf(!$this->isAll),
+                function($attribute,$value,$fail){
+                    if(!user()->subscriptions()->where('user_id',$value)->exists())
+                        $fail('you don\'t have permission');
+                }
+            ],
+            'title' => ['required', 'string', 'max:255'],
+            'message' => ['required', 'string'],
+            'image' => ['nullable', 'file', 'image', 'max:5120'], 
+        ];
+    }
+
+
+    public function messages(): array
+    {
+        return [
+            'userIds.required_if' => 'User IDs are required when not sending to all users.',
+            'userIds.prohibited' => 'User IDs should not be provided when sending to all users.',
+            'userIds.*.exists' => 'One or more user IDs are invalid.',
         ];
     }
 }
