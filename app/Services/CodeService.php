@@ -28,6 +28,7 @@ class CodeService
 
     public function create($data)
     {
+
         $code = Code::create($data);
         forgetCacheByPrefix('admin.codes_');
         return $code;

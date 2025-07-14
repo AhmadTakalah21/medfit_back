@@ -33,17 +33,16 @@ class NotificationService
 
         $usersQuery = User::whereNotNull('fcm_token');
 
-        if (isset($data['user_ids']))
-            $usersQuery->whereIn('id', $data['user_ids']);
+        if (isset($data['userIds']))
+            $usersQuery->whereIn('id', $data['userIds']);
+
+        if (!empty($data['image'])) {
+            $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
+        }
+
 
         $usersQuery->chunk(200, function ($users) use ($data) {
-            foreach ($users as $user) {
-                $user->notify(new CustomNotification(
-                    title: $data['title'],
-                    body: $data['body'],
-                    data: $data['data'] ?? [],
-                ));
-            }
+            $this->dispatchNotifications($users,$data);
         });
     }
 
@@ -51,7 +50,14 @@ class NotificationService
     {
 
 
-        $subscriberIds = $data['subscribers_ids'] ?? user()->subscriptions()->pluck('id');
+        $subscriberIds = $data['userIds'] ?? user()->subscriptions()->pluck('user_id');
+
+
+        if (!empty($data['image'])) {
+            $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
+        }
+
+
 
         $this->getSubscribers($subscriberIds)
             ->chunk(200, function ($users) use ($data) {
@@ -75,25 +81,22 @@ class NotificationService
         foreach ($users as $user) {
             $user->notify(new CustomNotification(
                 title: $data['title'],
-                body: $data['body'],
-                data: $this->prepareNotificationData($data),
+                message: $data['message'],
+                imageUrl: $data['imageUrl']??null,
+                data: $data['data'] ?? [],
+                sender: user()
             ));
         }
     }
 
 
-    protected function prepareNotificationData(array $data): array
-    {
-        return array_merge($data['data'] ?? [], [
-            'sender_role' => user()->getRoleNames()->first(),
-            'sent_at' => now()->toISOString()
-        ]);
-    }
+   
 
-    public function getForAdmin()
+    public function getForAdmin($request)
     {
-        $notifications = user()->notifications;
-        return $notifications;
+        // $notifications = user()->notifications;
+        // return $notifications;
+        return Notification::where('receiver_id', user()->id)->paginate($request->per_page);
     }
 
     public function getForDietitian()

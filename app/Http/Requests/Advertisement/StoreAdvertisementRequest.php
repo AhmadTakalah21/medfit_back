@@ -21,7 +21,7 @@ class StoreAdvertisementRequest extends FormRequest
             'description.en' => ['nullable', 'string', 'max:1200'],
             'description.ar' => ['nullable', 'string', 'max:1200'],
             'image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'type' => ['required', 'string', 'in:ad,offer'],
+            'type' => ['required', 'string', 'in:1,2'],
             'end_date' => ['required', 'date', 'after:start_date'],
         ];
     }
