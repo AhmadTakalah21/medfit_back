@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Dietitian;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AddPointsRequest;
 use App\Http\Requests\Dietitian\UpdateSubscriberRequest;
 use App\Http\Resources\SubscriberHistoryResource;
 use App\Http\Resources\SubscriptionResource;
@@ -68,5 +69,14 @@ class DietitianController extends Controller
         $subscriberHistory = $this->subscriptionService->getSubscriberHistory($subscription->user_id);
 
         return $this->dataSuccessResponse(__('messages.subscriber_history_retrieved'), new SubscriberHistoryResource($subscriberHistory));
+    }
+
+    public function addPoints(AddPointsRequest $request)
+    {
+        $dietitianId = auth('sanctum')->id();
+
+        $this->subscriptionService->addPoints($request->validated(), $dietitianId);
+
+        return $this->dataSuccessResponse(__('messages.points_added_successfully'), null);
     }
 }

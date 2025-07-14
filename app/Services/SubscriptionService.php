@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Point;
 use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -28,21 +29,27 @@ class SubscriptionService
     {
         return DB::transaction(function () use ($userId, $data) {
             $user = User::findOrFail($userId);
-            
+
             // Update user basic info if provided
             if (isset($data['name'])) {
                 $user->update(['name' => $data['name']]);
             }
-            
+
             if (isset($data['phone'])) {
                 $user->update(['phone' => $data['phone']]);
             }
 
             // Update or create information
             $informationData = array_intersect_key($data, array_flip([
-                'age', 'weight', 'length', 'chronic_diseases',
-                'waist_circumference', 'chest', 'shoulder',
-                'thigh_circumference', 'forearm_circumference'
+                'age',
+                'weight',
+                'length',
+                'chronic_diseases',
+                'waist_circumference',
+                'chest',
+                'shoulder',
+                'thigh_circumference',
+                'forearm_circumference'
             ]));
 
             if (!empty($informationData)) {
@@ -64,4 +71,23 @@ class SubscriptionService
             }, 'levels'])
             ->firstOrFail();
     }
-} 
+
+    public function addPoints(array $data, int $userId)
+    {
+        return DB::transaction(function () use ($data, $userId) {
+            $points = $data['points'];
+            $subscriberIds = $data['subscribers'];
+
+            // Create point records for each subscriber
+            foreach ($subscriberIds as $subscriberId) {
+                Point::create([
+                    'points' => $points,
+                    'user_id' => $userId, // The coach/dietitian adding the points
+                    'subscriber_id' => $subscriberId, // The subscriber receiving the points
+                ]);
+            }
+
+            return true;
+        });
+    }
+}

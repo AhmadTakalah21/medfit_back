@@ -27,5 +27,8 @@ return [
     'dietitian_not_found' => 'Dietitian not found',
     'coaches_retrieved' => 'Coaches retrieved successfully',
     'dietitians_retrieved' => 'Dietitians retrieved successfully',
-    'users_retrieved' => 'Users retrieved successfully'
+    'users_retrieved' => 'Users retrieved successfully',
+
+    'points_added_successfully' => "Points added successfully",
+    'one_or_more_selected_subscribers_do_not_exist_or_are_not_assigned_to_you' => "One or more selected subscribers do not exist or are not assigned to you",
 ];

@@ -12,12 +12,18 @@ class Point extends Model
     use HasFactory;
 
     protected $fillable = [
-        'number',
+        'points',
         'user_id',
+        'subscriber_id',
     ];
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function subscriber(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'subscriber_id');
     }
 }

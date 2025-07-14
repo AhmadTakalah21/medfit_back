@@ -17,7 +17,8 @@ class PointResource extends JsonResource
         $data = [
             'id' => $this->id,
             'user_id' => $this->user_id,
-            'number' => $this->number,
+            'points' => $this->points,
+            'subscriber_id' => $this->subscriber_id,
         ];
         return $data;
     }
