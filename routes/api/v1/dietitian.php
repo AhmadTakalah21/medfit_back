@@ -10,7 +10,7 @@ Route::controller(DietitianController::class)
     ->middleware(['auth:sanctum', 'check.role:dietitian'])
     ->group(function () {
         // Get all subscribers assigned to the dietitian
-        Route::get('/subscribers', 'getSubscribers')->name('subscribers.index');
+        Route::get('/users/customers', 'getSubscribers')->name('subscribers.index');
 
         // Get detailed information about a specific subscriber
         Route::get('/subscribers/{subscriptionId}', 'getSubscriberDetails')->name('subscribers.show');

@@ -99,16 +99,16 @@ class NotificationService
         return Notification::where('receiver_id', user()->id)->paginate($request->per_page);
     }
 
-    public function getForDietitian()
+    public function getForDietitian($request)
     {
 
-        $notifications = user()->notifications;
+        $notifications = user()->notifications()->paginate(page: $request->page??1, perPage: $request->per_page??10);
         return $notifications;
     }
 
-    public function getForCoach()
+    public function getForCoach($request)
     {
-        $notifications = user()->notifications;
+        $notifications = user()->notifications()->paginate(page: $request->page??1, perPage: $request->per_page??10);
         return $notifications;
     }
 }

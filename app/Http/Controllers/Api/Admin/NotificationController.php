@@ -33,19 +33,19 @@ class NotificationController extends Controller
         return $this->paginateSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
     }
 
-    public function getForDietitian()
+    public function getForDietitian(Request $request)
     {
-        $notifications = $this->notificationService->getForDietitian();
-        return $this->dataSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
+        $notifications = $this->notificationService->getForDietitian($request);
+        return $this->paginateSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
     }
 
 
-    public function getForCoach()
+    public function getForCoach(Request $request)
     {
 
 
-        $notifications = $this->notificationService->getForCoach();
+        $notifications = $this->notificationService->getForCoach($request);
 
-        return $this->dataSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
+        return $this->paginateSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
     }
 }

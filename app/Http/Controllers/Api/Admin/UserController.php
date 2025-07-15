@@ -97,4 +97,10 @@ class UserController extends Controller
             new UserResource($this->userService->updateUser($user, $request->validated()))
         );
     }
+
+    public function getSubscribersForUser(Request $request, string $userId)
+    {
+        $subscribers = $this->userService->getSubscribersForUser($userId, $request);
+        return $this->paginateSuccessResponse(__('messages.done'), UserResource::collection($subscribers));
+    }
 }
