@@ -101,9 +101,14 @@ class User extends Authenticatable
         return $this->hasMany(Notification::class, 'receiver_id');
     }
 
-    public function point(): HasOne
+    public function points(): HasMany
     {
-        return $this->hasOne(Point::class);
+        return $this->hasMany(Point::class);
+    }
+
+    public function getTotalPointsAttribute()
+    {
+        return $this->points()->sum('points');
     }
 
     public function subscriptions(): HasMany

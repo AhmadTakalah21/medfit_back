@@ -28,5 +28,8 @@ return [
     'dietitian_not_found' => 'أخصائي التغذية غير موجود',
     'coaches_retrieved' => 'تم استرجاع المدربين بنجاح',
     'dietitians_retrieved' => 'تم استرجاع أخصائيي التغذية بنجاح',
-    'users_retrieved' => 'تم استرجاع المستخدمين بنجاح'
+    'users_retrieved' => 'تم استرجاع المستخدمين بنجاح',
+
+    'points_added_successfully' => "تم اضافة النقاط بنجاح",
+    'one_or_more_selected_subscribers_do_not_exist_or_are_not_assigned_to_you' => "يوجد عدد من المشتركين المختارين غير موجودين أو غير معينين لك",
 ];

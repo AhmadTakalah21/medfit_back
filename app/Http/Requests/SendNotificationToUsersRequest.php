@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class SendNotificationToUsersRequest extends FormRequest
 {
@@ -22,7 +23,30 @@ class SendNotificationToUsersRequest extends FormRequest
     public function rules(): array
     {
         return [
-          
+            'isAll' => ['required', 'boolean'],
+            'userIds' => [
+                'required_if:isAll,false',
+                'array',
+                'min:1',
+                Rule::prohibitedIf($this->isAll),
+            ],
+            'userIds.*' => [
+                'exists:users,id', 
+                Rule::requiredIf(!$this->isAll),
+            ],
+            'title' => ['required', 'string', 'max:255'],
+            'message' => ['required', 'string'],
+            'image' => ['nullable', 'file', 'image', 'max:5120'], 
+        ];
+    }
+
+
+    public function messages(): array
+    {
+        return [
+            'userIds.required_if' => 'User IDs are required when not sending to all users.',
+            'userIds.prohibited' => 'User IDs should not be provided when sending to all users.',
+            'userIds.*.exists' => 'One or more user IDs are invalid.',
         ];
     }
 }

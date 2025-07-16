@@ -23,6 +23,7 @@ class UserInformationResource extends JsonResource
             'forearm_circumference' => $this->forearm_circumference,
             'created_at' => $this->created_at?->toDateTimeString(),
 
+            'total_points' => $this->user->total_points,
         ];
     }
 }

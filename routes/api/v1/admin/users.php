@@ -9,6 +9,7 @@ Route::controller(UserController::class)
     ->middleware('auth:sanctum')
     ->group(function () {
         Route::get('/customers', 'index')->name('index');
+        Route::get('/customers/{userId}', 'getSubscribersForUser')->name('getSubscribersForUser');
 //        Route::put('/customers/{customer}', 'updateUser')->name('update');
         Route::post('/','store')->name('store');
          Route::get('/{id}', 'show')->name('show');

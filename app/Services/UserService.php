@@ -98,4 +98,13 @@ class UserService
         return User::role('admin')->get();
     }
 
+    public function getSubscribersForUser(string $userId, $request)
+    {
+        $subscribers = User::whereHas('subscriptions', function($query) use ($userId) {
+            $query->where('coach_id', $userId)
+            ->orWhere('dietitian_id', $userId);
+        })->paginate(page: $request->page??1, perPage: $request->per_page??10);
+        return $subscribers;
+    }
+
 }
