@@ -13,7 +13,7 @@ class FirebaseService
     public function __construct()
     {
         $firebase = (new Factory)
-            ->withServiceAccount(storage_path('app/kasir-6dcbb-firebase-adminsdk-fbsvc-d02e2fbfac.json'));
+            ->withServiceAccount(storage_path('app/wellness-tracker-app-d8def-firebase-adminsdk-fbsvc-1e28bf46cf.json'));
 
         $this->messaging = $firebase->createMessaging();
     }
