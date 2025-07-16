@@ -23,7 +23,7 @@ class UpdateAdvertisementRequest extends FormRequest
             'description.en' => ['nullable', 'string', 'max:1200'],
             'description.ar' => ['nullable', 'string', 'max:1200'],
             'image' => ['sometimes', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'type' => ['sometimes', 'string', 'in:ad,offer'],
+            'type' => ['sometimes', 'string', 'in:1,2'],
             'end_date' => ['sometimes', 'date', 'after:start_date'],
         ];
     }

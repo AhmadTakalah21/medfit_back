@@ -18,7 +18,7 @@ class AdvertisementResource extends JsonResource
         $isAdmin = $user && $user->roles->pluck('name')->implode(', ') == 'admin';
         $data = [
             'id' => $this->id,
-            'type' => $this->type,
+            'type' => (int)$this->type,
             'image_path' => baseUrl($this->image_path),
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
