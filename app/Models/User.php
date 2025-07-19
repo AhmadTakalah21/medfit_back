@@ -138,6 +138,13 @@ class User extends Authenticatable
             $q->where('name', $role);
         });
     }
+    public function scopeEmployeeId($query, $id)
+    {
+        return $query->whereHas('subscriptions', function($q) use ($id) {
+            $q->where('coach_id', $id)
+            ->orWhere('dietitian_id', $id);
+        });
+    }
     public function codes()
     {
         return $this->belongsToMany(Code::class)
