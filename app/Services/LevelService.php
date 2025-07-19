@@ -37,7 +37,7 @@ class LevelService
 
     public function update($id, $data)
     {
-        Level::whereId($data['id'])->update($data);
+        Level::whereId($id)->update($data);
         $level = $this->show($id);
         return $level;
     }
