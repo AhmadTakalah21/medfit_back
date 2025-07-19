@@ -27,6 +27,7 @@ class UserService
                     AllowedFilter::scope('role'),
                     AllowedFilter::exact('status'),
                     AllowedFilter::scope('search'),
+                    AllowedFilter::scope('id'),
                 ])
                 ->with('information');
 
