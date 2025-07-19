@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\IngredientController;
 use App\Http\Controllers\Api\Admin\NotificationController;
 use App\Http\Controllers\Api\Dietitian\DietitianController;
 use Illuminate\Support\Facades\Route;
@@ -36,3 +37,16 @@ Route::controller(NotificationController::class)
         Route::post('/send', 'sendToSubscribers')->name('send');
         Route::get('/', 'getForDietitian')->name('get');
     });
+
+
+Route::controller(IngredientController::class)
+->prefix('/v1/dietitian/ingredients')
+->name('v1.dietitian.ingredients.')
+->middleware(['auth:sanctum', 'check.role:dietitian'])
+->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::post('/', 'store')->name('store');
+    Route::get('/{id}', 'show')->name('show');
+    Route::put('/{id}', 'update')->name('update');
+    Route::delete('/{id}', 'destroy')->name('destroy');
+});
