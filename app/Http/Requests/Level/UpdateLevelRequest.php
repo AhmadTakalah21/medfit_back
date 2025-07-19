@@ -24,6 +24,10 @@ class UpdateLevelRequest extends FormRequest
         return [
             'name' => ['nullable'],
             'time' => ['nullable'],
+            'type' => ['nullable', 'integer'],
+            'description' => ['nullable'],
+            'image' => ['nullable']
+
         ];
     }
 }

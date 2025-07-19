@@ -49,7 +49,7 @@ class LevelController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateLevelRequest $request, string $id)
+    public function update(UpdateLevelRequest $request, $id)
     {
         $data = $request->validated();
         $level = $this->levelService->update($id, $data);
