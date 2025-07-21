@@ -76,13 +76,13 @@ class NotificationService
     }
     public function getForDietitian($request)
     {
+        $notifications = user()->notifications()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
 
+        return $notifications;
+    }
+    public function getForCoach($request)
+    {
         $notifications = user()->notifications()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
         return $notifications;
     }
-    public function getForCoach($request) 
-    { 
-        $notifications = user()->notifications()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
-        return $notifications; 
-    } 
 }
