@@ -37,7 +37,30 @@ class LevelService
 
     public function update($id, $data)
     {
-        Level::whereId($data['id'])->update($data);
+        $level = Level::findOrFail($id);
+
+        if (isset($data['name'])) {
+            $level->name = $data['name'];
+        }
+
+        if (isset($data['description'])) {
+            $level->description = $data['description'];
+        }
+
+        if (isset($data['time'])) {
+            $level->time = $data['time'];
+        }
+
+        if (isset($data['type'])) {
+            $level->type = $data['type'];
+        }
+
+        if (isset($data['image'])) {
+            deleteFromPublic($level->image_path);
+            $level->image_path = uploadToPublic($data['image'], 'levels');
+        }
+        $level->save();
+        
         $level = $this->show($id);
         return $level;
     }
