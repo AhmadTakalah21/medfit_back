@@ -25,7 +25,10 @@ class DietitianController extends Controller
 
         $subscribers = $this->subscriptionService->getSubscribersByDietitian($dietitianId, $perPage);
 
-        return $this->dataSuccessResponse(__('messages.subscribers_retrieved'), SubscriptionResource::collection($subscribers));
+        return $this->paginateSuccessResponse(
+            __('messages.subscribers_retrieved'),
+            UserResource::collection($subscribers)
+        );
     }
 
     /**
