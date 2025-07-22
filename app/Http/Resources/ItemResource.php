@@ -23,20 +23,20 @@ class ItemResource extends JsonResource
             'level' => new LevelResource($this->level),
             'image_path' => baseUrl($this->image_path),
         ];
-        if ($isAdmin) {
-            $translations = $this->translations->groupBy('locale');
-            $names = [];
-            $descriptions = [];
-            foreach ($translations as $locale => $trans) {
-                $names[$locale] = $trans->first()->name;
-                $descriptions[$locale] = $trans->first()->description;
-            }
-            $data['name'] = $names;
-            $data['description'] = $descriptions;
-        } else {
+        // if ($isAdmin) {
+        //     $translations = $this->translations->groupBy('locale');
+        //     $names = [];
+        //     $descriptions = [];
+        //     foreach ($translations as $locale => $trans) {
+        //         $names[$locale] = $trans->first()->name;
+        //         $descriptions[$locale] = $trans->first()->description;
+        //     }
+        //     $data['name'] = $names;
+        //     $data['description'] = $descriptions;
+        // } else {
             $data['name'] = $this->currentTranslation?->name;
             $data['description'] = $this->currentTranslation?->description;
-        }
+        // }
         return $data;
     }
 }
