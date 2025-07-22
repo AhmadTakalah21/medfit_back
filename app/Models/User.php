@@ -78,7 +78,7 @@ class User extends Authenticatable
 
     public function currentLevel()
     {
-        return $this->level->latest();
+        return $this->levels->last();
     }
     public function levels()
     {
