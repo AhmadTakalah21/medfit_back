@@ -72,13 +72,13 @@ class User extends Authenticatable
 
     public function lastUserLevel(): HasOne
     {
-        return $this->hasOne(Level::class)->latestOfMany();
+        return $this->hasOne(UserLevel::class)->latestOfMany();
     }
 
 
     public function currentLevel()
     {
-        return $this->lastUserLevel?->level;
+        return $this->level->latest();
     }
     public function levels()
     {
