@@ -14,7 +14,7 @@ class NotificationController extends Controller
 
     public function __construct(protected NotificationService $notificationService) {}
 
-    public function sendToUsers(SendNotificationToUsersRequest $request)
+    public function send(SendNotificationToUsersRequest $request)
     {
         $this->notificationService->sendToUsers($request->validated());
         return $this->successResponse(__('messages.done'));
