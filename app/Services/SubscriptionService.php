@@ -13,7 +13,7 @@ class SubscriptionService
     {
         return User::whereHas('subscriptions', function ($query) use ($dietitianId) {
             $query->Where('dietitian_id', $dietitianId);
-        })->with(['information', 'subscriptions.coach', 'currentLevel'])->latest()
+        })->with(['information', 'subscriptions.coach'])->latest()
             ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
     }
 
