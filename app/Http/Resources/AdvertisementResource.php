@@ -24,7 +24,7 @@ class AdvertisementResource extends JsonResource
             'end_date' => $this->end_date,
             'created_at' => $this->created_at->toDateTimeString(),
         ];
-        if ($isAdmin) {
+        // if ($isAdmin) {
             $translations = $this->translations->groupBy('locale');
             $titles = [];
             $descriptions = [];
@@ -34,10 +34,10 @@ class AdvertisementResource extends JsonResource
             }
             $data['title'] = $titles;
             $data['description'] = $descriptions;
-        } else {
-            $data['title'] = $this->currentTranslation?->title;
-            $data['description'] = $this->currentTranslation?->description;
-        }
+        // } else {
+        //     $data['title'] = $this->currentTranslation?->title;
+        //     $data['description'] = $this->currentTranslation?->description;
+        // }
         return $data;
     }
     private function getType()
