@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\user\AdvertisementController;
+use App\Http\Controllers\Api\User\AdvertisementController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(AdvertisementController::class)
