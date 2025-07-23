@@ -28,11 +28,11 @@ class SendNotificationToUsersRequest extends FormRequest
                 'required_if:is_all,false',
                 'array',
                 'min:1',
-                Rule::prohibitedIf($this->is_all),
+                Rule::prohibitedIf(filter_var($this->input('is_all'), FILTER_VALIDATE_BOOLEAN)),
             ],
             'userIds.*' => [
                 'exists:users,id',
-                Rule::requiredIf(!$this->is_all),
+                Rule::requiredIf(!filter_var($this->input('is_all'), FILTER_VALIDATE_BOOLEAN)),
             ],
             'title' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string'],
