@@ -11,12 +11,11 @@ use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\UserService;
 use Illuminate\Http\Request;
+use App\Http\Requests\User\AssignMealPlansRequest;
 
 class UserController extends Controller
 {
-    public function __construct(private UserService $userService)
-    {
-    }
+    public function __construct(private UserService $userService) {}
 
     /**
      * Display a listing of the resource.
@@ -54,13 +53,13 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-//    public function update(UpdateUserRequest $request, string $id)
-//    {
-//        $data = $request->validated();
-//        $user = $this->userService->update($id, $data);
-//        $data = UserResource::make($user);
-//        return $this->dataSuccessResponse(__('messages.updated'), $data);
-//    }
+    //    public function update(UpdateUserRequest $request, string $id)
+    //    {
+    //        $data = $request->validated();
+    //        $user = $this->userService->update($id, $data);
+    //        $data = UserResource::make($user);
+    //        return $this->dataSuccessResponse(__('messages.updated'), $data);
+    //    }
     public function update(UpdateUserUserRequest $request, User $user)
     {
         return $this->dataSuccessResponse(

@@ -126,6 +126,11 @@ class User extends Authenticatable
         return $this->hasMany(Subscription::class, 'dietitian_id');
     }
 
+    public function mealPlans()
+    {
+        return $this->belongsToMany(MealPlan::class, 'user_meal_plan');
+    }
+
     public function scopeSearch($query, $value)
     {
         return $query->where('name', 'like', "%{$value}%")
@@ -140,9 +145,9 @@ class User extends Authenticatable
     }
     public function scopeEmployeeId($query, $id)
     {
-        return $query->whereHas('subscriptions', function($q) use ($id) {
+        return $query->whereHas('subscriptions', function ($q) use ($id) {
             $q->where('coach_id', $id)
-            ->orWhere('dietitian_id', $id);
+                ->orWhere('dietitian_id', $id);
         });
     }
     public function codes()
