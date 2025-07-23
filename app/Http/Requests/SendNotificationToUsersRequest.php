@@ -23,20 +23,20 @@ class SendNotificationToUsersRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'isAll' => ['required', 'boolean'],
+            'is_all' => ['required', 'boolean'],
             'userIds' => [
-                'required_if:isAll,false',
+                'required_if:is_all,false',
                 'array',
                 'min:1',
-                Rule::prohibitedIf($this->isAll),
+                Rule::prohibitedIf($this->is_all),
             ],
             'userIds.*' => [
-                'exists:users,id', 
-                Rule::requiredIf(!$this->isAll),
+                'exists:users,id',
+                Rule::requiredIf(!$this->is_all),
             ],
             'title' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string'],
-            'image' => ['nullable', 'file', 'image', 'max:5120'], 
+            'image' => ['nullable', 'file', 'image', 'max:5120'],
         ];
     }
 

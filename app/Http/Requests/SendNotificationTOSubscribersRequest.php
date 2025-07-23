@@ -20,24 +20,29 @@ class SendNotificationTOSubscribersRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-   
+
 
     public function rules(): array
     {
         return [
-            'isAll' => ['required', 'boolean'],
+            'is_all' => ['required', 'boolean'],
             'userIds' => [
-                'required_if:isAll,false','array','min:1',Rule::prohibitedIf($this->isAll),
+                'required_if:is_all,false',
+                'array',
+                'min:1',
+                Rule::prohibitedIf($this->is_all),
             ],
-            'userIds.*' => ['exists:users,id', Rule::requiredIf(!$this->isAll),
-                function($attribute,$value,$fail){
-                    if(!user()->subscriptions()->where('user_id',$value)->exists())
+            'userIds.*' => [
+                'exists:users,id',
+                Rule::requiredIf(!$this->is_all),
+                function ($attribute, $value, $fail) {
+                    if (!user()->subscriptions()->where('user_id', $value)->exists())
                         $fail('you don\'t have permission');
                 }
             ],
             'title' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string'],
-            'image' => ['nullable', 'file', 'image', 'max:5120'], 
+            'image' => ['nullable', 'file', 'image', 'max:5120'],
         ];
     }
 
