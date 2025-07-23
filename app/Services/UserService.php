@@ -21,26 +21,26 @@ class UserService
     {
         $cacheKey = 'admin.users_' . md5(json_encode($filters) . $request->per_page);
 
-//        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
-            $query = QueryBuilder::for(User::class)
-                ->allowedFilters([
-                    AllowedFilter::scope('role'),
-                    AllowedFilter::exact('status'),
-                    AllowedFilter::scope('search'),
-                    AllowedFilter::scope('employee_id'),
-                ])
-                ->with('information');
+        //        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
+        $query = QueryBuilder::for(User::class)
+            ->allowedFilters([
+                AllowedFilter::scope('role'),
+                AllowedFilter::exact('status'),
+                AllowedFilter::scope('search'),
+                AllowedFilter::scope('employee_id'),
+            ])
+            ->with('information');
 
-            // If no 'role' filter is set, exclude admins
-            if (empty($filters['role'])) {
-                info('enter');
-                $query->whereDoesntHave('roles', function ($q) {
-                    $q->whereIn('name', ['admin','user']);
-                });
-            }
+        // If no 'role' filter is set, exclude admins
+        if (empty($filters['role'])) {
+            info('enter');
+            $query->whereDoesntHave('roles', function ($q) {
+                $q->whereIn('name', ['admin', 'user']);
+            });
+        }
 
-            return $query->paginate($request->per_page);
-//        });
+        return $query->paginate($request->per_page);
+        //        });
     }
 
     public function create($data)
@@ -52,7 +52,7 @@ class UserService
 
     public function show(string $id)
     {
-        $user = User::findOrFail($id);
+        $user = User::with(['mealPlans.mealPlanDays.meals', 'information'])->findOrFail($id);
         return $user;
     }
 
@@ -79,7 +79,7 @@ class UserService
             'level_id' => $data['level_id'] ?? $user->level_id,
             'status' => $data['status'] ?? $user->status,
         ]);
-//        return $user->load('currentLevel');
+        //        return $user->load('currentLevel');
         return $user;
     }
     public function destroy(string $id)
@@ -87,25 +87,26 @@ class UserService
         return User::whereId($id)->delete();
     }
 
-    public function sendNotificaionToAdmins(User $newUser){
+    public function sendNotificaionToAdmins(User $newUser)
+    {
 
-        $admins=$this->getAdmins();
+        $admins = $this->getAdmins();
 
         $admins->each->notify(new NewUserRegisteredNotification($newUser));
     }
 
 
-    public function getAdmins(){
+    public function getAdmins()
+    {
         return User::role('admin')->get();
     }
 
     public function getSubscribersForUser(string $userId, $request)
     {
-        $subscribers = User::whereHas('subscriptions', function($query) use ($userId) {
+        $subscribers = User::whereHas('subscriptions', function ($query) use ($userId) {
             $query->where('coach_id', $userId)
-            ->orWhere('dietitian_id', $userId);
-        })->paginate(page: $request->page??1, perPage: $request->per_page??10);
+                ->orWhere('dietitian_id', $userId);
+        })->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
         return $subscribers;
     }
-
 }
