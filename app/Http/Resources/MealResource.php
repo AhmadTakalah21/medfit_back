@@ -15,7 +15,7 @@ class MealResource extends JsonResource
             'type' => $this->type,
             'link' => $this->link,
             'dietitian_id' => $this->dietitian_id,
-            'ingredients' => IngredientResource::collection($this->whenLoaded('ingredients')),
+            'ingredients' => MealIngredientResource::collection($this->whenLoaded('mealIngredients')),
             'created_at' => $this->created_at->format('Y-m-d'),
         ];
     }
