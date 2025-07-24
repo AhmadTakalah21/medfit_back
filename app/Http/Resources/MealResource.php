@@ -12,7 +12,7 @@ class MealResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'description' => $this->description,
-            'type' => $this->type,
+            'type' => (int)$this->type,
             'link' => $this->link,
             'dietitian_id' => $this->dietitian_id,
             'ingredients' => MealIngredientResource::collection($this->whenLoaded('mealIngredients')),
