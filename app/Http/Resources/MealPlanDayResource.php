@@ -10,7 +10,7 @@ class MealPlanDayResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'day' => $this->day,
+            'day' => (int)$this->day,
             'meals' => MealResource::collection($this->whenLoaded('meals')),
         ];
     }
