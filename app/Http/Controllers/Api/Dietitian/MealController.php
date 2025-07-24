@@ -28,7 +28,14 @@ class MealController extends Controller
 
     public function store(StoreMealRequest $request)
     {
-        $meal = $this->mealService->create($request->validated());
+        $data = $request->validated();
+        if ($request->hasFile('link_file')) {
+            $file = $request->file('link_file');
+            $path = $file->store('meals/links', 'public');
+            $data['link'] = $path;
+        }
+        unset($data['link_file']);
+        $meal = $this->mealService->create($data);
         return $this->dataSuccessResponse(
             __('messages.created'),
             new MealResource($meal)
