@@ -13,6 +13,7 @@ class MealService
     public function list(array $filters = [])
     {
         $query = QueryBuilder::for(Meal::class)
+            ->with(['ingredients'])
             ->allowedFilters([
                 AllowedFilter::scope('search'),
                 AllowedFilter::exact('type'),
