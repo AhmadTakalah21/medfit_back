@@ -131,6 +131,11 @@ class User extends Authenticatable
         return $this->belongsToMany(MealPlan::class, 'user_meal_plan');
     }
 
+    public function exercisePlans()
+    {
+        return $this->belongsToMany(ExercisePlan::class, 'user_exercise_plan');
+    }
+
     public function scopeSearch($query, $value)
     {
         return $query->where('name', 'like', "%{$value}%")
