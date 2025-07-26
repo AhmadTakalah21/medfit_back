@@ -10,8 +10,27 @@ use App\Http\Controllers\Api\Admin\PointController;
 use App\Http\Controllers\Api\Admin\StoreController;
 use App\Http\Controllers\Api\Admin\UserController;
 use App\Http\Controllers\Api\Auth\AuthController;
+use App\Services\FirebaseService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::post('/test-fcm', function (\Illuminate\Http\Request $request, FirebaseService $firebaseService) {
+    $request->validate([
+        'token' => 'required|string',
+    ]);
+    $firebaseService->sendToToken(
+        token: $request->token,
+        title: 'Test Notification',
+        body: 'This is a test message from Laravel',
+        image: null,
+        data: [
+            'custom_key' => 'custom_value'
+        ]
+    );
+
+    return response()->json(['message' => 'Notification sent successfully']);
+});
+
 
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
