@@ -6,6 +6,8 @@ use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\StoreUserInformationRequest;
 use App\Http\Requests\User\StoreUserUserRequest;
+use App\Http\Resources\ExercisePlanResource;
+use App\Http\Resources\MealPlanResource;
 use App\Http\Resources\UserResource;
 use App\Services\UserService;
 use Illuminate\Http\Request;
@@ -35,6 +37,43 @@ class UserController extends Controller
         return $this->dataSuccessResponse(
             __('messages.done'),
             new UserResource($user)
+        );
+    }
+
+    public function myMealPlans()
+    {
+        $user = user();
+        
+        // Load meal plans with all related data
+        $mealPlans = $user->mealPlans()
+            ->with([
+                'mealPlanDays.meals.ingredients',
+                'mealPlanDays.meals.mealIngredients.ingredient',
+                'dietitian'
+            ])
+            ->get();
+
+        return $this->dataSuccessResponse(
+            __('messages.done'),
+            MealPlanResource::collection($mealPlans)
+        );
+    }
+
+    public function myExercisePlans()
+    {
+        $user = user();
+        
+        // Load exercise plans with all related data
+        $exercisePlans = $user->exercisePlans()
+            ->with([
+                'exercisePlanDays.exercises',
+                'coach'
+            ])
+            ->get();
+
+        return $this->dataSuccessResponse(
+            __('messages.done'),
+            ExercisePlanResource::collection($exercisePlans)
         );
     }
 }

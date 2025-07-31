@@ -12,6 +12,8 @@ Route::controller(UserController::class)
         Route::middleware('auth:sanctum')->group(function () {
             Route::post('/information', 'addInformation')->name('addInformation');
             Route::get('/', 'show')->name('show');
+            Route::get('/meal-plans', 'myMealPlans')->name('myMealPlans');
+            Route::get('/exercise-plans', 'myExercisePlans')->name('myExercisePlans');
         });
     });
 

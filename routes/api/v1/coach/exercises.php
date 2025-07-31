@@ -28,5 +28,5 @@ Route::controller(ExercisePlanController::class)
     Route::get('/{id}', 'show')->name('show');
     Route::put('/{id}', 'update')->name('update');
     Route::delete('/{id}', 'destroy')->name('destroy');
-    Route::post('/{id}/assign', 'assign')->name('assign');
+    Route::post('/assign', 'assign')->name('assign');
 });
