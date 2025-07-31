@@ -17,7 +17,7 @@ class IngredientResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'unit' => (int)$this->unit,
+            'unit' => (int)$this->unit->value,
             'calories' => $this->calories,
             'carbs' => $this->carbs,
             'proteins' => $this->proteins,

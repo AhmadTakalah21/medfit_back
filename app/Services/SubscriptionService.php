@@ -17,11 +17,22 @@ class SubscriptionService
             ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
     }
 
+    public function getSubscribersByCoach(int $coachId, $perPage = 15)
+    {
+        return User::whereHas('subscriptions', function ($query) use ($coachId) {
+            $query->Where('coach_id', $coachId);
+        })->with(['information', 'subscriptions.dietitian'])->latest()
+            ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
+    }
+
     public function getSubscriberDetails(int $subscriptionId, int $dietitianId)
     {
         return Subscription::where('id', $subscriptionId)
-            ->where('dietitian_id', $dietitianId)
-            ->with(['user.information', 'coach', 'user.levels'])
+            ->where(function ($query) use ($dietitianId) {
+                $query->where('dietitian_id', $dietitianId)
+                    ->orWhere('coach_id', $dietitianId);
+            })
+            ->with(['user.information', 'coach', 'dietitian', 'user.levels'])
             ->firstOrFail();
     }
 
