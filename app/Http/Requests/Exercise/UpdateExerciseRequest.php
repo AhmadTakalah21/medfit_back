@@ -15,7 +15,7 @@ class UpdateExerciseRequest extends FormRequest
     {
         return [
             'name' => 'sometimes|required|string|max:255',
-            'description' => 'sometimes|required|string',
+            'description' => 'sometimes|required',
             'type' => 'sometimes|required|string|max:255',
         ];
     }

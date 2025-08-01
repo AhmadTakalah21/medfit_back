@@ -29,12 +29,15 @@ class ExerciseController extends Controller
     public function store(StoreExerciseRequest $request)
     {
         $data = $request->validated();
+        
+        // Handle file upload
         if ($request->hasFile('link_file')) {
             $file = $request->file('link_file');
             $path = $file->store('exercises/links', 'public');
             $data['link'] = $path;
         }
         unset($data['link_file']);
+        
         $exercise = $this->exerciseService->create($data);
         return $this->dataSuccessResponse(
             __('messages.created'),
@@ -53,7 +56,9 @@ class ExerciseController extends Controller
 
     public function update(UpdateExerciseRequest $request, Exercise $exercise)
     {
-        $exercise = $this->exerciseService->update($exercise, $request->validated());
+        $data = $request->validated();
+        
+        $exercise = $this->exerciseService->update($exercise, $data);
         return $this->dataSuccessResponse(
             __('messages.updated'),
             new ExerciseResource($exercise)
@@ -65,4 +70,5 @@ class ExerciseController extends Controller
         $this->exerciseService->delete($exercise);
         return $this->successResponse(__('messages.deleted'));
     }
+
 } 
