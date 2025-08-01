@@ -52,7 +52,7 @@ class ExerciseService
 
     public function find(int $id): ?Exercise
     {
-        return Exercise::findOrFail($id);
+        return Exercise::find($id);
     }
 
     /**

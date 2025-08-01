@@ -67,6 +67,10 @@ class ExerciseController extends Controller
 
     public function destroy(Exercise $exercise)
     {
+        $exercise = $this->exerciseService->find($exercise->id);
+        if ($exercise->coach_id !== auth()->id()) {
+            return $this->errorResponse(__('messages.unauthorized'), 403);
+        }
         $this->exerciseService->delete($exercise);
         return $this->successResponse(__('messages.deleted'));
     }

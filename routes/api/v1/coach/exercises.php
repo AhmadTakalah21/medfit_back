@@ -13,8 +13,8 @@ Route::controller(ExerciseController::class)
     Route::get('/', 'index')->name('index');
     Route::post('/', 'store')->name('store');
     Route::get('/{id}', 'show')->name('show');
-    Route::put('/{id}', 'update')->name('update');
-    Route::delete('/{id}', 'destroy')->name('destroy');
+    Route::put('/{exercise}', 'update')->name('update');
+    Route::delete('/{exercise}', 'destroy')->name('destroy');
 });
 
 Route::controller(ExercisePlanController::class)
