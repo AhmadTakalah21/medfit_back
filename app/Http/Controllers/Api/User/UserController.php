@@ -40,10 +40,10 @@ class UserController extends Controller
         );
     }
 
-    public function myMealPlans()
+    public function myMealPlans(Request $request)
     {
         $user = user();
-        
+
         // Load meal plans with all related data
         $mealPlans = $user->mealPlans()
             ->with([
@@ -51,9 +51,9 @@ class UserController extends Controller
                 'mealPlanDays.meals.mealIngredients.ingredient',
                 'dietitian'
             ])
-            ->get();
+            ->paginate($request->per_page);
 
-        return $this->dataSuccessResponse(
+        return $this->paginateSuccessResponse(
             __('messages.done'),
             MealPlanResource::collection($mealPlans)
         );
@@ -62,7 +62,7 @@ class UserController extends Controller
     public function myExercisePlans()
     {
         $user = user();
-        
+
         // Load exercise plans with all related data
         $exercisePlans = $user->exercisePlans()
             ->with([
