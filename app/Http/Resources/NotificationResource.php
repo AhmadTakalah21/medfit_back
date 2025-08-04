@@ -19,9 +19,9 @@ class NotificationResource extends JsonResource
             'title' => $this->title,
             'message' => $this->message,
             'data' => $this->data,
-            'image_url'=> $this->image_url,
+            'image_url' => $this->image_url,
             'sender_id' => $this->sender_id,
-            'created_at' => $this->created_at->toDateTimeString(),
+            'created_at' => $this->created_at?->toDateTimeString(),
         ];
     }
 }
