@@ -26,10 +26,10 @@ class CoachController extends Controller
         );
     }
 
-    public function getSubscriberDetails(int $subscriptionId)
+    public function getSubscriberDetails(int $subscriberId)
     {
         $coachId = auth('sanctum')->id();
-        $subscriber = $this->subscriptionService->getSubscriberDetails($subscriptionId, $coachId);
+        $subscriber = $this->subscriptionService->getSubscriberDetails($subscriberId, $coachId);
 
         return $this->dataSuccessResponse(
             __('messages.subscriber_retrieved'),
@@ -37,12 +37,12 @@ class CoachController extends Controller
         );
     }
 
-    public function updateSubscriber(UpdateSubscriberRequest $request, int $subscriptionId)
+    public function updateSubscriber(UpdateSubscriberRequest $request, int $subscriberId)
     {
         $coachId = auth('sanctum')->id();
 
         // Verify the subscription belongs to this dietitian
-        $subscription = $this->subscriptionService->getSubscriberDetails($subscriptionId, $coachId);
+        $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $coachId);
 
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
@@ -51,10 +51,15 @@ class CoachController extends Controller
     }
 
 
-    public function getSubscriberHistory(int $subscriptionId)
+    public function getSubscriberHistory(int $subscriberId)
     {
         $coachId = auth('sanctum')->id();
-        $subscriber = $this->subscriptionService->getSubscriberDetails($subscriptionId, $coachId);
+        
+        // First verify the subscription belongs to this coach
+        $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $coachId);
+        
+        // Then get the subscriber history
+        $subscriber = $this->subscriptionService->getSubscriberHistory($subscriberId);
 
         return $this->dataSuccessResponse(
             __('messages.subscriber_history_retrieved'),

@@ -25,12 +25,12 @@ class SubscriptionService
             ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
     }
 
-    public function getSubscriberDetails(int $subscriptionId, int $dietitianId)
+    public function getSubscriberDetails(int $subscriberId, int $followerId)
     {
-        return Subscription::where('id', $subscriptionId)
-            ->where(function ($query) use ($dietitianId) {
-                $query->where('dietitian_id', $dietitianId)
-                    ->orWhere('coach_id', $dietitianId);
+        return Subscription::where('user_id', $subscriberId)
+            ->where(function ($query) use ($followerId) {
+                $query->where('dietitian_id', $followerId)
+                    ->orWhere('coach_id', $followerId);
             })
             ->with(['user.information', 'coach', 'dietitian', 'user.levels'])
             ->firstOrFail();
@@ -40,15 +40,6 @@ class SubscriptionService
     {
         return DB::transaction(function () use ($userId, $data) {
             $user = User::findOrFail($userId);
-
-            // Update user basic info if provided
-            if (isset($data['name'])) {
-                $user->update(['name' => $data['name']]);
-            }
-
-            if (isset($data['phone'])) {
-                $user->update(['phone' => $data['phone']]);
-            }
 
             // Update or create information
             $informationData = array_intersect_key($data, array_flip([
@@ -74,9 +65,9 @@ class SubscriptionService
         });
     }
 
-    public function getSubscriberHistory(int $userId)
+    public function getSubscriberHistory(int $subscriberId)
     {
-        return User::where('id', $userId)
+        return User::where('id', $subscriberId)
             ->with(['informations' => function ($query) {
                 $query->orderBy('created_at', 'desc');
             }, 'levels'])
