@@ -43,7 +43,7 @@ class UserController extends Controller
     public function myMealPlans(Request $request)
     {
         $user = user();
-        
+
         // Load meal plans with all related data
         $mealPlans = $user->mealPlans()
             ->with([
@@ -62,7 +62,7 @@ class UserController extends Controller
     public function myExercisePlans(Request $request)
     {
         $user = user();
-        
+
         // Load exercise plans with all related data
         $exercisePlans = $user->exercisePlans()
             ->with([

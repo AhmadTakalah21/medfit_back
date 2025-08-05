@@ -15,11 +15,12 @@ class SettingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'name'=>$this->name,
-            'app_url_android'=>$this->app_url_android,
-            'app_url_ios'=>$this->app_url_ios,
-            'email'=>$this->email,
-            'support_phone_number'=>$this->support_phone_number
+            'name' => $this->name,
+            'app_url_android' => $this->app_url_android,
+            'app_url_ios' => $this->app_url_ios,
+            'email' => $this->email,
+            'support_phone_number' => $this->support_phone_number,
+            'psychological_support_number' => $this->psychological_support_number
 
         ];
     }

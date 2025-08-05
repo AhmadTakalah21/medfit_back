@@ -60,7 +60,7 @@ class LevelService
             $level->image_path = uploadToPublic($data['image'], 'levels');
         }
         $level->save();
-        
+
         $level = $this->show($id);
         return $level;
     }

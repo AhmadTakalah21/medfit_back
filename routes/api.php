@@ -53,6 +53,8 @@ require __DIR__ . '/api/v1/admin/notifications.php';
 require __DIR__ . '/api/v1/admin/levels.php';
 require __DIR__ . '/api/v1/coach/exercises.php';
 require __DIR__ . '/api/v1/coach/users.php';
+require __DIR__ . '/api/v1/users/levels.php';
+require __DIR__ . '/api/v1/users/notifications.php';
 
 
 require __DIR__ . '/api/v1/coach/notifications.php';

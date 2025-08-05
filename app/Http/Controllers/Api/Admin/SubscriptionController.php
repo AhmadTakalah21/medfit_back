@@ -26,7 +26,7 @@ class SubscriptionController extends Controller
             ->latest()
             ->paginate($perPage);
 
-        return $this->dataSuccessResponse(
+        return $this->paginateSuccessResponse(
             __('messages.subscriptions_retrieved'),
             SubscriptionResource::collection($subscriptions)
         );
