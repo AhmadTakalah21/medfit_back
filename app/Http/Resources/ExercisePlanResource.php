@@ -16,7 +16,7 @@ class ExercisePlanResource extends JsonResource
     public function toArray($request)
     {
         // Get existing exercise plan days
-        $existingDays = $this->whenLoaded('exercisePlanDays', collect(), collect());
+        $existingDays = $this->exercisePlanDays ?? collect();
         
         // Create a collection of all 7 days
         $allDays = collect();

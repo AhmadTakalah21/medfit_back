@@ -20,9 +20,7 @@ class ExercisePlanDayResource extends JsonResource
             'exercise_plan_id' => $this->exercise_plan_id,
             'day' => $this->day,
             'day_name' => $this->getDayName($this->day),
-            'exercises' => $this->when($this->id !== null, function () {
-                return ExerciseResource::collection($this->whenLoaded('exercises'));
-            }, collect([])),
+            'exercises' => $this->id !== null ? ExerciseResource::collection($this->exercises ?? collect()) : collect([]),
         ];
     }
     
