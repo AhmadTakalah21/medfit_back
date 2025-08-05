@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Http\Resources\User\UserInformationResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\SubscriptionResource;
 
 class UserResource extends JsonResource
 {
@@ -26,6 +27,7 @@ class UserResource extends JsonResource
             'status' => $this['status'],
             'role' => $this->roles?->pluck('name')?->implode(', '),
             'information' => new UserInformationResource($this->whenLoaded('information')),
+            'subscription' => new SubscriptionResource($this->whenLoaded('subscription')),
             'meal_plans' => MealPlanResource::collection($this->whenLoaded('mealPlans')),
             'created_at' => $this['created_at']->toDateTimeString(),
         ];

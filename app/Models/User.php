@@ -116,6 +116,11 @@ class User extends Authenticatable
         return $this->hasMany(Subscription::class, 'user_id');
     }
 
+    public function subscription(): HasOne
+    {
+        return $this->hasOne(Subscription::class)->latest();
+    }
+
     public function coachSubscriptions(): HasMany
     {
         return $this->hasMany(Subscription::class, 'coach_id');

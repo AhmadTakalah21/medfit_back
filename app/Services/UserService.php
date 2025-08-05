@@ -29,11 +29,10 @@ class UserService
                 AllowedFilter::scope('search'),
                 AllowedFilter::scope('employee_id'),
             ])
-            ->with('information');
+            ->with('information', 'subscription');
 
         // If no 'role' filter is set, exclude admins
         if (empty($filters['role'])) {
-            info('enter');
             $query->whereDoesntHave('roles', function ($q) {
                 $q->whereIn('name', ['admin', 'user']);
             });
