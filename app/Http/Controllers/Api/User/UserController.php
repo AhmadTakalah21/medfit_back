@@ -40,7 +40,7 @@ class UserController extends Controller
         );
     }
 
-    public function myMealPlans()
+    public function myMealPlans(Request $request)
     {
         $user = user();
         
@@ -51,15 +51,15 @@ class UserController extends Controller
                 'mealPlanDays.meals.mealIngredients.ingredient',
                 'dietitian'
             ])
-            ->get();
+            ->paginate($request->per_page);
 
-        return $this->dataSuccessResponse(
+        return $this->paginateSuccessResponse(
             __('messages.done'),
             MealPlanResource::collection($mealPlans)
         );
     }
 
-    public function myExercisePlans()
+    public function myExercisePlans(Request $request)
     {
         $user = user();
         
@@ -69,9 +69,9 @@ class UserController extends Controller
                 'exercisePlanDays.exercises',
                 'coach'
             ])
-            ->get();
+            ->paginate($request->per_page);
 
-        return $this->dataSuccessResponse(
+        return $this->paginateSuccessResponse(
             __('messages.done'),
             ExercisePlanResource::collection($exercisePlans)
         );
