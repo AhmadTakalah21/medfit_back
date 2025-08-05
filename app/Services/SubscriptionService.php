@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Information;
 use App\Models\Point;
 use App\Models\Subscription;
 use App\Models\User;
@@ -55,7 +56,8 @@ class SubscriptionService
             ]));
 
             if (!empty($informationData)) {
-                $user->information()->updateOrCreate(
+                // Use the Information model directly to avoid ambiguous column issues
+                Information::updateOrCreate(
                     ['user_id' => $userId],
                     $informationData
                 );
