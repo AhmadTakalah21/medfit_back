@@ -34,11 +34,11 @@ class DietitianController extends Controller
     /**
      * Get detailed information about a specific subscriber
      */
-    public function getSubscriberDetails(int $subscriptionId)
+    public function getSubscriberDetails(int $subscriberId)
     {
         $dietitianId = auth('sanctum')->id();
 
-        $subscription = $this->subscriptionService->getSubscriberDetails($subscriptionId, $dietitianId);
+        $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $dietitianId);
 
         return $this->dataSuccessResponse(__('messages.subscriber_details_retrieved'), new SubscriptionResource($subscription));
     }
@@ -46,12 +46,12 @@ class DietitianController extends Controller
     /**
      * Update subscriber information (weight, height, etc.)
      */
-    public function updateSubscriber(UpdateSubscriberRequest $request, int $subscriptionId)
+    public function updateSubscriber(UpdateSubscriberRequest $request, int $subscriberId)
     {
         $dietitianId = auth('sanctum')->id();
 
         // Verify the subscription belongs to this dietitian
-        $subscription = $this->subscriptionService->getSubscriberDetails($subscriptionId, $dietitianId);
+        $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $dietitianId);
 
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
@@ -62,14 +62,14 @@ class DietitianController extends Controller
     /**
      * Get subscriber history (all information records and level changes)
      */
-    public function getSubscriberHistory(int $subscriptionId)
+    public function getSubscriberHistory(int $subscriberId)
     {
         $dietitianId = auth('sanctum')->id();
 
         // Verify the subscription belongs to this dietitian
-        $subscription = $this->subscriptionService->getSubscriberDetails($subscriptionId, $dietitianId);
+        $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $dietitianId);
 
-        $subscriberHistory = $this->subscriptionService->getSubscriberHistory($subscription->user_id);
+        $subscriberHistory = $this->subscriptionService->getSubscriberHistory($subscriberId);
 
         return $this->dataSuccessResponse(__('messages.subscriber_history_retrieved'), new SubscriberHistoryResource($subscriberHistory));
     }

@@ -16,13 +16,13 @@ Route::controller(DietitianController::class)
         Route::get('/users/customers', 'getSubscribers')->name('subscribers.index');
 
         // Get detailed information about a specific subscriber
-        Route::get('/subscribers/{subscriptionId}', 'getSubscriberDetails')->name('subscribers.show');
+        Route::get('/subscribers/{subscriberId}', 'getSubscriberDetails')->name('subscribers.show');
 
         // Update subscriber information (weight, height, etc.)
-        Route::put('/subscribers/{subscriptionId}', 'updateSubscriber')->name('subscribers.update');
+        Route::put('/subscribers/{subscriberId}', 'updateSubscriber')->name('subscribers.update');
 
         // Get subscriber history (all information records and level changes)
-        Route::get('/subscribers/{subscriptionId}/history', 'getSubscriberHistory')->name('subscribers.history');
+        Route::get('/subscribers/{subscriberId}/history', 'getSubscriberHistory')->name('subscribers.history');
 
         // Add points to subscribers
         Route::post('/points/add', 'addPoints')->name('points.add');
