@@ -14,11 +14,9 @@ class UpdateSubscriberRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // 'name' => ['nullable', 'string', 'max:255'],
-            // 'phone' => ['nullable', 'string', 'regex:/^\+?[0-9]{10,15}$/'],
-            // 'age' => ['nullable', 'integer', 'min:1', 'max:120'],
-            'weight' => ['nullable', 'integer', 'min:1', 'max:500'],
-            'length' => ['nullable', 'integer', 'min:30', 'max:300'],
+            'age' => ['required', 'integer', 'min:1', 'max:120'],
+            'weight' => ['required', 'integer', 'min:1', 'max:500'],
+            'length' => ['required', 'integer', 'min:30', 'max:300'],
             'chronic_diseases' => ['nullable', 'string', 'max:1000'],
             'waist_circumference' => ['nullable', 'numeric', 'min:10', 'max:200'],
             'chest' => ['nullable', 'numeric', 'min:10', 'max:200'],
