@@ -25,9 +25,7 @@ class StoreCodeRequest extends FormRequest
     {
         return [
             'code' => ['required', 'string', 'max:255', 'unique:codes,code'],
-            // 'status' => ['nullable', 'string', Rule::in(CodeStatusEnum::values())],
-            'start_date' => ['required', 'date', 'after_or_equal:now', 'before:end_date'],
-            'end_date' => ['required', 'date', 'after:start_date'],
+            'validity_days' => ['required', 'integer', 'min:1', 'max:365'],
         ];
     }
 
@@ -44,5 +42,4 @@ class StoreCodeRequest extends FormRequest
             'end_date.after' => 'The end date must be after the start date.',
         ];
     }
-
 }

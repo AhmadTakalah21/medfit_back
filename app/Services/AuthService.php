@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\CodeStatusEnum;
 use App\Enums\CodeUserStatusEnum;
 use App\Enums\UserStatusEnum;
 use App\Models\Code;
@@ -9,6 +10,7 @@ use App\Models\User;
 use App\Traits\ResponseTrait;
 use Exception;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
 
@@ -24,15 +26,22 @@ class AuthService
 
     public function login($user, $data)
     {
-
+        //
         if ($user && Hash::check($data['password'], $user->password)) {
-            if (
-                $user->roles->pluck('name')->implode(', ') == 'user' &&
-                ($user->status == UserStatusEnum::EXPIRED->value ||
-                    // $user->status == UserStatusEnum::PENDING->value ||
-                    $user->status == UserStatusEnum::INACTIVE->value)
-            ) {
-                throw new Exception(__('exception.user_invalid'));
+            if ($user->roles->pluck('name')->contains('user')) {
+                $now = now();
+
+                $hasValidCode = DB::table('code_user')
+                    ->join('codes', 'code_user.code_id', '=', 'codes.id')
+                    ->where('code_user.user_id', $user->id)
+                    ->where('code_user.status', CodeUserStatusEnum::ACTIVE->value)
+                    ->where('codes.status', CodeStatusEnum::ACTIVE->value)
+                    ->whereRaw('DATE_ADD(code_user.created_at, INTERVAL codes.validity_days DAY) > ?', [$now])
+                    ->exists();
+
+                if (!$hasValidCode || $user->status == UserStatusEnum::INACTIVE->value) {
+                    throw new Exception(__('exception.user_invalid'));
+                }
             }
             $tokenResult = $user->createToken('auth_token');
             $token = $tokenResult->plainTextToken;

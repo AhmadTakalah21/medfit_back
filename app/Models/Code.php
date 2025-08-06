@@ -13,11 +13,12 @@ class Code extends Model
     protected $fillable = [
         'code',
         'status',
-        'start_date',
-        'end_date'
+        'expiration_date',
+        // 'start_date',
+        // 'end_date'
     ];
-   
-    
+
+
     public function users()
     {
         return $this->belongsToMany(User::class)->withTimestamps()->withPivot('status');

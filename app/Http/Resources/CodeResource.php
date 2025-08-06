@@ -18,8 +18,7 @@ class CodeResource extends JsonResource
         return [
             'id' => $this->id,
             'code' => $this->code,
-            'start_date' => $this->start_date,
-            'end_date' => $this->end_date,
+            'validity_days' => $this->validity_days,
             'status' => $this->status ?? CodeStatusEnum::ACTIVE->value,
         ];
     }
