@@ -13,7 +13,7 @@ class Code extends Model
     protected $fillable = [
         'code',
         'status',
-        'expiration_date',
+        'validity_days',
         // 'start_date',
         // 'end_date'
     ];
