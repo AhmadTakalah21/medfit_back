@@ -45,7 +45,7 @@ class AuthService
                     ->exists();
 
                 if (!$hasValidCode) {
-                    throw new ValidationException(__('validation.required', ['attribute' => 'Code']));
+                    throw new Exception(__('validation.required', ['attribute' => 'Code']), 422);
                 }
                 if ($user->status == UserStatusEnum::INACTIVE->value) {
                     throw new Exception(__('exception.user_invalid'));
