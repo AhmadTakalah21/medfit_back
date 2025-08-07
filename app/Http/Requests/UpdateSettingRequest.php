@@ -26,7 +26,8 @@ class UpdateSettingRequest extends FormRequest
             'app_url_android' => ['nullable', 'string', 'max:255'],
             'app_url_ios' => ['nullable', 'string', 'max:255'],
             'email' => ['sometimes', 'email'],
-            'support_phone_number' => ['sometimes', 'string', 'max:255']
+            'support_phone_number' => ['sometimes', 'string', 'max:255'],
+            'psychological_support_number' =>  ['sometimes', 'string', 'max:255']
         ];
     }
 }
