@@ -9,7 +9,7 @@ Route::controller(UserController::class)
     ->name('v1.users.')
     // ->middleware('auth:sanctum')
     ->group(function () {
-        Route::middleware('auth:sanctum')->group(function () {
+        Route::middleware(['auth:sanctum', 'valid.code'])->group(function () {
             Route::post('/information', 'addInformation')->name('addInformation');
             Route::get('/', 'show')->name('show');
             Route::get('/meal-plans', 'myMealPlans')->name('myMealPlans');

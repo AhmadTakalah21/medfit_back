@@ -29,6 +29,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'check.role' => \App\Http\Middleware\CheckRole::class,
+            'valid.code' => \App\Http\Middleware\EnsureValidCode::class,
+
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
