@@ -35,11 +35,6 @@ class StoreCodeRequest extends FormRequest
             'code.required' => 'The code field is required.',
             'code.unique' => 'This code already exists.',
             'code.max' => 'The code may not be greater than 255 characters.',
-            'start_date.required' => 'The start date is required.',
-            'start_date.after_or_equal' => 'The start date must be today or in the future.',
-            'start_date.before' => 'The start date must be before the end date.',
-            'end_date.required' => 'The end date is required.',
-            'end_date.after' => 'The end date must be after the start date.',
         ];
     }
 }

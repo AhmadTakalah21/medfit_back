@@ -29,8 +29,8 @@ class AuthService
         //
         if ($user && Hash::check($data['password'], $user->password)) {
             if ($user->roles->pluck('name')->contains('user')) {
-                $now = now();
-
+                $now = now()->toDateTimeString();
+                
                 $hasValidCode = DB::table('code_user')
                     ->join('codes', 'code_user.code_id', '=', 'codes.id')
                     ->where('code_user.user_id', $user->id)
