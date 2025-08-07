@@ -6,6 +6,7 @@ use App\Enums\CodeStatusEnum;
 use App\Enums\CodeUserStatusEnum;
 use App\Enums\UserStatusEnum;
 use App\Models\Code;
+use App\Models\CodeUser;
 use App\Models\User;
 use App\Traits\ResponseTrait;
 use Exception;
@@ -76,7 +77,13 @@ class AuthService
         $user['token'] = $token;
 
         $code = Code::where('code', $data['code'])->first();
-        $user->codes()->attach($code->id, ['status' => CodeUserStatusEnum::ACTIVE->value]);
+        // $user->codes()->attach($code->id, ['status' => CodeUserStatusEnum::ACTIVE->value]);
+        CodeUser::create([
+            'user_id' => $user->id,
+            'code_id' => $code->id,
+            'status' => CodeUserStatusEnum::ACTIVE->value,
+            'created_at' => now(),
+        ]);
         return $user;
     }
 
