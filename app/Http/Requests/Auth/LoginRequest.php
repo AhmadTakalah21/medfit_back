@@ -47,6 +47,13 @@ class LoginRequest extends FormRequest
                     ->exists();
 
                 if (!$hasValidCode) {
+                    DB::table('code_user')
+                        ->where('user_id', $user->id)
+                        ->where('status', CodeUserStatusEnum::ACTIVE->value)
+                        ->update([
+                            'status' => CodeUserStatusEnum::EXPIRED->value,
+                            'updated_at' => now(),
+                        ]);
                     if ($this->filled('code')) {
                         $code = \App\Models\Code::where('code', $this->input('code'))
                             ->where('status', CodeStatusEnum::ACTIVE->value)
@@ -62,7 +69,6 @@ class LoginRequest extends FormRequest
                             } catch (\Throwable $e) {
                                 // تجاهل الخطأ إذا كان مرتبط مسبقاً (unique)
                             }
-                            dd(2);
                             // إعادة التحقق مرة أخرى
                             $hasValidCode = DB::table('code_user')
                                 ->join('codes', 'code_user.code_id', '=', 'codes.id')
