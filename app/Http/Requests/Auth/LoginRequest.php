@@ -52,7 +52,6 @@ class LoginRequest extends FormRequest
                             ->where('status', CodeStatusEnum::ACTIVE->value)
                             ->first();
 
-                        dd($code);
                         if ($code) {
                             try {
                                 $user->codes()->attach($code->id, [
@@ -63,7 +62,7 @@ class LoginRequest extends FormRequest
                             } catch (\Throwable $e) {
                                 // تجاهل الخطأ إذا كان مرتبط مسبقاً (unique)
                             }
-
+                            dd(2);
                             // إعادة التحقق مرة أخرى
                             $hasValidCode = DB::table('code_user')
                                 ->join('codes', 'code_user.code_id', '=', 'codes.id')
