@@ -9,8 +9,15 @@ use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Resources\LoginResource;
 use App\Http\Resources\RoleResource;
 use App\Http\Resources\UserResource;
+use App\Mail\SendResetCodeMail;
+use App\Models\User;
 use App\Services\AuthService;
 use App\Services\UserService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
@@ -50,5 +57,79 @@ class AuthController extends Controller
         $roles = $this->authService->roles();
         $data = RoleResource::collection($roles);
         return $this->dataSuccessResponse('Login Successfully', $roles);
+    }
+
+
+    public function sendResetCode(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            throw ValidationException::withMessages([
+                'email' => [__('messages.email_not_found')],
+            ]);
+        }
+
+        $code = rand(100000, 999999); // 6 digits
+        $key = 'password_reset_' . $request->email;
+        Cache::put($key, $code, now()->addMinutes(10));
+
+        Mail::to($request->email)->send(new SendResetCodeMail($code));
+
+        return response()->json(['message' => __('messages.code_sent')]);
+    }
+
+    public function verifyResetCode(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'code' => 'required|digits:6',
+        ]);
+
+        $key = 'password_reset_' . $request->email;
+        $storedCode = Cache::get($key);
+
+        if (!$storedCode || $storedCode != $request->code) {
+            throw ValidationException::withMessages([
+                'code' => [__('messages.invalid_or_expired_code')],
+            ]);
+        }
+
+        return response()->json(['message' => __('messages.code_verified')]);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'code' => 'required|digits:6',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $key = 'password_reset_' . $request->email;
+        $storedCode = Cache::get($key);
+
+        if (!$storedCode || $storedCode != $request->code) {
+            throw ValidationException::withMessages([
+                'code' => [__('messages.invalid_or_expired_code')],
+            ]);
+        }
+
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            throw ValidationException::withMessages([
+                'email' => [__('messages.user_not_found')],
+            ]);
+        }
+
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        Cache::forget($key);
+
+        return response()->json(['message' => __('messages.password_reset_success')]);
     }
 }

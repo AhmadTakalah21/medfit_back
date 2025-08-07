@@ -31,4 +31,15 @@ return [
 
     'points_added_successfully' => "Points added successfully",
     'one_or_more_selected_subscribers_do_not_exist_or_are_not_assigned_to_you' => "One or more selected subscribers do not exist or are not assigned to you",
+
+    'email_not_found' => 'Email address not found.',
+    'code_sent' => 'A verification code has been sent to your email.',
+    'invalid_or_expired_code' => 'Invalid or expired verification code.',
+    'code_verified' => 'Verification code is correct.',
+    'password_reset_success' => 'Password has been reset successfully.',
+    'reset_code_subject' => 'Password Reset Code',
+    'hello' => 'Hello,',
+    'your_reset_code_is' => 'Your password reset code is:',
+    'code_expiry_notice' => 'This code will expire in 10 minutes.',
+
 ];

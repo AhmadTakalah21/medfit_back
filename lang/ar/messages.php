@@ -9,14 +9,14 @@ return [
     'general_error' => 'حدث خطأ في العملية',
 
     'user_registred' => 'تم انشاء الحساب بنجاح , يرجى الانتظار الان حتى يتم تأكيد حسابك من قبل المشرف .',
-    
+
     // Dietitian messages
     'subscribers_retrieved' => 'تم استرجاع المشتركين بنجاح',
     'subscriber_details_retrieved' => 'تم استرجاع تفاصيل المشترك بنجاح',
     'subscriber_updated_successfully' => 'تم تحديث معلومات المشترك بنجاح',
     'subscriber_history_retrieved' => 'تم استرجاع تاريخ المشترك بنجاح',
     'unauthorized' => 'غير مصرح لك بالوصول إلى هذا المورد',
-    
+
     // Admin subscription messages
     'subscriptions_retrieved' => 'تم استرجاع الاشتراكات بنجاح',
     'subscription_assigned_successfully' => 'تم تعيين المشترك بنجاح',
@@ -32,4 +32,16 @@ return [
 
     'points_added_successfully' => "تم اضافة النقاط بنجاح",
     'one_or_more_selected_subscribers_do_not_exist_or_are_not_assigned_to_you' => "يوجد عدد من المشتركين المختارين غير موجودين أو غير معينين لك",
+
+    'email_not_found' => 'البريد الإلكتروني غير موجود.',
+    'code_sent' => 'تم إرسال كود التحقق إلى بريدك الإلكتروني.',
+    'invalid_or_expired_code' => 'كود التحقق غير صحيح أو منتهي الصلاحية.',
+    'code_verified' => 'تم التحقق من الكود بنجاح.',
+    'password_reset_success' => 'تم تغيير كلمة المرور بنجاح.',
+    'reset_code_subject' => 'رمز إعادة تعيين كلمة المرور',
+    'hello' => 'مرحباً،',
+    'your_reset_code_is' => 'رمز إعادة تعيين كلمة المرور الخاص بك هو:',
+    'code_expiry_notice' => 'ينتهي هذا الرمز خلال 10 دقائق.',
+
+
 ];
