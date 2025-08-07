@@ -61,11 +61,8 @@ class LoginRequest extends FormRequest
 
                         if ($code) {
                             try {
-                                $user->codes()->attach($code->id, [
-                                    'status' => CodeUserStatusEnum::ACTIVE->value,
-                                    'created_at' => now(),
-                                    'updated_at' => now(),
-                                ]);
+                                
+                                $user->codes()->attach($code->id, ['status' => CodeUserStatusEnum::ACTIVE->value]);
                             } catch (\Throwable $e) {
                                 // تجاهل الخطأ إذا كان مرتبط مسبقاً (unique)
                             }
