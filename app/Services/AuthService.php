@@ -13,6 +13,8 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
+
 use Spatie\Permission\Models\Role;
 
 class AuthService
@@ -31,8 +33,8 @@ class AuthService
         if ($user && Hash::check($data['password'], $user->password)) {
             if ($user->roles->pluck('name')->contains('user')) {
                 $now = now()->toDateTimeString();
-                Log::info('NOW: ' . $now);
-                Log::info('USER CREATED_AT: ' . DB::table('code_user')->where('user_id', $user->id)->value('created_at'));
+                // Log::info('NOW: ' . $now);
+                // Log::info('USER CREATED_AT: ' . DB::table('code_user')->where('user_id', $user->id)->value('created_at'));
 
                 $hasValidCode = DB::table('code_user')
                     ->join('codes', 'code_user.code_id', '=', 'codes.id')
@@ -42,7 +44,10 @@ class AuthService
                     ->whereRaw('DATE_ADD(code_user.created_at, INTERVAL codes.validity_days DAY) > ?', [$now])
                     ->exists();
 
-                if (!$hasValidCode || $user->status == UserStatusEnum::INACTIVE->value) {
+                if (!$hasValidCode) {
+                    throw new ValidationException(__('validation.required', ['attribute' => 'Code']));
+                }
+                if ($user->status == UserStatusEnum::INACTIVE->value) {
                     throw new Exception(__('exception.user_invalid'));
                 }
             }
