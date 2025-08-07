@@ -46,17 +46,14 @@ class LoginRequest extends FormRequest
                     ->whereRaw('DATE_ADD(code_user.created_at, INTERVAL codes.validity_days DAY) > ?', [$now])
                     ->exists();
 
-                // إذا لم يوجد كود صالح
                 if (!$hasValidCode) {
-
-                    // إذا الريكوست يحتوي على code
                     if ($this->filled('code')) {
                         $code = \App\Models\Code::where('code', $this->input('code'))
                             ->where('status', CodeStatusEnum::ACTIVE->value)
                             ->first();
 
+                        dd($code);
                         if ($code) {
-                            // ربط المستخدم بالكود مع تحديد الحالة
                             try {
                                 $user->codes()->attach($code->id, [
                                     'status' => CodeUserStatusEnum::ACTIVE->value,
