@@ -5,6 +5,7 @@ namespace App\Http\Requests\Auth;
 use App\Enums\CodeStatusEnum;
 use App\Enums\CodeUserStatusEnum;
 use App\Enums\UserStatusEnum;
+use App\Models\CodeUser;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Validator;
@@ -61,7 +62,13 @@ class LoginRequest extends FormRequest
 
                         if ($code) {
 
-                            $user->codes()->create(['code_id' => $code->id, 'status' => CodeUserStatusEnum::ACTIVE->value]);
+                            // $user->codes()->create(['code_id' => $code->id, 'status' => CodeUserStatusEnum::ACTIVE->value]);
+                            CodeUser::create([
+                                'user_id' => $user->id,
+                                'code_id' => $code->id,
+                                'status' => CodeUserStatusEnum::ACTIVE->value,
+                                'created_at' => now(),
+                            ]);
 
                             // إعادة التحقق مرة أخرى
                             $hasValidCode = DB::table('code_user')
