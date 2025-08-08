@@ -103,7 +103,7 @@ class User extends Authenticatable
 
     public function points(): HasMany
     {
-        return $this->hasMany(Point::class);
+        return $this->hasMany(Point::class, 'subscriber_id');
     }
 
     public function getTotalPointsAttribute()
