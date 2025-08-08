@@ -25,7 +25,12 @@ class Item extends Model
     {
         return $this->belongsTo(Level::class);
     }
-
+    public function scopeType($query, $value)
+    {
+        $query->whereHas('level', function ($q) use ($value) {
+            $q->where('type', $value);
+        });
+    }
     public function scopeSearch($query, $value)
     {
         return $query->where(function ($q) use ($value) {

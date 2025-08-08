@@ -20,6 +20,7 @@ class ItemService
                 ->with(['currentTranslation', 'level'])
                 ->allowedFilters([
                     AllowedFilter::scope('search'),
+                    AllowedFilter::scope('type'),
                     AllowedFilter::exact('level_id'),
                 ])
                 ->paginate($request->per_page);
