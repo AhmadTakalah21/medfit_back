@@ -28,9 +28,9 @@ class SendSubscriptionReminders extends Command
     public function handle()
     {
         $users = User::query()
-        ->where('subscription_ends_at', '<=', now()->addWeek())
-        ->where('subscription_ends_at', '>', now())
-        ->cursor(); 
+            ->where('subscription_ends_at', '<=', now()->addWeek())
+            ->where('subscription_ends_at', '>', now())
+            ->cursor();
 
         $count = 0;
 
@@ -38,12 +38,12 @@ class SendSubscriptionReminders extends Command
             $daysLeft = now()->diffInDays($user->subscription_ends_at);
             $user->notify(new SubscriptionExpiryNotification($daysLeft));
             $count++;
-            
+
             $this->info("Sent reminder to {$user->email} ({$daysLeft} days left)");
         }
 
         $this->info("Completed! Sent {$count} reminders.");
-        
+
         return Command::SUCCESS;
     }
 }

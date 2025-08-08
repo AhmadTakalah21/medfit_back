@@ -12,6 +12,7 @@ class NotificationController extends Controller
     public function index(Request $request)
     {
         $nots = Notification::where('receiver_id', user()->id)
+            ->where('is_sent', 1)
             ->latest()
             ->paginate($request->per_page);
 

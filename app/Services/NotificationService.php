@@ -22,18 +22,54 @@ class NotificationService
             'data' => $data
         ]);
     }
+    // public function sendToUsers(array $data)
+    // {
+    //     $usersQuery = User::whereNotNull('fcm_token');
+    //     if (isset($data['userIds']))
+    //         $usersQuery->whereIn('id', $data['userIds']);
+    //     if (!empty($data['image'])) {
+    //         $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
+    //     }
+    //     $usersQuery->chunk(200, function ($users) use ($data) {
+    //         $this->dispatchNotifications($users, $data);
+    //     });
+    // }
     public function sendToUsers(array $data)
     {
         $usersQuery = User::whereNotNull('fcm_token');
-        if (isset($data['userIds']))
+
+        if (!empty($data['userIds'])) {
             $usersQuery->whereIn('id', $data['userIds']);
+        }
+
         if (!empty($data['image'])) {
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
         }
-        $usersQuery->chunk(200, function ($users) use ($data) {
-            $this->dispatchNotifications($users, $data);
-        });
+
+        $users = $usersQuery->get();
+
+        foreach ($users as $user) {
+            $sendAt = !empty($data['time']) ? \Carbon\Carbon::parse($data['time']) : now();
+
+            // حفظ الإشعار في الجدول
+            $notification = Notification::create([
+                'title'       => $data['title'],
+                'message'     => $data['message'],
+                'image_url'   => $data['imageUrl'] ?? null,
+                'data'        => $data['data'] ?? null,
+                'sender_id'   => user()->id,
+                'receiver_id' => $user->id,
+                'send_at'     => $sendAt,
+                'is_sent'     => $sendAt->isPast(), // إذا الوقت في الماضي أرسله فورًا
+            ]);
+
+            // إذا الإرسال فوري
+            if ($sendAt->isPast()) {
+                $this->dispatchNotifications([$user], $data);
+            }
+        }
     }
+
     public function sendToSubscribers(array $data)
     {
 
@@ -67,13 +103,6 @@ class NotificationService
                 $data['imageUrl'] ?? null,
                 []
             );
-            // $user->notify(new CustomNotification( 
-            //     title: $data['title'], 
-            //     message: $data['message'], 
-            //     imageUrl: $data['imageUrl'] ?? null, 
-            //     data: $data['data'] ?? [], 
-            //     sender: user() 
-            // )); 
         }
     }
     public function getForAdmin($request)
