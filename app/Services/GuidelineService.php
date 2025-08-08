@@ -16,8 +16,7 @@ class GuidelineService
                 'sort' => $data['sort'] ?? 0,
             ]);
 
-            $guideline->setTranslations('title', $data['title']);
-            $guideline->setTranslations('description', $data['description'] ?? []);
+            $guideline->syncTranslations($data, ['title', 'description']);
             $guideline->save();
 
             return $guideline;
@@ -32,8 +31,7 @@ class GuidelineService
                 'sort' => $data['sort'] ?? 0,
             ]);
 
-            $guideline->setTranslations('title', $data['title']);
-            $guideline->setTranslations('description', $data['description'] ?? []);
+            $guideline->syncTranslations($data, ['title', 'description'], true);
             $guideline->save();
 
             return $guideline;
