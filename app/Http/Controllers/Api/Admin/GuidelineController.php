@@ -7,7 +7,7 @@ use App\Http\Requests\Guideline\StoreGuidelineRequest;
 use App\Http\Requests\Guideline\UpdateGuidelineRequest;
 use App\Http\Resources\Guidline\GuidelineResource;
 use App\Models\Guideline;
-use App\Services\Admin\GuidelineService;
+use App\Services\GuidelineService;
 use Illuminate\Http\Request;
 
 class GuidelineController extends Controller
