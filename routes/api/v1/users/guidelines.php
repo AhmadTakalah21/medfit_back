@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::controller(GuidelineController::class)
     ->prefix('/v1/users/guidelines')
     ->name('v1.users.guidelines.')
-    ->middleware(['auth:sanctum', 'check.role:users'])
+    ->middleware(['auth:sanctum', 'check.role:user'])
     ->group(function () {
         Route::get('/', 'indexUser')->name('index');
     });
