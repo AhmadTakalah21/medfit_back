@@ -20,7 +20,12 @@ class GuidelineController extends Controller
         $data = GuidelineResource::collection($guidelines);
         return $this->paginateSuccessResponse(__('messages.done'), $data);
     }
+    public function indexUser(Request $request)
+    {
+        $gu = Guideline::where('is_active', 1)->paginate($request->pre_page);
 
+        return $this->paginateSuccessResponse(__('messages.done'), GuidelineResource::collection($gu));
+    }
     public function store(StoreGuidelineRequest $request)
     {
         return $this->dataSuccessResponse(
