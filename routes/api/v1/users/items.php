@@ -9,5 +9,5 @@ Route::controller(ItemController::class)
     ->middleware(['auth:sanctum', 'valid.code'])
     ->group(function () {
         Route::get('/', 'index')->name('index');
-        Route::get('/purchase', 'store')->name('store');
+        Route::post('/purchase', 'store')->name('store');
     });

@@ -14,7 +14,7 @@ class PointController extends Controller
         $user = user();
 
         // إجمالي النقاط (يشمل القيم السالبة)
-        $totalPoints = $user->points()->sum('points');
+        $totalPoints = $user->total_points;
 
         // الحصول على النقاط الشهرية لآخر 12 شهر
         $monthlyPoints = Point::selectRaw('MONTH(created_at) as month, SUM(points) as total')
