@@ -30,6 +30,8 @@ class UserResource extends JsonResource
             'subscription' => new SubscriptionResource($this->whenLoaded('subscription')),
             'meal_plans' => MealPlanResource::collection($this->whenLoaded('mealPlans')),
             'created_at' => $this['created_at']->toDateTimeString(),
+            'total_points' => $this->total_points,
+
         ];
     }
 }
