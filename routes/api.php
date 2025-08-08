@@ -60,6 +60,7 @@ require __DIR__ . '/api/v1/admin/ratings.php';
 require __DIR__ . '/api/v1/admin/guidelines.php';
 require __DIR__ . '/api/v1/users/guidelines.php';
 require __DIR__ . '/api/v1/users/points.php';
+require __DIR__ . '/api/v1/admin/statistics.php';
 
 
 require __DIR__ . '/api/v1/coach/notifications.php';
