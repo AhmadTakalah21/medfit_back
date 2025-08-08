@@ -71,19 +71,19 @@ class LoginRequest extends FormRequest
                             ]);
 
                             // إعادة التحقق مرة أخرى
-                                $hasValidCode = DB::table('code_user')
-                                    ->join('codes', 'code_user.code_id', '=', 'codes.id')
-                                    ->where('code_user.user_id', $user->id)
-                                    ->where('code_user.status', CodeUserStatusEnum::ACTIVE->value)
-                                    ->where('codes.status', CodeStatusEnum::ACTIVE->value)
-                                    ->whereRaw('DATE_ADD(code_user.created_at, INTERVAL codes.validity_days DAY) > ?', [$now])
-                                    ->exists();
+                            $hasValidCode = DB::table('code_user')
+                                ->join('codes', 'code_user.code_id', '=', 'codes.id')
+                                ->where('code_user.user_id', $user->id)
+                                ->where('code_user.status', CodeUserStatusEnum::ACTIVE->value)
+                                ->where('codes.status', CodeStatusEnum::ACTIVE->value)
+                                ->whereRaw('DATE_ADD(code_user.created_at, INTERVAL codes.validity_days DAY) > ?', [$now])
+                                ->exists();
                         }
                     }
 
                     // إذا لا يزال لا يوجد كود صالح بعد المحاولة الثانية
                     if (!$hasValidCode) {
-                        $validator->errors()->add('code', __('validation.required', ['attribute' => 'Code']));
+                        $validator->errors()->add('code', __('messages.subscription_has_expired'));
                     }
                 }
 
