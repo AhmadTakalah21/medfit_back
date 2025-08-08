@@ -41,5 +41,8 @@ return [
     'hello' => 'Hello,',
     'your_reset_code_is' => 'Your password reset code is:',
     'code_expiry_notice' => 'This code will expire in 10 minutes.',
-    'subscription_has_expired' => 'Your subscription has expired, you must enter a new code.'
+    'subscription_has_expired' => 'Your subscription has expired, you must enter a new code.',
+
+    'not_achieve_the_required' => 'Did not achieve the required level.',
+    'not_have_enough_points' => 'You do not have enough points to make a purchase.',
 ];

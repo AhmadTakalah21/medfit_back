@@ -15,7 +15,7 @@ class ItemResource extends JsonResource
     public function toArray(Request $request): array
     {
         $user = user();
-        $isAdmin = $user && $user->roles->pluck('name')->implode(', ') == 'admin';
+        // $isAdmin = $user && $user->roles->pluck('name')->implode(', ') == 'admin';
         $data = [
             'id' => $this->id,
             'price' => (float)$this->price,
