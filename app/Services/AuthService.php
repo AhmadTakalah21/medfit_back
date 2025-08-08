@@ -28,7 +28,7 @@ class AuthService
         $user->tokens()->delete();
     }
 
-    public function login($user, $data)
+    public function login($user, $data): mixed
     {
         //
         if ($user && Hash::check($data['password'], $user->password)) {
@@ -63,7 +63,7 @@ class AuthService
             $user['token'] = $token;
             return $user;
         }
-        throw new AuthenticationException();
+        throw new Exception(__('messages.wrong_email_or_password'));
     }
 
     public function register($data)
@@ -77,7 +77,7 @@ class AuthService
         $user['token'] = $token;
 
         $code = Code::where('code', $data['code'])->first();
-         $user->codes()->attach($code->id, ['status' => CodeUserStatusEnum::ACTIVE->value]);
+        $user->codes()->attach($code->id, ['status' => CodeUserStatusEnum::ACTIVE->value]);
         return $user;
     }
 
