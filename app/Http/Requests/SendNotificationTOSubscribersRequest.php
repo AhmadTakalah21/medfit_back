@@ -43,6 +43,7 @@ class SendNotificationTOSubscribersRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string'],
             'image' => ['nullable', 'file', 'image', 'max:5120'],
+            'time' => 'nullable',
         ];
     }
 

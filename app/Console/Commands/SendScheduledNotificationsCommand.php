@@ -73,7 +73,6 @@ class SendScheduledNotificationsCommand extends Command
         ->get();
 
         
-        logger()->debug($notifications);
 
         if ($notifications->isEmpty()) {
             $this->info("No notifications scheduled for {$currentTime}.");

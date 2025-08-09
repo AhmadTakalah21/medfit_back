@@ -48,10 +48,11 @@ class NotificationService
 
         $users = $usersQuery->get();
 
-        foreach ($users as $user) {
-            if(empty($data['time']))
+        if(empty($data['time']))
+            foreach ($users as $user) {
                 $this->dispatchNotifications([$user], $data);
-            else
+            }
+            foreach ($users as $user) {
                 Notification::create([
                     'title'       => $data['title'],
                     'message'     => $data['message'],
@@ -62,7 +63,7 @@ class NotificationService
                     'send_at'     => $data['time'],
                     'is_sent'     => false, 
                 ]);
-        }
+            }
     }
 
     // public function sendToUsers(array $data)
@@ -100,13 +101,29 @@ class NotificationService
     {
 
         $subscriberIds = $data['userIds'] ?? user()->subscriptions()->pluck('user_id');
+
         if (!empty($data['image'])) {
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
         }
-        $this->getSubscribers($subscriberIds)
-            ->chunk(200, function ($users) use ($data) {
-                $this->dispatchNotifications($users, $data);
-            });
+
+        if(empty($data['time'])){
+            $subscribers=$this->getSubscribers($subscriberIds);
+            $this->dispatchNotifications($subscribers, $data);
+        }
+        else
+            foreach ($subscriberIds as $subscriberId) {
+                Notification::create([
+                    'title'       => $data['title'],
+                    'message'     => $data['message'],
+                    'image_url'   => $data['imageUrl'] ?? null,
+                    'data'        => $data['data'] ?? null,
+                    'sender_id'   => user()->id,
+                    'receiver_id' => $subscriberId,
+                    'send_at'     => $data['time'],
+                    'is_sent'     => false, 
+                ]);
+            }     
+            
     }
     public function getSubscribers($subscriptionIds)
     {
@@ -144,8 +161,7 @@ class NotificationService
     }
     public function getForAdmin($request)
     {
-        // $notifications = user()->notifications; 
-        // return $notifications; 
+         
         return Notification::where('receiver_id', user()->id)->paginate($request->per_page);
     }
     public function getForDietitian($request)
