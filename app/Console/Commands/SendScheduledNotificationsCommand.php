@@ -27,25 +27,86 @@ class SendScheduledNotificationsCommand extends Command
     /**
      * Execute the console command.
      */
+    // public function handle()
+    // {
+    //     $currentTime = now()->format('H:i');
+
+    //     // جلب الإشعارات المخصصة لهذا الوقت والتي لم تُرسل اليوم
+    //     $notifications = Notification::where('send_at', $currentTime)
+    //         ->where('is_sent', false)
+    //         ->get();
+
+    //     if ($notifications->isEmpty()) {
+    //         $this->info("No notifications scheduled for {$currentTime}.");
+    //         return;
+    //     }
+
+    //     foreach ($notifications as $notification) {
+    //         $user = User::find($notification->receiver_id);
+
+    //         if ($user && $user->fcm_token) {
+    //             app(FirebaseService::class)->sendToToken(
+    //                 $user->fcm_token,
+    //                 $notification->title,
+    //                 $notification->message,
+    //                 $notification->image_url,
+    //                 []
+    //             );
+
+    //             // تحديث الحالة حتى لا يتكرر الإرسال في نفس اليوم
+    //             $notification->update(['is_sent' => true]);
+    //         }
+    //     }
+
+    //     $this->info("{$notifications->count()} notifications sent for {$currentTime}.");
+    // }
     public function handle()
     {
-        $now = now();
+        $currentTime = now()->format('H:i');
 
-        // جلب الإشعارات المستحقة للإرسال
-        $notifications = Notification::where('is_sent', false)
-            ->where('send_at', '<=', $now)
-            ->pluck('id');
+        // جلب الإشعارات المجدولة لهذا الوقت والتي لم يتم إرسالها بعد
+        $notifications = Notification::where('send_at',$currentTime)
+            ->where('is_sent', false)
+            ->get();
 
         if ($notifications->isEmpty()) {
-            $this->info('There are no scheduled notifications currently.');
+            $this->info("No notifications scheduled for {$currentTime}.");
             return;
         }
 
-        // توزيع كل إشعار كـ Job في الـ Queue
-        foreach ($notifications as $notificationId) {
-            dispatch(new SendSingleNotificationJob($notificationId));
+        foreach ($notifications as $notification) {
+            $user = User::find($notification->receiver_id);
+
+            if ($user && $user->fcm_token) {
+                // إرسال الإشعار
+                app(FirebaseService::class)->sendToToken(
+                    $user->fcm_token,
+                    $notification->title,
+                    $notification->message,
+                    $notification->image_url,
+                    []
+                );
+
+                // تحديث حالة الإشعار الحالي
+                $notification->update([
+                    'is_sent' => true,
+                    'updated_at' => now(),
+                ]);
+
+                // إنشاء نسخة جديدة من الإشعار ليوم الغد بنفس الساعة
+                Notification::create([
+                    'title'       => $notification->title,
+                    'message'     => $notification->message,
+                    'image_url'   => $notification->image_url,
+                    'data'        => $notification->data,
+                    'sender_id'   => $notification->sender_id,
+                    'receiver_id' => $notification->receiver_id,
+                    'send_at'     => $notification->send_at, // نفس الوقت
+                    'is_sent'     => false,
+                ]);
+            }
         }
-        //20 notifications were scheduled successfully.
-        $this->info("{$notifications->count()} notifications were scheduled successfully.");
+
+        $this->info("{$notifications->count()} notifications sent for {$currentTime}.");
     }
 }

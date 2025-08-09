@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('notifications', function (Blueprint $table) {
-            $table->timestamp('send_at')->nullable()->after('receiver_id');
+            $table->string('send_at')->nullable()->after('receiver_id');
             $table->boolean('is_sent')->default(0)->after('send_at');
         });
     }

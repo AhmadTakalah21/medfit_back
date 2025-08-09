@@ -12,5 +12,5 @@ Route::controller(NotificationController::class)
     ->middleware(['auth:sanctum', 'check.role:coach'])
     ->group(function () {
         Route::post('/send', 'sendToSubscribers')->name('send');
-        Route::get('/','getForCoach')->name('get');
+        Route::get('/', 'getForCoach')->name('get');
     });
