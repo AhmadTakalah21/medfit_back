@@ -34,41 +34,6 @@ class NotificationService
     //         $this->dispatchNotifications($users, $data);
     //     });
     // }
-    // public function sendToUsers(array $data)
-    // {
-    //     $usersQuery = User::whereNotNull('fcm_token');
-
-    //     if (!empty($data['userIds'])) {
-    //         $usersQuery->whereIn('id', $data['userIds']);
-    //     }
-
-    //     if (!empty($data['image'])) {
-    //         $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
-    //     }
-
-    //     $users = $usersQuery->get();
-
-    //     foreach ($users as $user) {
-    //         $sendAt = !empty($data['time']) ? \Carbon\Carbon::parse($data['time']) : now();
-
-    //         // حفظ الإشعار في الجدول
-    //         $notification = Notification::create([
-    //             'title'       => $data['title'],
-    //             'message'     => $data['message'],
-    //             'image_url'   => $data['imageUrl'] ?? null,
-    //             'data'        => $data['data'] ?? null,
-    //             'sender_id'   => user()->id,
-    //             'receiver_id' => $user->id,
-    //             'send_at'     => $sendAt,
-    //             'is_sent'     => $sendAt->isPast(), // إذا الوقت في الماضي أرسله فورًا
-    //         ]);
-
-    //         // إذا الإرسال فوري
-    //         if ($sendAt->isPast()) {
-    //             $this->dispatchNotifications([$user], $data);
-    //         }
-    //     }
-    // }
     public function sendToUsers(array $data)
     {
         $usersQuery = User::whereNotNull('fcm_token');
@@ -84,21 +49,52 @@ class NotificationService
         $users = $usersQuery->get();
 
         foreach ($users as $user) {
-            // الوقت بصيغة ساعة ودقيقة
-            $sendAtTime = $data['time'] ?? now()->format('H:i');
-
-            Notification::create([
-                'title'       => $data['title'],
-                'message'     => $data['message'],
-                'image_url'   => $data['imageUrl'] ?? null,
-                'data'        => $data['data'] ?? null,
-                'sender_id'   => user()->id,
-                'receiver_id' => $user->id,
-                'send_at'     => $sendAtTime, // نخزنها كنص ساعة:دقيقة
-                'is_sent'     => false
-            ]);
+            if(empty($data['time']))
+                $this->dispatchNotifications([$user], $data);
+            else
+                Notification::create([
+                    'title'       => $data['title'],
+                    'message'     => $data['message'],
+                    'image_url'   => $data['imageUrl'] ?? null,
+                    'data'        => $data['data'] ?? null,
+                    'sender_id'   => 1,
+                    'receiver_id' => $user->id,
+                    'send_at'     => $data['time'],
+                    'is_sent'     => false, 
+                ]);
         }
     }
+
+    // public function sendToUsers(array $data)
+    // {
+    //     $usersQuery = User::whereNotNull('fcm_token');
+
+    //     if (!empty($data['userIds'])) {
+    //         $usersQuery->whereIn('id', $data['userIds']);
+    //     }
+
+    //     if (!empty($data['image'])) {
+    //         $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
+    //     }
+
+    //     $users = $usersQuery->get();
+
+    //     foreach ($users as $user) {
+    //         // الوقت بصيغة ساعة ودقيقة
+    //         $sendAtTime = $data['time'] ?? now()->format('H:i');
+
+    //         Notification::create([
+    //             'title'       => $data['title'],
+    //             'message'     => $data['message'],
+    //             'image_url'   => $data['imageUrl'] ?? null,
+    //             'data'        => $data['data'] ?? null,
+    //             'sender_id'   => user()->id,
+    //             'receiver_id' => $user->id,
+    //             'send_at'     => $sendAtTime, // نخزنها كنص ساعة:دقيقة
+    //             'is_sent'     => false
+    //         ]);
+    //     }
+    // }
 
     public function sendToSubscribers(array $data)
     {
@@ -133,6 +129,17 @@ class NotificationService
                 $data['imageUrl'] ?? null,
                 []
             );
+            Notification::create([
+                'title'       => $data['title'],
+                'message'     => $data['message'],
+                'image_url'   => $data['imageUrl'] ?? null,
+                'data'        => $data['data'] ?? null,
+                'sender_id'   => 1,
+                'receiver_id' => $user->id,
+                'send_at'     => now()->format('H:i'),
+                'is_sent'     => true, 
+            ]);
+
         }
     }
     public function getForAdmin($request)
