@@ -7,6 +7,7 @@ use App\Models\Notification;
 use App\Models\Subscription;
 use App\Models\User;
 use App\Notifications\CustomNotification;
+use Exception;
 
 class NotificationService
 {
@@ -36,12 +37,12 @@ class NotificationService
     // }
     public function sendToUsers(array $data)
     {
+
         $usersQuery = User::whereNotNull('fcm_token');
 
         if (!empty($data['userIds'])) {
             $usersQuery->whereIn('id', $data['userIds']);
         }
-
         if (!empty($data['image'])) {
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
         }
@@ -50,6 +51,9 @@ class NotificationService
 
         if (!isset($data['time']) ||  empty($data['time']))
             foreach ($users as $user) {
+                if ($user->roles[0]->name != 'user') {
+                    continue;
+                }
                 $this->dispatchNotifications([$user], $data);
             }
         foreach ($users as $user) {
@@ -137,13 +141,17 @@ class NotificationService
     protected function dispatchNotifications($users, array $data): void
     {
         foreach ($users as $user) {
-            app(FirebaseService::class)->sendToToken(
-                $user->fcm_token,
-                $data['title'],
-                $data['message'],
-                $data['imageUrl'] ?? null,
-                []
-            );
+            try {
+                app(FirebaseService::class)->sendToToken(
+                    $user->fcm_token,
+                    $data['title'],
+                    $data['message'],
+                    $data['imageUrl'] ?? null,
+                    []
+                );
+            } catch (Exception $e) {
+            }
+
             Notification::create([
                 'title'       => $data['title'],
                 'message'     => $data['message'],
