@@ -105,7 +105,6 @@ class NotificationService
     {
 
         $subscriberIds = $data['userIds'] ?? user()->subscriptions()->pluck('user_id');
-
         if (!empty($data['image'])) {
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
         }

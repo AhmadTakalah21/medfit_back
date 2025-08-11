@@ -23,6 +23,7 @@ class NotificationController extends Controller
 
     public function sendToSubscribers(SendNotificationTOSubscribersRequest $request)
     {
+
         $this->notificationService->sendToSubscribers($request->validated());
         return $this->successResponse(__('messages.done'));
     }
