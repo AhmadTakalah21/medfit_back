@@ -46,5 +46,6 @@ return [
     'not_achieve_the_required' => 'لم تحقق المستوى المطلوب .',
     'not_have_enough_points' => 'ليس لديك مايكفي من النقاط للشراء.',
     'wrong_email_or_password' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+    'item_already_owned' => 'أنت تمتلك هذا العنصر بالفعل.',
 
 ];

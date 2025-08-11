@@ -46,5 +46,7 @@ return [
     'not_achieve_the_required' => 'Did not achieve the required level.',
     'not_have_enough_points' => 'You do not have enough points to make a purchase.',
     'wrong_email_or_password' => 'Wrong email or password.',
+    'item_already_owned' => 'You already own this item.',
+
 
 ];

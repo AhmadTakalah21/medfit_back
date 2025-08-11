@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::table('points', function(Blueprint $table) {
             $table->renameColumn('number', 'points');
-            $table->foreignIdFor(User::class, 'subscriber_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
+        $table->foreignIdFor(User::class, 'subscriber_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
         });
     }
 
