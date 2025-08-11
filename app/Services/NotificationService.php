@@ -106,7 +106,7 @@ class NotificationService
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
         }
 
-        if (empty($data['time'])) {
+        if (!isset($data['time']) ||  empty($data['time'])) {
             $subscribers = $this->getSubscribers($subscriberIds);
             $this->dispatchNotifications($subscribers, $data);
         } else
