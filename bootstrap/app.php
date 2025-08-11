@@ -36,7 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions) {
 
         $exceptions->render(function (Throwable $exception, Request $request) {
-            // return response()->json(['message' => $exception->getMessage()]);
+            return response()->json(['message' => $exception->getMessage()]);
             if ($exception instanceof AuthenticationException) {
                 return exceptionResponse(__('exception.unauthenticated'), 401);
             }

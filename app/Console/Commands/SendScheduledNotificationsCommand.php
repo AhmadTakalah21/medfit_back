@@ -66,13 +66,13 @@ class SendScheduledNotificationsCommand extends Command
 
         // جلب الإشعارات المجدولة لهذا الوقت والتي لم يتم إرسالها بعد
         $notifications = Notification::whereBetween('send_at', [
-            now()->format('H:i'), 
+            now()->format('H:i'),
             now()->addMinutes(2)->format('H:i')
         ])
-        ->where('is_sent', false)
-        ->get();
+            ->where('is_sent', false)
+            ->get();
 
-        
+
 
         if ($notifications->isEmpty()) {
             $this->info("No notifications scheduled for {$currentTime}.");
