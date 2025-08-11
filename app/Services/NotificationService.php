@@ -51,9 +51,9 @@ class NotificationService
 
         if (!isset($data['time']) ||  empty($data['time']))
             foreach ($users as $user) {
-                if ($user->roles[0]->name != 'user') {
-                    continue;
-                }
+                // if ($user->roles[0]->name != 'user') {
+                //     continue;
+                // }
                 $this->dispatchNotifications([$user], $data);
             }
         foreach ($users as $user) {
