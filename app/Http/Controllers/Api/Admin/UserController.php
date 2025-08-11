@@ -99,7 +99,7 @@ class UserController extends Controller
 
     public function getSubscribersForUser(Request $request, string $userId)
     {
-        $subscribers = $this->userService->getSubscribersForUser($userId, $request);
+    $subscribers = $this->userService->getSubscribersForUser($userId, $request);
         return $this->paginateSuccessResponse(__('messages.done'), UserResource::collection($subscribers));
     }
 }
