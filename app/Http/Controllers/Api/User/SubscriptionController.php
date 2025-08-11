@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api\User;
 
 use App\Enums\DepartmentEnum;
 use App\Http\Controllers\Controller;
-
+use App\Models\Setting;
 use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -19,14 +19,15 @@ class SubscriptionController extends Controller
         $data = [];
         if ($sub->dietitian_id) {
             $dietitian = User::find($sub->dietitian_id);
-            $data[0]['department'] = DepartmentEnum::Nutrition->value;
-            $data[0]['phone'] = $dietitian->phone;
+            $data['plans'][0]['department'] = DepartmentEnum::Nutrition->value;
+            $data['plans'][0]['phone'] = $dietitian->phone;
         }
         if ($sub->coach_id) {
             $coach = User::find($sub->coach_id);
-            $data[1]['department'] = DepartmentEnum::Sport->value;
-            $data[1]['phone'] = $coach->phone;
+            $data['plans'][1]['department'] = DepartmentEnum::Sport->value;
+            $data['plans'][1]['phone'] = $coach->phone;
         }
+        $data['psy_phone'] = Setting::first()->psychological_support_number;
         return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 }
