@@ -61,11 +61,14 @@ class SubscriptionService
                     ['user_id' => $userId],
                     $informationData
                 );
+
+                $this->sendSubscriberUpdateNotification($user);
             }
 
             return $user->load('information');
         });
     }
+    
 
     public function getSubscriberHistory(int $subscriberId)
     {
@@ -81,7 +84,7 @@ class SubscriptionService
         return DB::transaction(function () use ($data, $userId) {
             $points = $data['points'];
             $subscriberIds = $data['subscribers'];
-
+            $sender = User::findOrFail($userId);
             // Create point records for each subscriber
             foreach ($subscriberIds as $subscriberId) {
                 Point::create([
@@ -89,9 +92,53 @@ class SubscriptionService
                     'user_id' => $userId, // The coach/dietitian adding the points
                     'subscriber_id' => $subscriberId, // The subscriber receiving the points
                 ]);
+
+                $subscriber = User::find($subscriberId);
+                if ($subscriber) {
+                    $this->sendPointsNotification($subscriber, $sender, $points);
+                }
             }
 
             return true;
         });
+    }
+
+    protected function sendSubscriberUpdateNotification(User $user)
+    {
+
+        $notificationData = [
+            'title' => 'Profile Updated',
+            'message' => "Your health information has been updated",
+            'imageUrl' => null,
+            'data' => [
+                'type' => 'profile_update',
+                'user_id' => $user->id,
+            ],
+        ];
+
+        // Send to the subscriber (user)
+        app(NotificationService::class)->dispatchNotifications(
+           [$user],
+            $notificationData
+        );
+    }
+
+    protected function sendPointsNotification(User $subscriber, User $sender, int $points)
+    {
+        $notificationData = [
+            'title' => 'You Received Points!',
+            'message' => "{$sender->name} awarded you {$points} points.",
+            'imageUrl' => null,
+            'data' => [
+                'type' => 'points_update',
+                'sender_id' => $sender->id,
+                'points' => $points,
+            ],
+        ];
+
+        app(NotificationService::class)->dispatchNotifications(
+            [$subscriber],
+            $notificationData
+        );
     }
 }

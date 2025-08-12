@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\CodeUserStatusEnum;
 use App\Models\Code;
+use App\Models\Level;
 use App\Models\User;
 use App\Notifications\NewUserRegisteredNotification;
 use Illuminate\Support\Facades\Cache;
@@ -68,6 +69,9 @@ class UserService
     }
     public function updateUser($user, $data)
     {
+
+        $levelChanged = isset($data['level_id']) && $user->level_id != $data['level_id'];
+    
         $user->update([
             'name' => $data['name'] ?? $user->name,
             'email' => $data['email'] ?? $user->email,
@@ -79,6 +83,12 @@ class UserService
             'status' => $data['status'] ?? $user->status,
         ]);
         //        return $user->load('currentLevel');
+
+        if ($levelChanged) {
+            $this->notifyUserAboutLevelChange($user);
+        }
+        
+
         return $user;
     }
     public function destroy(string $id)
@@ -90,10 +100,42 @@ class UserService
     {
 
         $admins = $this->getAdmins();
+      
+        $notificationData = [
+            'title' => 'New Subscription',
+            'message' => 'A new user has registered: ' . $newUser->name,
+            'imageUrl' => null,
+            'data' => [],
+        ];
 
-        $admins->each->notify(new NewUserRegisteredNotification($newUser));
+        app(NotificationService::class)->dispatchNotifications(
+            $admins ,
+            $notificationData
+        );
     }
 
+
+    protected function notifyUserAboutLevelChange(User $user)
+{
+    $newLevel = Level::find($user->level_id);
+    
+    $notificationData = [
+        'title' => 'Membership Level Updated',
+        'message' => $newLevel 
+            ? "Your membership level has been changed to {$newLevel->name}" 
+            : 'Your membership level has been updated',
+        'imageUrl' => null,
+        'data' => [
+            'type' => 'level_changed',
+            'new_level_id' => $user->level_id,
+        ],
+    ];
+    
+    app(NotificationService::class)->dispatchNotifications(
+        [$user],
+        $notificationData
+    );
+}
 
     public function getAdmins()
     {

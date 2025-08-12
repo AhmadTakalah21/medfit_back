@@ -167,7 +167,7 @@ class NotificationService
     }
 
 
-    protected function dispatchNotifications($users, array $data): void
+    public function dispatchNotifications($users, array $data): void
     {
         foreach ($users as $user) {
             try {

@@ -28,6 +28,9 @@ class MealPlanService
         $data['dietitian_id'] = Auth::id();
         $mealPlan = MealPlan::create($data);
         $this->syncPlanDays($mealPlan, $planDays);
+
+        $this->notifySubscribersAboutMealPlan($mealPlan);
+
         return $mealPlan->fresh(['mealPlanDays.meals']);
     }
 
@@ -63,5 +66,37 @@ class MealPlanService
                 $day->meals()->sync($planDay['meals']);
             }
         }
+    }
+
+    protected function notifySubscribersAboutMealPlan(MealPlan $mealPlan)
+    {
+       
+
+        $dietitian=user();
+
+        $subscribers = $dietitian->dietitianSubscriptions()
+        ->with('user')
+        ->get()
+        ->pluck('user')
+        ->filter();
+
+        if ($subscribers->isNotEmpty()) {
+            $notificationData = [
+                'title' => 'New Meal Plan Created',
+                'message' => "{$dietitian->name} has created a new meal plan ",
+                'imageUrl' => null,
+                'data' => [
+                    'type' => 'meal_plan_created',
+                    'meal_plan_id' => $mealPlan->id,
+                    'dietitian_id' => $dietitian->id,
+                ],
+            ];
+            
+            app(NotificationService::class)->dispatchNotifications(
+                $subscribers,  
+                $notificationData
+            );
+        }
+        
     }
 }

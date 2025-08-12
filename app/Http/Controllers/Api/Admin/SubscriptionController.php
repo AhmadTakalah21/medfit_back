@@ -8,6 +8,7 @@ use App\Http\Requests\Admin\AssignSubscriberRequest;
 use App\Http\Resources\SubscriptionResource;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Services\NotificationService;
 use App\Services\SubscriptionService;
 use Illuminate\Http\Request;
 
@@ -85,6 +86,8 @@ class SubscriptionController extends Controller
                 'dietitian_id' => $data['dietitian_id'] ?? null,
                 'status' => $data['status'] ?? 1, // Default to active
             ]);
+
+            $this->sendNotifications($request,$user);
 
             $subscription->load(['user.information', 'coach', 'dietitian']);
         }
@@ -205,4 +208,27 @@ class SubscriptionController extends Controller
             $users
         );
     }
+
+    public function sendNotifications($request,User $user){
+
+        $notificationData = [
+            'title' => 'New Client Assigned"',
+            'message' => "You are now assigned to {$user->name}.",
+            'imageUrl' => null,
+            'data' => [],
+        ];
+
+            
+        $recipientIds = array_filter([
+            $request->coach_id,
+            $request->dietitian_id
+        ], fn($id) => $id !== null);
+
+        
+        $users = User::whereIn('id', $recipientIds)->get();
+
+
+        app(NotificationService::class)->dispatchNotifications($users,$notificationData);
+    }
+
 }
