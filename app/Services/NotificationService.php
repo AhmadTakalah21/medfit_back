@@ -44,7 +44,6 @@ class NotificationService
         if (!empty($data['userIds'])) {
             $usersQuery->whereIn('id', $data['userIds']);
         }
-
         if (!empty($data['image'])) {
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
         }
@@ -190,9 +189,8 @@ class NotificationService
                 'sender_id'   => user()->id,
                 'receiver_id' => $user->id,
                 'send_at'     => now()->format('H:i'),
-                'is_sent'     => true, 
+                'is_sent'     => true,
             ]);
-
         }
     }
     
@@ -220,7 +218,7 @@ class NotificationService
 
     public function getForAdmin($request)
     {
-         
+
         return Notification::where('receiver_id', user()->id)->paginate($request->per_page);
     }
     public function getForDietitian($request)

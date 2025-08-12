@@ -31,29 +31,34 @@ class ItemController extends Controller
         ]);
         return DB::transaction(function () use ($request) {
             $user = user();
+
             $item = $this->itemService->show($request->item_id);
-            if ($item->level->name <= $user->level->name) {
-                if ($user->total_points >= $item->price) {
-                    Point::create([
-                        'user_id' => $user->id,
-                        'points' => $item->price * -1,
-                    ]);
-                    UserItem::create([
-                        'item_id' => $request->item_id,
-                        'user_id' => $user->id,
-                    ]);
 
-                    return $this->dataSuccessResponse(
-                        __('messages.done'),
-                        new ItemResource($item),
-                    );
-                } else {
-                    return $this->errorResponse(__('messages.not_achieve_the_required'));
-                }
-            } else {
-
-                return $this->errorResponse(__('messages.not_achieve_the_required'));
+            //if ($item->level->name <= $user->level->name) {
+            if (UserItem::where('user_id', $user->id)->where('item_id', $item->id)->exists()) {
+                return $this->errorResponse(__('messages.item_already_owned'), '', 400);
             }
+            if ($user->total_points >= $item->price) {
+                Point::create([
+                    'subscriber_id' => $user->id,
+                    'points' => $item->price * -1,
+                ]);
+                UserItem::create([
+                    'item_id' => $request->item_id,
+                    'user_id' => $user->id,
+                ]);
+
+                return $this->dataSuccessResponse(
+                    __('messages.done'),
+                    new ItemResource($item),
+                );
+            } else {
+                return $this->errorResponse(__('messages.not_have_enough_points'));
+            }
+            // } else {
+
+            //     return $this->errorResponse(__('messages.not_achieve_the_required'));
+            // }
         });
     }
 }

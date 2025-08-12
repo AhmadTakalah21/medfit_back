@@ -23,7 +23,7 @@ class UserResource extends JsonResource
             'phone' => $this['phone'],
             'gender' => $this['gender'],
             'birthday' => $this['birthday'],
-            'level' => new LevelResource($this->currentLevel()),
+            'level' => new LevelResource($this->level),
             'status' => $this['status'],
             'role' => $this->roles?->pluck('name')?->implode(', '),
             'information' => new UserInformationResource($this->whenLoaded('information')),

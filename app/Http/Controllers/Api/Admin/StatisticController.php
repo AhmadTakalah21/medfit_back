@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
+use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Information;
 use App\Models\Subscription;
@@ -14,7 +15,7 @@ class StatisticController extends Controller
 {
     public function index(Request $request)
     {
-        $acitveUsersCount = User::where('is_active', 1)->count();
+        $acitveUsersCount = User::where('status', UserStatusEnum::ACTIVE->value)->count();
 
         $dietitianUsersCount = Subscription::whereNotNull('dietitian_id')->count();
         $exerciseUsersCount = Subscription::whereNotNull('coach_id')->count();
