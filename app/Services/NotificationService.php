@@ -7,6 +7,8 @@ use App\Models\Notification;
 use App\Models\Subscription;
 use App\Models\User;
 use App\Notifications\CustomNotification;
+use Carbon\Carbon;
+use Exception;
 
 class NotificationService
 {
@@ -36,6 +38,7 @@ class NotificationService
     // }
     public function sendToUsers(array $data)
     {
+        
         $usersQuery = User::whereNotNull('fcm_token');
 
         if (!empty($data['userIds'])) {
@@ -48,24 +51,58 @@ class NotificationService
 
         $users = $usersQuery->get();
 
-        if(empty($data['time']))
+        if (!isset($data['time']) ||  empty($data['time']))
             foreach ($users as $user) {
+                if ($user->roles[0]->name != 'user') {
+                    continue;
+                }
                 $this->dispatchNotifications([$user], $data);
             }
-            foreach ($users as $user) {
-                Notification::create([
-                    'title'       => $data['title'],
-                    'message'     => $data['message'],
-                    'image_url'   => $data['imageUrl'] ?? null,
-                    'data'        => $data['data'] ?? null,
-                    'sender_id'   => user()->id,
-                    'receiver_id' => $user->id,
-                    'send_at'     => $data['time'],
-                    'is_sent'     => false, 
-                ]);
-            }
+        else{
+            
+            $this->storeScheduledNotification($data,$users);
+        }
+    }
+    
+
+    /**
+     * Convert local time with offset to UTC
+     * 
+     * @param string $localTime Format "H:i" (e.g., "14:30")
+     * @param string $offset Format "+HH:MM" or "-HH:MM" (e.g., "+03:00")
+     * @return string UTC time in "H:i" format
+     */
+    protected function convertToUtc(string $localTime, string $offset): string
+    {
+        try {
+            
+            return Carbon::createFromFormat('H:i', $localTime)
+            ->shiftTimezone($this->normalizeOffset($offset))
+            ->utc()
+            ->format('H:i');
+        } catch (\Exception $e) {
+            
+            return $localTime;
+        }
     }
 
+    
+    protected function normalizeOffset(string $offset): string
+    {
+        
+        
+        $cleaned = preg_replace('/[^0-9:+.-]/', '', $offset);
+        
+        
+        if (preg_match('/^([+-]?)(\d{1,2}):?(\d{2})/', $cleaned, $matches)) {
+            $sign = $matches[1] ?: '+';
+            $hours = str_pad($matches[2], 2, '0', STR_PAD_LEFT);
+            $minutes = $matches[3] ?? '00';
+            return "{$sign}{$hours}:{$minutes}";
+        }
+        
+        return '+00:00'; 
+    }
     // public function sendToUsers(array $data)
     // {
     //     $usersQuery = User::whereNotNull('fcm_token');
@@ -99,30 +136,25 @@ class NotificationService
 
     public function sendToSubscribers(array $data)
     {
-
-        $subscriberIds = $data['userIds'] ?? user()->subscriptions()->pluck('user_id');
+      
+        $subscriberIds = $data['userIds'] ?? match(user()->roles[0]) {
+            'coach' => user()->coachSubscriptions()->pluck('user_id'),
+            'dietitian' => user()->dietitianSubscriptions()->pluck('user_id'),
+            default => null,
+        };
 
         if (!empty($data['image'])) {
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
         }
 
-        if(empty($data['time'])){
-            $subscribers=$this->getSubscribers($subscriberIds);
+        if (!isset($data['time']) ||  empty($data['time'])) {
+            $subscribers = $this->getSubscribers($subscriberIds);
             $this->dispatchNotifications($subscribers, $data);
         }
-        else
-            foreach ($subscriberIds as $subscriberId) {
-                Notification::create([
-                    'title'       => $data['title'],
-                    'message'     => $data['message'],
-                    'image_url'   => $data['imageUrl'] ?? null,
-                    'data'        => $data['data'] ?? null,
-                    'sender_id'   => user()->id,
-                    'receiver_id' => $subscriberId,
-                    'send_at'     => $data['time'],
-                    'is_sent'     => false, 
-                ]);
-            }     
+        else{
+
+            $this->storeScheduledNotification($data,$subscriberIds);
+        }
             
     }
     public function getSubscribers($subscriptionIds)
@@ -139,13 +171,17 @@ class NotificationService
     protected function dispatchNotifications($users, array $data): void
     {
         foreach ($users as $user) {
-            app(FirebaseService::class)->sendToToken(
-                $user->fcm_token,
-                $data['title'],
-                $data['message'],
-                $data['imageUrl'] ?? null,
-                []
-            );
+            try {
+                app(FirebaseService::class)->sendToToken(
+                    $user->fcm_token,
+                    $data['title'],
+                    $data['message'],
+                    $data['imageUrl'] ?? null,
+                    []
+                );
+            } catch (Exception $e) {
+            }
+
             Notification::create([
                 'title'       => $data['title'],
                 'message'     => $data['message'],
@@ -159,6 +195,29 @@ class NotificationService
 
         }
     }
+    
+
+
+    protected function storeScheduledNotification(array $data,array $users){
+
+        $normalizedOffset = $this->normalizeOffset($data['tz'] ?? '+00:00');
+        $utcTime = $this->convertToUtc($data['time'], $normalizedOffset);
+
+        foreach ($users as $user) {
+           Notification::create([
+                'title'       => $data['title'],
+                'message'     => $data['message'],
+                'image_url'   => $data['imageUrl'] ?? null,
+                'data'        => $data['data'] ?? null,
+                'sender_id'   => user()->id,
+                'receiver_id' => $user->id,
+                'send_at'     => $utcTime,
+                'timezone_offset' => $normalizedOffset,
+                'is_sent'     => false, 
+            ]);
+        }
+    }
+
     public function getForAdmin($request)
     {
          

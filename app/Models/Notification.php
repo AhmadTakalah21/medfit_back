@@ -18,7 +18,8 @@ class Notification extends Model
         'sender_id',
         'receiver_id',
         'is_sent',
-        'send_at'
+        'send_at',
+        'timezone_offset'
     ];
 
 

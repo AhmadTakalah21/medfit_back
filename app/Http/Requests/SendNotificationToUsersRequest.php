@@ -29,7 +29,8 @@ class SendNotificationToUsersRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string'],
             'image' => ['nullable', 'file', 'image', 'max:5120'],
-            'time' => 'nullable',
+            'time' => 'nullable', //This should be **LOCAL TIME** in the user's timezone
+            'tz'=>'nullable' //  Offset for that local time (UTC+3)
         ];
     }
 

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->json('data')->nullable();
             $table->foreignId('sender_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->foreignId('receiver_id')->constrained('users')->cascadeOnDelete();
+            $table->string('timezone_offset')->nullable();
             $table->timestamps();
         });
     }

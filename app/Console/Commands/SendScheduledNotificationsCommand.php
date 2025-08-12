@@ -6,6 +6,7 @@ use App\Jobs\SendSingleNotificationJob;
 use App\Models\Notification;
 use App\Models\User;
 use App\Services\FirebaseService;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 
 class SendScheduledNotificationsCommand extends Command
@@ -65,12 +66,25 @@ class SendScheduledNotificationsCommand extends Command
         $currentTime = now()->format('H:i');
 
         // جلب الإشعارات المجدولة لهذا الوقت والتي لم يتم إرسالها بعد
-        $notifications = Notification::whereBetween('send_at', [
-            now()->format('H:i'), 
-            now()->addMinutes(2)->format('H:i')
-        ])
-        ->where('is_sent', false)
-        ->get();
+        $notifications = Notification::where('is_sent', false)
+        ->get()
+        ->filter(function ($notification) {
+            // Convert stored UTC time to user's local time using their offset
+
+            $timezoneOffset = $notification->timezone_offset ?? '+00:00';
+         
+            
+            $notificationTimeUtc = Carbon::createFromFormat('H:i', $notification->send_at, 'UTC');
+            
+            $userLocalTime = $notificationTimeUtc->setTimezone($timezoneOffset);
+            
+            // Get current time in user's timezone
+            $currentUserTime = now($notification->timezone_offset);
+            
+            // Check if within 2-minute window of target time
+            return $userLocalTime->diffInMinutes($currentUserTime) <= 2;
+        });
+
 
         
 
