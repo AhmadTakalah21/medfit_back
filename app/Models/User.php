@@ -32,7 +32,7 @@ class User extends Authenticatable
         'status',
         'is_active',
         'gender',
-        'birthday	',
+        'birthday',
         'level_id',
         'fcm_token'
     ];
