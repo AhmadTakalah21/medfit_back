@@ -74,7 +74,7 @@ class AuthController extends Controller
         $key = 'password_reset_' . $request->email;
         Cache::put($key, $code, now()->addMinutes(10));
 
-        // Mail::to($request->email)->send(new SendResetCodeMail($code));
+        Mail::to($request->email)->send(new SendResetCodeMail($code));
 
         return $this->successResponse(__('messages.code_sent'));
     }
