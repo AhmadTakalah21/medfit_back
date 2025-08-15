@@ -9,9 +9,10 @@ class UserInformationResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
+        $user = $this->user;
         return [
             'id' => $this->id,
-            'age' => $this->age,
+            'age' => $user->birthday?->diffInYears(),
             'weight' => $this->weight,
             'length' => $this->length,
             'chronic_diseases' => $this->chronic_diseases,
@@ -23,7 +24,7 @@ class UserInformationResource extends JsonResource
             'forearm_circumference' => $this->forearm_circumference,
             'created_at' => $this->created_at?->toDateTimeString(),
 
-            'total_points' => $this->user->total_points,
+            'total_points' => $user->total_points,
         ];
     }
 }
