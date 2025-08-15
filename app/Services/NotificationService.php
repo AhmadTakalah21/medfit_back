@@ -38,7 +38,7 @@ class NotificationService
     // }
     public function sendToUsers(array $data)
     {
-        
+
         $usersQuery = User::whereNotNull('fcm_token');
 
         if (!empty($data['userIds'])) {
@@ -57,12 +57,12 @@ class NotificationService
                 }
                 $this->dispatchNotifications([$user], $data);
             }
-        else{
-            
-            $this->storeScheduledNotification($data,$users);
+        else {
+
+            $this->storeScheduledNotification($data, $users);
         }
     }
-    
+
 
     /**
      * Convert local time with offset to UTC
@@ -74,33 +74,33 @@ class NotificationService
     protected function convertToUtc(string $localTime, string $offset): string
     {
         try {
-            
+
             return Carbon::createFromFormat('H:i', $localTime)
-            ->shiftTimezone($this->normalizeOffset($offset))
-            ->utc()
-            ->format('H:i');
+                ->shiftTimezone($this->normalizeOffset($offset))
+                ->utc()
+                ->format('H:i');
         } catch (\Exception $e) {
-            
+
             return $localTime;
         }
     }
 
-    
+
     protected function normalizeOffset(string $offset): string
     {
-        
-        
+
+
         $cleaned = preg_replace('/[^0-9:+.-]/', '', $offset);
-        
-        
+
+
         if (preg_match('/^([+-]?)(\d{1,2}):?(\d{2})/', $cleaned, $matches)) {
             $sign = $matches[1] ?: '+';
             $hours = str_pad($matches[2], 2, '0', STR_PAD_LEFT);
             $minutes = $matches[3] ?? '00';
             return "{$sign}{$hours}:{$minutes}";
         }
-        
-        return '+00:00'; 
+
+        return '+00:00';
     }
     // public function sendToUsers(array $data)
     // {
@@ -135,10 +135,11 @@ class NotificationService
 
     public function sendToSubscribers(array $data)
     {
-      
-        $subscriberIds = $data['userIds'] ?? match(user()->roles[0]) {
+
+        $subscriberIds = $data['userIds'] ?? match (user()->roles[0]) {
             'coach' => user()->coachSubscriptions()->pluck('user_id'),
             'dietitian' => user()->dietitianSubscriptions()->pluck('user_id'),
+            'doctor' => user()->doctorSubscriptions()->pluck('user_id'),
             default => null,
         };
 
@@ -149,12 +150,10 @@ class NotificationService
         if (!isset($data['time']) ||  empty($data['time'])) {
             $subscribers = $this->getSubscribers($subscriberIds);
             $this->dispatchNotifications($subscribers, $data);
-        }
-        else{
+        } else {
 
-            $this->storeScheduledNotification($data,$subscriberIds);
+            $this->storeScheduledNotification($data, $subscriberIds);
         }
-            
     }
     public function getSubscribers($subscriptionIds)
     {
@@ -193,16 +192,17 @@ class NotificationService
             ]);
         }
     }
-    
 
 
-    protected function storeScheduledNotification(array $data,array $users){
+
+    protected function storeScheduledNotification(array $data, array $users)
+    {
 
         $normalizedOffset = $this->normalizeOffset($data['tz'] ?? '+00:00');
         $utcTime = $this->convertToUtc($data['time'], $normalizedOffset);
 
         foreach ($users as $user) {
-           Notification::create([
+            Notification::create([
                 'title'       => $data['title'],
                 'message'     => $data['message'],
                 'image_url'   => $data['imageUrl'] ?? null,
@@ -211,7 +211,7 @@ class NotificationService
                 'receiver_id' => $user->id,
                 'send_at'     => $utcTime,
                 'timezone_offset' => $normalizedOffset,
-                'is_sent'     => false, 
+                'is_sent'     => false,
             ]);
         }
     }
@@ -228,6 +228,12 @@ class NotificationService
         return $notifications;
     }
     public function getForCoach($request)
+    {
+        $notifications = user()->notifications()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
+        return $notifications;
+    }
+
+    public function getForDoctor($request)
     {
         $notifications = user()->notifications()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
         return $notifications;

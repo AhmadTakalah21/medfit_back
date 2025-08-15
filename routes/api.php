@@ -65,6 +65,7 @@ require __DIR__ . '/api/v1/users/subscriptions.php';
 
 
 require __DIR__ . '/api/v1/doctor/users.php';
+require __DIR__ . '/api/v1/doctor/notifications.php';
 require __DIR__ . '/api/v1/coach/notifications.php';
 
 
