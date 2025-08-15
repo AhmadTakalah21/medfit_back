@@ -69,7 +69,10 @@ class SubscriptionService
                     $informationData
                 );
 
-                $this->sendSubscriberUpdateNotification($user);
+                if ($user->fcm_token) {
+
+                    $this->sendSubscriberUpdateNotification($user);
+                }
             }
 
             return $user->load('information');
@@ -101,7 +104,7 @@ class SubscriptionService
                 ]);
 
                 $subscriber = User::find($subscriberId);
-                if ($subscriber) {
+                if ($subscriber && $subscriber->fcm_token) {
                     $this->sendPointsNotification($subscriber, $sender, $points);
                 }
             }
