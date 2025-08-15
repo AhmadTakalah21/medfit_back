@@ -6,6 +6,7 @@ use App\Http\Resources\User\UserInformationResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\SubscriptionResource;
+use Carbon\Carbon;
 
 class UserResource extends JsonResource
 {
@@ -23,7 +24,7 @@ class UserResource extends JsonResource
             'phone' => $this['phone'],
             'gender' => $this['gender'],
             'birthday' => $this['birthday'],
-            'age' => $this['birthday']?->diffInYears() ?? 0,
+            'age' => Carbon::parse($this['birthday'])->diffInYears() ?? 0,
             'level' => new LevelResource($this->level),
             'status' => $this['status'],
             'role' => $this->roles?->pluck('name')?->implode(', '),
