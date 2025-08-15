@@ -7,13 +7,21 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class NotificationResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
+
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        $user = user();
+        return [
+            'id'  => $this->id,
+            'title'  => $this->title,
+            'message'  => $this->message,
+            'data'  => $this->data,
+            'sender_id'  => $this->sender_id,
+            'receiver_id'  => $this->receiver_id,
+            'send_at'  => $this->send_at,
+            'is_sent'  => $this->is_sent,
+            'received' => $this->receiver_id == $user->id,
+            'created_at'  => $this->created_at,
+        ];
     }
 }
