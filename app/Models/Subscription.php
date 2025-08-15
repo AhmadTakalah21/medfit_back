@@ -39,4 +39,8 @@ class Subscription extends Model
     {
         return $this->belongsTo(User::class, 'dietitian_id');
     }
+    public function doctor()
+    {
+        return $this->belongsTo(User::class, 'doctor_id');
+    }
 }

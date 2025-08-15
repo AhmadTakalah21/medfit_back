@@ -32,7 +32,8 @@ class AddPointsRequest extends FormRequest
                 Rule::exists('subscriptions', 'user_id')->where(function ($query) use ($currentUserId) {
                     $query->where(function ($q) use ($currentUserId) {
                         $q->where('coach_id', $currentUserId)
-                            ->orWhere('dietitian_id', $currentUserId);
+                            ->orWhere('dietitian_id', $currentUserId)
+                            ->orWhere('doctor_id', $currentUserId);
                     });
                 })
             ],

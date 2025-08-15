@@ -25,6 +25,7 @@ return [
     'user_not_found' => 'User not found',
     'coach_not_found' => 'Coach not found',
     'dietitian_not_found' => 'Dietitian not found',
+    'doctor_not_found' => 'Doctor not found',
     'coaches_retrieved' => 'Coaches retrieved successfully',
     'dietitians_retrieved' => 'Dietitians retrieved successfully',
     'users_retrieved' => 'Users retrieved successfully',

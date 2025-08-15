@@ -66,30 +66,40 @@ class SubscriptionController extends Controller
             }
         }
 
+        // Check if doctor exists and has doctor role (if provided)
+        if (isset($data['doctor_id'])) {
+            $doctor = User::role('doctor')->find($data['doctor_id']);
+            if (!$doctor) {
+                return $this->errorResponse(__('messages.doctor_not_found'), null, 404);
+            }
+        }
+
         // Check if subscription already exists for this user
         $existingSubscription = Subscription::where('user_id', $data['user_id'])->first();
 
         if ($existingSubscription) {
             // Update existing subscription
             $existingSubscription->update([
-                'coach_id' => $data['coach_id'] ?? $existingSubscription->coach_id,
+                'coach_id'     => $data['coach_id']     ?? $existingSubscription->coach_id,
                 'dietitian_id' => $data['dietitian_id'] ?? $existingSubscription->dietitian_id,
-                'status' => $data['status'] ?? $existingSubscription->status,
+                'doctor_id'    => $data['doctor_id']    ?? $existingSubscription->doctor_id,
+                'status'       => $data['status']       ?? $existingSubscription->status,
             ]);
 
-            $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian']);
+            $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian', 'doctor']);
         } else {
             // Create new subscription
             $subscription = Subscription::create([
-                'user_id' => $data['user_id'],
-                'coach_id' => $data['coach_id'] ?? null,
+                'user_id'      => $data['user_id'],
+                'coach_id'     => $data['coach_id']     ?? null,
                 'dietitian_id' => $data['dietitian_id'] ?? null,
-                'status' => $data['status'] ?? 1, // Default to active
+                'doctor_id'    => $data['doctor_id']    ?? null,
+                'status'       => $data['status']       ?? 1, // Default to active
             ]);
 
-            $this->sendNotifications($request,$user);
+            $this->sendNotifications($request, $user);
 
-            $subscription->load(['user.information', 'coach', 'dietitian']);
+            $subscription->load(['user.information', 'coach', 'dietitian', 'doctor']);
         }
 
         return $this->dataSuccessResponse(
@@ -97,6 +107,7 @@ class SubscriptionController extends Controller
             new SubscriptionResource($subscription)
         );
     }
+
 
     /**
      * Get subscription details
@@ -209,7 +220,8 @@ class SubscriptionController extends Controller
         );
     }
 
-    public function sendNotifications($request,User $user){
+    public function sendNotifications($request, User $user)
+    {
 
         $notificationData = [
             'title' => 'New Client Assigned"',
@@ -218,17 +230,16 @@ class SubscriptionController extends Controller
             'data' => [],
         ];
 
-            
+
         $recipientIds = array_filter([
             $request->coach_id,
             $request->dietitian_id
         ], fn($id) => $id !== null);
 
-        
+
         $users = User::whereIn('id', $recipientIds)->get();
 
 
-        app(NotificationService::class)->dispatchNotifications($users,$notificationData);
+        app(NotificationService::class)->dispatchNotifications($users, $notificationData);
     }
-
 }

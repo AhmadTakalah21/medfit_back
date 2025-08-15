@@ -26,6 +26,7 @@ return [
     'user_not_found' => 'المستخدم غير موجود',
     'coach_not_found' => 'المدرب غير موجود',
     'dietitian_not_found' => 'أخصائي التغذية غير موجود',
+    'doctor_not_found' => 'الطبيب غير موجود ',
     'coaches_retrieved' => 'تم استرجاع المدربين بنجاح',
     'dietitians_retrieved' => 'تم استرجاع أخصائيي التغذية بنجاح',
     'users_retrieved' => 'تم استرجاع المستخدمين بنجاح',

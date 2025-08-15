@@ -54,10 +54,10 @@ class CoachController extends Controller
     public function getSubscriberHistory(int $subscriberId)
     {
         $coachId = auth('sanctum')->id();
-        
+
         // First verify the subscription belongs to this coach
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $coachId);
-        
+
         // Then get the subscriber history
         $subscriber = $this->subscriptionService->getSubscriberHistory($subscriberId);
 
