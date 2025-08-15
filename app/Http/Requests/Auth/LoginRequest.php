@@ -48,6 +48,7 @@ class LoginRequest extends FormRequest
                     ->exists();
 
                 if (!$hasValidCode) {
+
                     DB::table('code_user')
                         ->where('user_id', $user->id)
                         ->where('status', CodeUserStatusEnum::ACTIVE->value)
@@ -61,14 +62,22 @@ class LoginRequest extends FormRequest
                             ->first();
 
                         if ($code) {
+                            // تحقق إذا كان الكود موجود مسبقاً لهذا المستخدم
+                            $alreadyExists = \App\Models\CodeUser::where('user_id', $user->id)
+                                ->where('code_id', $code->id)
+                                ->exists();
 
-                            // $user->codes()->create(['code_id' => $code->id, 'status' => CodeUserStatusEnum::ACTIVE->value]);
-                            CodeUser::create([
-                                'user_id' => $user->id,
-                                'code_id' => $code->id,
-                                'status' => CodeUserStatusEnum::ACTIVE->value,
-                                'created_at' => now(),
-                            ]);
+                            if (!$alreadyExists) {
+                                CodeUser::create([
+                                    'user_id' => $user->id,
+                                    'code_id' => $code->id,
+                                    'status' => CodeUserStatusEnum::ACTIVE->value,
+                                    'created_at' => now(),
+                                ]);
+                            } else {
+                                $validator->errors()->add('code', __('messages.code_already_exists'));
+                                return;
+                            }
 
                             // إعادة التحقق مرة أخرى
                             $hasValidCode = DB::table('code_user')
@@ -80,6 +89,7 @@ class LoginRequest extends FormRequest
                                 ->exists();
                         }
                     }
+
 
                     // إذا لا يزال لا يوجد كود صالح بعد المحاولة الثانية
                     if (!$hasValidCode) {

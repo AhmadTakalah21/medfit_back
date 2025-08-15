@@ -49,5 +49,5 @@ return [
     'wrong_email_or_password' => 'Wrong email or password.',
     'item_already_owned' => 'You already own this item.',
 
-
+    'code_already_exists' => 'This code already exists.',
 ];

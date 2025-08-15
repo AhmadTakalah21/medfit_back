@@ -20,7 +20,7 @@ return new class extends Migration
             $table->foreignId('code_id')->index()->constrained('codes')->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('status')->default(CodeUserStatusEnum::ACTIVE->value)->index();
 
-            $table->unique(['user_id', 'code_id', 'status']);
+            $table->unique(['user_id', 'code_id']);
             $table->timestamps();
         });
     }

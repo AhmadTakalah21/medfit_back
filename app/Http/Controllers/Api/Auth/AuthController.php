@@ -45,8 +45,6 @@ class AuthController extends Controller
         $data['status'] = UserStatusEnum::PENDING->value;
         $user = $this->authService->register($data);
 
-        $this->userService->sendNotificaionToAdmins($user);
-
         forgetCacheByPrefix('admin.users');
         return $this->dataSuccessResponse(__('messages.user_registred'), new LoginResource($user));
     }
