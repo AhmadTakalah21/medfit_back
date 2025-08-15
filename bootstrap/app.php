@@ -20,6 +20,11 @@ return Application::configure(basePath: dirname(__DIR__))
         \App\Providers\RouteBindingServiceProvider::class,
         \Spatie\Permission\PermissionServiceProvider::class,
     ])
+    ->withBindings(function ($app) {
+        $app->bind('path.public', function () {
+            return base_path('public_html');
+        });
+    })
     ->withRouting(
         web: __DIR__ . '/../routes/web.php',
         api: __DIR__ . '/../routes/api.php',
@@ -43,7 +48,7 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($exception instanceof ValidationException) {
                 return exceptionResponse($exception->getMessage(), 422);
             }
-            return exceptionResponse($exception->getMessage(), 500);
+            // return exceptionResponse($exception->getMessage(), 500);
             if ($request->is('api/*')) {
                 if ($exception instanceof NotFoundHttpException) {
                     return exceptionResponse(__('exception.not_found'), 404);
@@ -155,5 +160,6 @@ return Application::configure(basePath: dirname(__DIR__))
             if (!$request->expectsJson()) {
                 return redirect()->back()->withInput()->with('error', $exception->getMessage());
             }
-        });
+        })
+        
     })->create();
