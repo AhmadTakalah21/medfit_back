@@ -31,7 +31,7 @@ class UserResource extends JsonResource
             'meal_plans' => MealPlanResource::collection($this->whenLoaded('mealPlans')),
             'created_at' => $this['created_at']->toDateTimeString(),
             'total_points' => $this->total_points,
-            'subscribers_count' => $this->when(
+            'sum' => $this->when(
                 $this->getSubscribersCount() > 0,
                 $this->getSubscribersCount()
             ),
