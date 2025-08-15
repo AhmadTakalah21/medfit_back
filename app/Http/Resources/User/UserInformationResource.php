@@ -12,7 +12,7 @@ class UserInformationResource extends JsonResource
         $user = $this->user;
         return [
             'id' => $this->id,
-            'age' => $user->birthday?->diffInYears(),
+            'age' => $user->birthday?->diffInYears() ?? 0,
             'weight' => $this->weight,
             'length' => $this->length,
             'chronic_diseases' => $this->chronic_diseases,
