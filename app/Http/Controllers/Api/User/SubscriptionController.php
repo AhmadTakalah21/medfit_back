@@ -17,6 +17,7 @@ class SubscriptionController extends Controller
         // $subscriptions = user()->subscriptions()->where('status', 1)->get();
         $sub = Subscription::where('user_id', $user->id)->latest()->first();
         $data = [];
+        $data['plans'] = [];
         if ($sub) {
             if ($sub->dietitian_id) {
                 $dietitian = User::find($sub->dietitian_id);
