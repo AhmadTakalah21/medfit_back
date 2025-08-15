@@ -12,7 +12,6 @@ class Information extends Model
     use HasFactory;
 
     protected $fillable = [
-        'age',
         'weight',
         'length',
         'chronic_diseases',
