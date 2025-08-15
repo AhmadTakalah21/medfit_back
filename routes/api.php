@@ -86,3 +86,9 @@ Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
     // Route::apiResource('notification', DurationController::class);
     // Route::apiResource('content', PaymentController::class)->except('destroy');
 });
+
+Route::post('/upload', function (Request $request) {
+    $file = $request->file('file');
+    $path = uploadToPublic($file, 'files');
+    return response()->json(['message' => 'File uploaded successfully', 'path' => $path]);
+});
