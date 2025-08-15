@@ -220,11 +220,7 @@ class NotificationService
 
     public function getForAdmin($request)
     {
-        if ($request->received) {
-
-            return Notification::where('sender_id', user()->id)->latest()->paginate($request->per_page);
-        }
-        return Notification::where('receiver_id', user()->id)->latest()->paginate($request->per_page);
+        return Notification::where('sender_id', user()->id)->orWhere('receiver_id', user()->id)->latest()->paginate($request->per_page);
     }
     public function getForDietitian($request)
     {
