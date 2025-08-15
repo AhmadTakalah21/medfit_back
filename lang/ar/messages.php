@@ -49,5 +49,7 @@ return [
     'wrong_email_or_password' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
     'item_already_owned' => 'أنت تمتلك هذا العنصر بالفعل.',
     'code_already_exists' => 'هذا الكود مستخدم سابقا.',
-
+    'thank_you'          => 'شكراً لك،',
+    'code_expiry_notice1' => ' إذا لم تطلب إعادة تعيين كلمة المرور، يمكنك تجاهل هذه الرسالة.',
+    'medfit_team'          => 'فريق Medfit',
 ];

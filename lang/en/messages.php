@@ -50,4 +50,7 @@ return [
     'item_already_owned' => 'You already own this item.',
 
     'code_already_exists' => 'This code already exists.',
+    'code_expiry_notice1' => 'If you did not request a password reset, you can ignore this message.',
+    'thank_you'          => 'Thank you,',
+    'medfit_team' => 'Medfit Team',
 ];
