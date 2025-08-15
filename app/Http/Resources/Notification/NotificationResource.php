@@ -20,7 +20,7 @@ class NotificationResource extends JsonResource
             'receiver_id'  => $this->receiver_id,
             'send_at'  => $this->send_at,
             'is_sent'  => $this->is_sent,
-            'received' => $this->receiver_id == $user->id,
+            'received' => (int)$this->receiver_id == $user->id,
             'created_at'  => $this->created_at,
         ];
     }
