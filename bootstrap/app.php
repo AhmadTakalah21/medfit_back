@@ -160,6 +160,5 @@ return Application::configure(basePath: dirname(__DIR__))
             if (!$request->expectsJson()) {
                 return redirect()->back()->withInput()->with('error', $exception->getMessage());
             }
-        })
-        
+        });
     })->create();
