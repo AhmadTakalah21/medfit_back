@@ -25,7 +25,7 @@ class UserController extends Controller
         $user->information()->create($request->validated());
         // if(){
 
-        //     $this->userService->sendNotificaionToAdmins($user);
+        $this->userService->sendNotificaionToAdmins($user);
         // }
         return $this->dataSuccessResponse(
             __('messages.done'),

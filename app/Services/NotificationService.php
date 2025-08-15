@@ -170,13 +170,15 @@ class NotificationService
     {
         foreach ($users as $user) {
             try {
-                app(FirebaseService::class)->sendToToken(
-                    $user->fcm_token,
-                    $data['title'],
-                    $data['message'],
-                    $data['imageUrl'] ?? null,
-                    []
-                );
+                if ($user->fcm_token) {
+                    app(FirebaseService::class)->sendToToken(
+                        $user->fcm_token,
+                        $data['title'],
+                        $data['message'],
+                        $data['imageUrl'] ?? null,
+                        []
+                    );
+                }
             } catch (Exception $e) {
             }
 
