@@ -222,9 +222,9 @@ class NotificationService
     {
         if ($request->received) {
 
-            return Notification::where('receiver_id', user()->id)->latest()->paginate($request->per_page);
+            return Notification::where('sender_id', user()->id)->latest()->paginate($request->per_page);
         }
-        return Notification::where('sender_id', user()->id)->latest()->paginate($request->per_page);
+        return Notification::where('receiver_id', user()->id)->latest()->paginate($request->per_page);
     }
     public function getForDietitian($request)
     {
