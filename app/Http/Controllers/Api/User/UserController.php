@@ -20,6 +20,7 @@ class UserController extends Controller
     {
         $user = user();
         $user->gender = $request['gender'];
+        $user->birthday = $request['birthday'];
         $user->save();
 
         $user->information()->create($request->validated());
