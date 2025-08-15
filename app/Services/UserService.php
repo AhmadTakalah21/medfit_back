@@ -30,7 +30,13 @@ class UserService
                 AllowedFilter::scope('search'),
                 AllowedFilter::scope('employee_id'),
             ])
-            ->with('information', 'subscription');
+            ->with([
+                'information',
+                'subscription',
+                // 'coachSubscriptions',
+                // 'doctorSubscriptions',
+                // 'dietitianSubscriptions'
+            ])->withCount(['coachSubscriptions', 'doctorSubscriptions', 'dietitianSubscriptions']);
 
         // If no 'role' filter is set, exclude admins
         if (empty($filters['role'])) {
@@ -71,7 +77,7 @@ class UserService
     {
 
         $levelChanged = isset($data['level_id']) && $user->level_id != $data['level_id'];
-    
+
         $user->update([
             'name' => $data['name'] ?? $user->name,
             'email' => $data['email'] ?? $user->email,
@@ -87,7 +93,7 @@ class UserService
         if ($levelChanged) {
             $this->notifyUserAboutLevelChange($user);
         }
-        
+
 
         return $user;
     }
@@ -100,7 +106,7 @@ class UserService
     {
 
         $admins = $this->getAdmins();
-      
+
         $notificationData = [
             'title' => 'New Subscription',
             'message' => 'A new user has registered: ' . $newUser->name,
@@ -109,33 +115,33 @@ class UserService
         ];
 
         app(NotificationService::class)->dispatchNotifications(
-            $admins ,
+            $admins,
             $notificationData
         );
     }
 
 
     protected function notifyUserAboutLevelChange(User $user)
-{
-    $newLevel = Level::find($user->level_id);
-    
-    $notificationData = [
-        'title' => 'Membership Level Updated',
-        'message' => $newLevel 
-            ? "Your membership level has been changed to {$newLevel->name}" 
-            : 'Your membership level has been updated',
-        'imageUrl' => null,
-        'data' => [
-            'type' => 'level_changed',
-            'new_level_id' => $user->level_id,
-        ],
-    ];
-    
-    app(NotificationService::class)->dispatchNotifications(
-        [$user],
-        $notificationData
-    );
-}
+    {
+        $newLevel = Level::find($user->level_id);
+
+        $notificationData = [
+            'title' => 'Membership Level Updated',
+            'message' => $newLevel
+                ? "Your membership level has been changed to {$newLevel->name}"
+                : 'Your membership level has been updated',
+            'imageUrl' => null,
+            'data' => [
+                'type' => 'level_changed',
+                'new_level_id' => $user->level_id,
+            ],
+        ];
+
+        app(NotificationService::class)->dispatchNotifications(
+            [$user],
+            $notificationData
+        );
+    }
 
     public function getAdmins()
     {
