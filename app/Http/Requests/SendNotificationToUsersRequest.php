@@ -15,7 +15,7 @@ class SendNotificationToUsersRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'is_all' => ['required', 'boolean'],
+            'is_all' => ['nullable', 'boolean'],
             'userIds' => [
                 'required_if:is_all,false',
                 'array',
@@ -30,7 +30,7 @@ class SendNotificationToUsersRequest extends FormRequest
             'message' => ['required', 'string'],
             'image' => ['nullable', 'file', 'image', 'max:5120'],
             'time' => 'nullable', //This should be **LOCAL TIME** in the user's timezone
-            'tz'=>'nullable' //  Offset for that local time (UTC+3)
+            'tz' => 'nullable' //  Offset for that local time (UTC+3)
         ];
     }
 

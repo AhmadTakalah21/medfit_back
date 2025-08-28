@@ -49,7 +49,7 @@ class NotificationService
         }
 
         $users = $usersQuery->get();
-        // dd($users);
+
         if (!isset($data['time']) ||  empty($data['time']))
             foreach ($users as $user) {
                 if ($user->roles[0]->name != 'user') {
@@ -58,6 +58,7 @@ class NotificationService
                 $this->dispatchNotifications([$user], $data);
             }
         else {
+
             $this->storeScheduledNotification($data, $users);
         }
     }
@@ -196,7 +197,7 @@ class NotificationService
 
 
 
-    protected function storeScheduledNotification($data,  $users)
+    protected function storeScheduledNotification($data, $users)
     {
 
         $normalizedOffset = $this->normalizeOffset($data['tz'] ?? '+00:00');
@@ -219,7 +220,14 @@ class NotificationService
 
     public function getForAdmin($request)
     {
-        return Notification::where('sender_id', user()->id)->orWhere('receiver_id', user()->id)->latest()->paginate($request->per_page);
+        return Notification::where(function ($q) {
+            $q->where('sender_id', user()->id)
+                ->orWhere('receiver_id', user()->id);
+        })
+            ->select('title', 'message', 'image_url', 'data', 'sender_id', 'send_at', 'created_at')
+            ->groupBy('title', 'message', 'image_url', 'data', 'sender_id', 'send_at', 'created_at')
+            ->latest()
+            ->paginate($request->per_page);
     }
     public function getForDietitian($request)
     {
