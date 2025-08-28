@@ -24,5 +24,6 @@ class NotificationResource extends JsonResource
             'received' =>  $this->receiver_id == $user->id ? 1 : 0,
             'created_at'  => $this->created_at,
         ];
+        //
     }
 }
