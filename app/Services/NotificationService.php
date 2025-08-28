@@ -197,7 +197,7 @@ class NotificationService
 
 
 
-    protected function storeScheduledNotification($data, $users)
+    protected function storeScheduledNotification(array $data, array $users)
     {
 
         $normalizedOffset = $this->normalizeOffset($data['tz'] ?? '+00:00');
@@ -220,14 +220,7 @@ class NotificationService
 
     public function getForAdmin($request)
     {
-        return Notification::where(function ($q) {
-            $q->where('sender_id', user()->id)
-                ->orWhere('receiver_id', user()->id);
-        })
-            ->select('title', 'message', 'image_url', 'data', 'sender_id', 'send_at', 'created_at')
-            ->groupBy('title', 'message', 'image_url', 'data', 'sender_id', 'send_at', 'created_at')
-            ->latest()
-            ->paginate($request->per_page);
+        return Notification::where('sender_id', user()->id)->orWhere('receiver_id', user()->id)->latest()->paginate($request->per_page);
     }
     public function getForDietitian($request)
     {
