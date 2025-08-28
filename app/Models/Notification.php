@@ -19,7 +19,8 @@ class Notification extends Model
         'receiver_id',
         'is_sent',
         'send_at',
-        'timezone_offset'
+        'timezone_offset',
+        'image_url',
     ];
 
 

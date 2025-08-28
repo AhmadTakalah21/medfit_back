@@ -66,7 +66,7 @@ class CustomNotification extends Notification implements ShouldQueue
             return null;
         }
 
-        $path = $imageFile->store('public/notification_images');
+        $path = $imageFile->store('notification_images', 'public');
         return Storage::url($path);
     }
 }

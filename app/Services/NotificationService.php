@@ -49,7 +49,7 @@ class NotificationService
         }
 
         $users = $usersQuery->get();
-
+        // dd($users);
         if (!isset($data['time']) ||  empty($data['time']))
             foreach ($users as $user) {
                 if ($user->roles[0]->name != 'user') {
@@ -58,7 +58,6 @@ class NotificationService
                 $this->dispatchNotifications([$user], $data);
             }
         else {
-
             $this->storeScheduledNotification($data, $users);
         }
     }
@@ -66,7 +65,7 @@ class NotificationService
 
     /**
      * Convert local time with offset to UTC
-     * 
+     *
      * @param string $localTime Format "H:i" (e.g., "14:30")
      * @param string $offset Format "+HH:MM" or "-HH:MM" (e.g., "+03:00")
      * @return string UTC time in "H:i" format
@@ -197,7 +196,7 @@ class NotificationService
 
 
 
-    protected function storeScheduledNotification(array $data, array $users)
+    protected function storeScheduledNotification($data,  $users)
     {
 
         $normalizedOffset = $this->normalizeOffset($data['tz'] ?? '+00:00');

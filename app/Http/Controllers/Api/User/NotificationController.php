@@ -16,7 +16,7 @@ class NotificationController extends Controller
             ->latest()
             ->paginate($request->per_page);
 
-        return $this->paginateSuccessResponse(
+            return $this->paginateSuccessResponse(
             __('messages.done'),
             NotificationResource::collection($nots)
         );
