@@ -39,7 +39,7 @@ class DietitianController extends Controller
         $dietitianId = auth('sanctum')->id();
 
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $dietitianId);
-
+       
         return $this->dataSuccessResponse(__('messages.subscriber_details_retrieved'), new SubscriptionResource($subscription));
     }
 

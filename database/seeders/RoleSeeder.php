@@ -18,6 +18,6 @@ class RoleSeeder extends Seeder
         Role::create(['name' => 'doctor']);
         Role::create(['name' => 'coach']);
         Role::create(['name' => 'dietitian']);
-
+        Role::create(['name' => 'psychologist']);
     }
 }

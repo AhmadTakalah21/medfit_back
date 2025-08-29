@@ -44,14 +44,15 @@ class UserResource extends JsonResource
     {
         return ($this->coach_subscriptions_count ?? 0)
             + ($this->doctor_subscriptions_count ?? 0)
-            + ($this->dietitian_subscriptions_count ?? 0);
+            + ($this->dietitian_subscriptions_count ?? 0)
+            + ($this->psychologist_subscriptions_count ?? 0);
     }
     private function shouldShowSubscribersCount(): bool
     {
         $roles = $this->roles?->pluck('name')?->toArray() ?? [];
 
-        $isCoachOrDoctorOrDietitian = count(array_intersect($roles, ['coach', 'doctor', 'dietitian'])) > 0;
+        $isCoachOrDoctorOrDietitianOrPsychologist = count(array_intersect($roles, ['coach', 'doctor', 'dietitian', 'psychologist'])) > 0;
 
-        return $this->getSubscribersCount() > 0 || $isCoachOrDoctorOrDietitian;
+        return $this->getSubscribersCount() > 0 || $isCoachOrDoctorOrDietitianOrPsychologist;
     }
 }

@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\Admin\OrderController;
 use App\Http\Controllers\Api\Admin\PointController;
 use App\Http\Controllers\Api\Admin\StoreController;
 use App\Http\Controllers\Api\Admin\UserController;
+use App\Http\Controllers\Api\Psychologist\PsychologistController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Services\FirebaseService;
 use Illuminate\Http\Request;
@@ -68,7 +69,8 @@ require __DIR__ . '/api/v1/doctor/users.php';
 require __DIR__ . '/api/v1/doctor/notifications.php';
 require __DIR__ . '/api/v1/coach/notifications.php';
 
-
+require __DIR__ . '/api/v1/psychologist/notifications.php';
+require __DIR__ . '/api/v1/psychologist/users.php';
 
 
 Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {

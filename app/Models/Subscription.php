@@ -14,7 +14,9 @@ class Subscription extends Model
         'user_id',
         'coach_id',
         'dietitian_id',
+        'doctor_id',
         'status',
+        'psychologist_id'
         // 'start_date',
         // 'end_date',
         // 'duration',
@@ -42,5 +44,10 @@ class Subscription extends Model
     public function doctor()
     {
         return $this->belongsTo(User::class, 'doctor_id');
+    }
+
+    public function psychologist(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'psychologist_id');
     }
 }

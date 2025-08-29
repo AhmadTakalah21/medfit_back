@@ -74,6 +74,13 @@ class SubscriptionController extends Controller
             }
         }
 
+        if (isset($data['psychologist_id'])) {
+            $psychologist = User::role('psychologist')->find($data['psychologist_id']);
+            if (!$psychologist) {
+                return $this->errorResponse(__('messages.psychologist_not_found'), null, 404);
+            }
+        }
+
         // Check if subscription already exists for this user
         $existingSubscription = Subscription::where('user_id', $data['user_id'])->first();
 
@@ -83,10 +90,10 @@ class SubscriptionController extends Controller
                 'coach_id'     => $data['coach_id']     ?? $existingSubscription->coach_id,
                 'dietitian_id' => $data['dietitian_id'] ?? $existingSubscription->dietitian_id,
                 'doctor_id'    => $data['doctor_id']    ?? $existingSubscription->doctor_id,
+                'psychologist_id' => $data['psychologist_id'] ?? $existingSubscription->psychologist_id,
                 'status'       => $data['status']       ?? $existingSubscription->status,
             ]);
-
-            $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian', 'doctor']);
+            $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
         } else {
             // Create new subscription
             $subscription = Subscription::create([
@@ -94,12 +101,13 @@ class SubscriptionController extends Controller
                 'coach_id'     => $data['coach_id']     ?? null,
                 'dietitian_id' => $data['dietitian_id'] ?? null,
                 'doctor_id'    => $data['doctor_id']    ?? null,
+                'psychologist_id' => $data['psychologist_id'] ?? null,
                 'status'       => $data['status']       ?? 1, // Default to active
             ]);
 
             $this->sendNotifications($request, $user);
 
-            $subscription->load(['user.information', 'coach', 'dietitian', 'doctor']);
+            $subscription->load(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
         }
 
         return $this->dataSuccessResponse(
@@ -114,7 +122,7 @@ class SubscriptionController extends Controller
      */
     public function show(int $id)
     {
-        $subscription = Subscription::with(['user.information', 'coach', 'dietitian'])
+        $subscription = Subscription::with(['user.information', 'coach', 'dietitian', 'psychologist'])
             ->findOrFail($id);
 
         return $this->dataSuccessResponse(
@@ -147,13 +155,21 @@ class SubscriptionController extends Controller
             }
         }
 
+        if (isset($data['psochologist_id'])) {
+            $dietitian = User::role('psochologist')->find($data['psochologist_id']);
+            if (!$dietitian) {
+                return $this->errorResponse(__('messages.psochologist_not_found'), null, 404);
+            }
+        }
+
         $subscription->update([
             'coach_id' => $data['coach_id'] ?? null,
             'dietitian_id' => $data['dietitian_id'] ?? null,
+            'psochologist_id' => $data['psochologist_id'] ?? null,
             'status' => $data['status'] ?? $subscription->status,
         ]);
 
-        $subscription->load(['user.information', 'coach', 'dietitian']);
+        $subscription->load(['user.information', 'coach', 'dietitian', 'psochologist']);
 
         return $this->dataSuccessResponse(
             __('messages.subscription_updated_successfully'),
@@ -194,6 +210,19 @@ class SubscriptionController extends Controller
     public function getDietitians()
     {
         $dietitians = User::role('dietitian')
+            ->where('is_active', true)
+            ->select('id', 'name', 'email', 'phone')
+            ->get();
+
+        return $this->dataSuccessResponse(
+            __('messages.dietitians_retrieved'),
+            $dietitians
+        );
+    }
+
+    public function getPsychologist()
+    {
+        $dietitians = User::role('psychologist')
             ->where('is_active', true)
             ->select('id', 'name', 'email', 'phone')
             ->get();

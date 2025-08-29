@@ -32,13 +32,23 @@ class SubscriptionService
         })->with(['information', 'subscriptions.dietitian'])->latest()
             ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
     }
+
+    public function getSubscribersByPsychologist(int $psychologistId, $perPage = 15)
+    {
+        return User::whereHas('subscriptions', function ($query) use ($psychologistId) {
+            $query->where('psychologist_id', $psychologistId);
+        })->with(['information', 'subscriptions.dietitian'])->latest()
+            ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
+    }
+
     public function getSubscriberDetails(int $subscriberId, int $followerId)
     {
         return Subscription::where('user_id', $subscriberId)
             ->where(function ($query) use ($followerId) {
                 $query->where('dietitian_id', $followerId)
                     ->orWhere('coach_id', $followerId)
-                    ->orWhere('doctor_id', $followerId);
+                    ->orWhere('doctor_id', $followerId)
+                    ->orWhere('psychologist_id', $followerId);
             })
             ->with(['user.information', 'doctor', 'coach', 'dietitian', 'user.levels'])
             ->firstOrFail();

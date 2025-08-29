@@ -10,12 +10,13 @@ class SubscriptionResource extends JsonResource
     public function toArray(Request $request): array
     {
 
-        if($request->route()->getName() == 'v1.admin.users.index'){
+        if ($request->route()->getName() == 'v1.admin.users.index') {
             return [
                 'id' => $this->id,
                 'status' => $this->status,
                 'coach' => $this->coach ? new UserResource($this->coach) : null,
                 'dietitian' => $this->dietitian ? new UserResource($this->dietitian) : null,
+                'psychologist' => $this->psychologist ? new UserResource($this->psychologist) : null,
             ];
         }
 
@@ -27,4 +28,4 @@ class SubscriptionResource extends JsonResource
             'created_at' => $this->created_at?->toDateTimeString(),
         ];
     }
-} 
+}

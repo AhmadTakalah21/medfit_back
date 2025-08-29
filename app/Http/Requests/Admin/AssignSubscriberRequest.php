@@ -18,6 +18,8 @@ class AssignSubscriberRequest extends FormRequest
             'level_id' => ['required', 'integer', 'exists:levels,id'],
             'coach_id' => ['nullable', 'integer', 'exists:users,id'],
             'dietitian_id' => ['nullable', 'integer', 'exists:users,id'],
+            'doctor_id' => ['nullable', 'integer', 'exists:users,id'],
+            'psychologist_id' => ['nullable', 'integer', 'exists:users,id'],
             'status' => ['nullable', 'integer', 'in:0,1'], // 0 = inactive, 1 = active
         ];
     }
@@ -41,7 +43,7 @@ class AssignSubscriberRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             // At least one of coach_id or dietitian_id should be provided
-            if (empty($this->coach_id) && empty($this->dietitian_id)) {
+            if (empty($this->coach_id) && empty($this->dietitian_id) && empty($this->psychologist_id)) {
                 $validator->errors()->add('assignment', 'At least one coach or dietitian must be assigned.');
             }
         });

@@ -15,6 +15,7 @@ return new class extends Migration {
             $table->foreignId('user_id')->constrained('users', 'id');
             $table->foreignId('coach_id')->nullable()->constrained('users', 'id');
             $table->foreignId('dietitian_id')->nullable()->constrained('users', 'id');
+            $table->foreignId('psychologist_id')->nullable()->constrained('users', 'id');
             $table->tinyInteger('status')->default(0);
             $table->timestamps();
         });
