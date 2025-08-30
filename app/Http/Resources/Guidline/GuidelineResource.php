@@ -25,6 +25,7 @@ class GuidelineResource extends JsonResource
             'id' => $this->id,
             'is_active' => $this->is_active,
             'created_at' => $this->created_at?->toDateTimeString(),
+            'link' => $this->link,
         ];
         // if ($isAdmin) {
         $translations = $this->translations->groupBy('locale');

@@ -23,6 +23,7 @@ class StoreGuidelineRequest extends FormRequest
             'description.*' => ['nullable', 'string'],
             'is_active' => ['required', 'boolean'],
             'sort' => ['nullable', 'integer'],
+            'link' => ['nullable' , 'string'],
         ];
     }
 }

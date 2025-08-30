@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('category')->default('points');
             $table->boolean('is_active')->default(1);
+            $table->string('link')->nullable();
             $table->timestamps();
         });
     }

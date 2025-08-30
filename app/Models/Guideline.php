@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class Guideline extends Model
 {
     use HasTranslation;
-    protected $fillable = ['category', 'is_active'];
+    protected $fillable = ['category', 'is_active' , 'link'];
 }

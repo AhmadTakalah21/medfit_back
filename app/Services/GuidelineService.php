@@ -14,6 +14,7 @@ class GuidelineService
             $guideline = Guideline::create([
                 'is_active' => $data['is_active'],
                 'sort' => $data['sort'] ?? 0,
+                'link' => $data['link'],
             ]);
 
             $guideline->syncTranslations($data, ['title', 'description']);
@@ -29,6 +30,7 @@ class GuidelineService
             $guideline->update([
                 'is_active' => $data['is_active'],
                 'sort' => $data['sort'] ?? 0,
+                'link' => $data['link'] ? $data['link'] : $guideline->link,
             ]);
 
             $guideline->syncTranslations($data, ['title', 'description'], true);
