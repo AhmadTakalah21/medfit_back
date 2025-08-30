@@ -24,7 +24,7 @@ class UserResource extends JsonResource
         } else {
             $medical_consultations_num = $this->consultation->count();
         }
-
+        $code = $this->codes()->wherePivot('status', 'active')->first();
 
         return [
             'id' => $this['id'],
@@ -47,7 +47,19 @@ class UserResource extends JsonResource
                 $this->getSubscribersCount()
             ),
             'medical_consultations_num' => $medical_consultations_num,
-
+            'code' => $this->whenLoaded('codes', function () {
+                return $this->codes->first()?->code;
+            }),
+            'subscription_end_date' => $this->whenLoaded('codes', function () {
+                $code = $this->codes->first();
+                if (!$code) {
+                    return null;
+                }
+                $startDate = $code->pivot?->created_at;
+                $validityDays = $code->validity_days ?? 0;
+                $endDate =  Carbon::parse($startDate)->addDays($validityDays);
+                return $endDate->format('Y-m-d H:i:s');
+            }),
         ];
     }
     private function getSubscribersCount(): int
