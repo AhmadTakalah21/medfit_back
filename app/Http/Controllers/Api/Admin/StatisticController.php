@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
+use App\Models\CodeUser;
 use App\Models\Information;
 use App\Models\Subscription;
 use App\Models\User;
@@ -39,6 +40,11 @@ class StatisticController extends Controller
             })
             ->get();
 
+        $mostUsedCode = CodeUser::select('code_id', DB::raw('COUNT(*) as total'))
+            ->groupBy('code_id')
+            ->orderByDesc('total')
+            ->first();
+
         // حساب المتوسطات
         $avgWeight = round($latestInfoPerUser->avg('weight'), 2);
         $avgLength = round($latestInfoPerUser->avg('length'), 2);
@@ -54,7 +60,7 @@ class StatisticController extends Controller
                 'avg_ages_users' => $avgAge,
                 'avg_weights_users' => $avgWeight,
                 'avg_lengths_users' => $avgLength,
-
+                'most_used_code' => $mostUsedCode,
             ]
         );
     }
