@@ -72,6 +72,8 @@ require __DIR__ . '/api/v1/coach/notifications.php';
 require __DIR__ . '/api/v1/psychologist/notifications.php';
 require __DIR__ . '/api/v1/psychologist/users.php';
 
+require __DIR__ . '/api/v1/psychologist/consultation.php';
+require __DIR__ . '/api/v1/doctor/consultation.php';
 
 Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
     Route::apiResource('user', UserController::class);

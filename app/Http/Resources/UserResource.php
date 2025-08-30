@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\SubscriptionResource;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class UserResource extends JsonResource
 {
@@ -17,6 +18,14 @@ class UserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $user = Auth::user();
+        if (!$user->hasRole('psychologist') && !$user->hasRole('doctor') && !$user->hasRole('admin')) {
+            $medical_consultations_num = null;
+        } else {
+            $medical_consultations_num = $this->consultation->count();
+        }
+
+
         return [
             'id' => $this['id'],
             'name' => $this['name'],
@@ -37,6 +46,7 @@ class UserResource extends JsonResource
                 $this->shouldShowSubscribersCount(),
                 $this->getSubscribersCount()
             ),
+            'medical_consultations_num' => $medical_consultations_num,
 
         ];
     }
