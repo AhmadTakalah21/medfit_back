@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\AssignSubscriberRequest;
+use App\Http\Requests\Admin\ChangeSubscriptionStatus;
 use App\Http\Resources\SubscriptionResource;
 use App\Models\Subscription;
 use App\Models\User;
@@ -270,5 +271,16 @@ class SubscriptionController extends Controller
 
 
         app(NotificationService::class)->dispatchNotifications($users, $notificationData);
+    }
+
+    public function changeStatus(ChangeSubscriptionStatus $request, $id)
+    {
+        $user = User::query()->findOrFail($id);
+
+        $user->subscription->update([
+            'status' => $request->status,
+        ]);
+
+        return $user->fresh(['subscription']);
     }
 }

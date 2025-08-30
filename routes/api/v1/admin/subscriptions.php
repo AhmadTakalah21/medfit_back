@@ -10,25 +10,27 @@ Route::controller(SubscriptionController::class)
     ->group(function () {
         // Get all subscriptions
         Route::get('/', 'index')->name('index');
-        
+
         // Assign subscriber to coach and/or dietitian
         Route::post('/assign', 'assignSubscriber')->name('assign');
-        
+
         // Get subscription details
         Route::get('/{id}', 'show')->name('show');
-        
+
         // Update subscription
         Route::put('/{id}', 'update')->name('update');
-        
+
         // Delete subscription
         Route::delete('/{id}', 'destroy')->name('destroy');
-        
+
         // Get available coaches for assignment
         Route::get('/coaches/list', 'getCoaches')->name('coaches.list');
-        
+
         // Get available dietitians for assignment
         Route::get('/dietitians/list', 'getDietitians')->name('dietitians.list');
-        
+
         // Get available users for assignment
         Route::get('/users/list', 'getUsers')->name('users.list');
-    }); 
+
+        Route::put('/change-stauts/{id}' , 'changeStatus')->name('change.state');
+    });
