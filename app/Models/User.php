@@ -138,7 +138,8 @@ class User extends Authenticatable
 
     public function mealPlans()
     {
-        return $this->belongsToMany(MealPlan::class, 'user_meal_plan');
+        return $this->belongsToMany(MealPlan::class, 'user_meal_plan')
+        ->withPivot(['created_at', 'updated_at']);;
     }
 
     public function exercisePlans()

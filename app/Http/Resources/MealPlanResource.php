@@ -11,13 +11,13 @@ class MealPlanResource extends JsonResource
     {
         // Get existing meal plan days
         $existingDays = $this->mealPlanDays ?? collect();
-        
+
         // Create a collection of all 7 days
         $allDays = collect();
-        
+
         foreach (WeekDayEnum::cases() as $weekDay) {
             $existingDay = $existingDays->firstWhere('day', $weekDay->value);
-            
+
             if ($existingDay) {
                 // Use existing day with meals
                 $allDays->push($existingDay);
@@ -33,7 +33,7 @@ class MealPlanResource extends JsonResource
                 $allDays->push($placeholderDay);
             }
         }
-        
+
         return [
             'id' => $this->id,
             'name' => $this->name,
@@ -50,7 +50,7 @@ class MealPlanResource extends JsonResource
             'updated_at' => $this->updated_at,
         ];
     }
-    
+
     /**
      * Get the day name for a given day number
      */

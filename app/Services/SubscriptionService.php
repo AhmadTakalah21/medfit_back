@@ -10,12 +10,12 @@ use Illuminate\Support\Facades\DB;
 
 class SubscriptionService
 {
-    public function getSubscribersByDietitian(int $dietitianId, $perPage = 15)
+    public function getSubscribersByDietitian(int $dietitianId, $page ,$perPage = 15)
     {
         return User::whereHas('subscriptions', function ($query) use ($dietitianId) {
             $query->Where('dietitian_id', $dietitianId);
         })->with(['information', 'subscriptions.coach'])->latest()
-            ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
+            ->paginate(page: $page ?? 1, perPage: $perPage ?? 10);
     }
 
     public function getSubscribersByCoach(int $coachId, $perPage = 15)

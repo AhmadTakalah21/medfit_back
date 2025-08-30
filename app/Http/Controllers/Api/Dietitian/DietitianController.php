@@ -22,8 +22,9 @@ class DietitianController extends Controller
     {
         $dietitianId = auth('sanctum')->id();
         $perPage = $request->get('per_page', 15);
+        $page = $request->get('page');
 
-        $subscribers = $this->subscriptionService->getSubscribersByDietitian($dietitianId, $perPage);
+        $subscribers = $this->subscriptionService->getSubscribersByDietitian($dietitianId, $page, $perPage);
 
         return $this->paginateSuccessResponse(
             __('messages.subscribers_retrieved'),
@@ -39,7 +40,7 @@ class DietitianController extends Controller
         $dietitianId = auth('sanctum')->id();
 
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $dietitianId);
-       
+
         return $this->dataSuccessResponse(__('messages.subscriber_details_retrieved'), new SubscriptionResource($subscription));
     }
 
