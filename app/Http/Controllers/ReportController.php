@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Report\AddReportRequest;
 use App\Http\Resources\ReportResource;
 use App\Models\Report;
 use App\Models\User;
@@ -20,49 +21,29 @@ class ReportController extends Controller
         //
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store(AddReportRequest $request, $id)
     {
-        //
+        $report = $this->reportService->create($request->validated(), $id);
+        return $this->successResponse('report created successfully');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request, $id) {}
-
-    /**
-     * Display the specified resource.
-     */
-    public function show($id)
+    public function show(int $id)
     {
-        return $this->dataSuccessResponse(
-            'success',
-            new ReportResource($this->reportService->show($id)),
-        );
+        $report = $this->reportService->show($id);
+        if ($report) {
+            return  $this->dataSuccessResponse(
+                'success',
+                new ReportResource($report),
+            );
+        }
+        return $this->dataSuccessResponse('success', []);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         //

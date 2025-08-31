@@ -75,6 +75,11 @@ require __DIR__ . '/api/v1/psychologist/users.php';
 require __DIR__ . '/api/v1/psychologist/consultation.php';
 require __DIR__ . '/api/v1/doctor/consultation.php';
 
+require __DIR__ . '/api/v1/admin/Reports.php';
+require __DIR__ . '/api/v1/doctor/Reports.php';
+require __DIR__ . '/api/v1/psychologist/Reports.php';
+require __DIR__ . '/api/v1/coach/Reports.php';
+
 Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
     Route::apiResource('user', UserController::class);
     Route::apiResource('item', StoreController::class)->except(['update']);

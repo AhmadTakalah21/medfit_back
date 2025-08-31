@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('name');
-            $table->int('age');
+            $table->integer('age');
             $table->decimal('length', 10, 2);
             $table->decimal('weight_before_subscription', 10, 2);
             $table->string('health_evaluation');
@@ -23,6 +23,10 @@ return new class extends Migration
             $table->string('behavior_evaluation');
             $table->decimal('current_weight', 10, 2);
             $table->integer('received_plans_count');
+            $table->foreignId('coach_id')->nullable()->constrained('users');
+            $table->foreignId('doctor_id')->nullable()->constrained('users');
+            $table->foreignId('psychologist_id')->nullable()->constrained('users');
+            $table->foreignId('dietitian_id')->nullable()->constrained('users');
             $table->timestamps();
         });
     }

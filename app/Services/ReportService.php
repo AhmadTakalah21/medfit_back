@@ -4,22 +4,40 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Models\Report;
+use Illuminate\Support\Facades\Auth;
 
 class ReportService
 {
 
 
-    public function create(array $data, $id)
+    public function create(array $data, int $id)
     {
+        $employee = Auth::user();
         $user = User::query()->findOrFail($id);
 
+        $data['user_id'] = $id;
+        $data['name'] = $user->name;
+        $data['age'] = $user->information?->age ?: 20;
+        $data['length'] = $user->information?->length ?: 160;
+        $data['current_weight'] = $user->information?->weight ?: 50;
+        $data['weight_before_subscription'] = $user->information?->weight ?: 50;
+        $data['health_evaluation'] = $data['health'];
+        $data['psycology_evaluation'] = $data['psychology'];
+        $data['behavior_evaluation'] = $data['behavior'];
+        $data['received_plans_count'] = $data['plans_count'];
+
+
+        $foreignKey = match ($employee->getRoleNames()->first()) {
+            'doctor' => 'doctor_id',
+            'psychologist' => 'psychologist_id',
+            'dietitian' => 'dietitian_id',
+            'coach' => 'coach_id'
+        };
+
+        $data[$foreignKey] = $employee->id;
         $report = $user->report;
 
-        $data['length'] = $user->information?->length;
-        $data['current_weight'] = $user->information?->current_weight;
-
         if ($report == null) {
-            $data['user_id'] = $id;
             $report = Report::query()
                 ->create($data);
         } else {
@@ -33,7 +51,7 @@ class ReportService
     {
         $user = User::query()->findOrFail($id);
 
-        $report = $user->report;
+        $report = Report::query()->where('user_id' , $user->id)->first();
 
         return $report;
     }

@@ -16,6 +16,10 @@ class Report extends Model
         'psycology_evaluation',
         'behavior_evaluation',
         'current_weight',
-        'received_plans_count'
+        'received_plans_count',
+        'coach_id',
+        'doctor_id',
+        'psychologist_id',
+        'dietitian_id'
     ];
 }
