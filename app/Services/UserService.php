@@ -37,7 +37,8 @@ class UserService
                 // 'coachSubscriptions',
                 // 'doctorSubscriptions',
                 // 'dietitianSubscriptions'
-            ])->withCount(['coachSubscriptions', 'doctorSubscriptions', 'dietitianSubscriptions']);
+            ])->withCount(['coachSubscriptions', 'doctorSubscriptions', 'dietitianSubscriptions'])
+            ->latest();
 
         // If no 'role' filter is set, exclude admins
         if (empty($filters['role'])) {

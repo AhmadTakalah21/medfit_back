@@ -2,20 +2,22 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
+use App\Models\User;
+use Illuminate\Http\Request;
 use App\Enums\UserStatusEnum;
+use App\Services\UserService;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\User\StoreUserRequest as UserStoreUserRequest;
+use App\Http\Resources\UserResource;
+use App\Services\SubscriptionService;
+use App\Http\Requests\AddPointsRequest;
 use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Requests\User\UpdateUserUserRequest;
-use App\Http\Resources\UserResource;
-use App\Models\User;
-use App\Services\UserService;
-use Illuminate\Http\Request;
 use App\Http\Requests\User\AssignMealPlansRequest;
+use App\Http\Requests\User\StoreUserRequest as UserStoreUserRequest;
 
 class UserController extends Controller
 {
-    public function __construct(private UserService $userService) {}
+    public function __construct(private UserService $userService , private SubscriptionService $subscriptionService) {}
 
     /**
      * Display a listing of the resource.
@@ -102,4 +104,5 @@ class UserController extends Controller
         $subscribers = $this->userService->getSubscribersForUser($userId, $request);
         return $this->paginateSuccessResponse(__('messages.done'), UserResource::collection($subscribers));
     }
+
 }

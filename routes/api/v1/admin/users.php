@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Admin\UserController;
+use App\Http\Controllers\Api\Coach\CoachController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(UserController::class)
@@ -15,4 +16,12 @@ Route::controller(UserController::class)
         Route::get('/{id}', 'show')->name('show');
         Route::put('/{user}', 'update')->name('update');
         Route::delete('/{id}', 'destroy')->name('destroy');
+    });
+
+Route::controller(CoachController::class)
+    ->prefix('v1/admin')
+    ->name('v1.admin.')
+    ->middleware('auth:sanctum')
+    ->group(function () {
+        Route::post('/points/add', 'addPoints')->name('points.add');
     });
