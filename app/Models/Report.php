@@ -22,4 +22,10 @@ class Report extends Model
         'psychologist_id',
         'dietitian_id'
     ];
+
+    protected $casts = [
+        'length' => 'double',
+        'weight_before_subscription' => 'double',
+        'current_weight' => 'double'
+    ];
 }
