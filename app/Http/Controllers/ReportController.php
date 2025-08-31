@@ -36,7 +36,7 @@ class ReportController extends Controller
                 new ReportResource($report),
             );
         }
-        return $this->dataSuccessResponse('success', []);
+        return  $this->notFoundResponse(error_number: 10);
     }
 
     public function update(Request $request, string $id)
