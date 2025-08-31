@@ -18,11 +18,14 @@ class UserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $user = Auth::user();
-        if (!$user->hasRole('psychologist') && !$user->hasRole('doctor') && !$user->hasRole('admin')) {
+        if (!$this->hasRole('psychologist') && !$this->hasRole('doctor')) {
             $medical_consultations_num = null;
         } else {
-            $medical_consultations_num = $this->consultation->count();
+            $relation = $this->hasRole('psychologist')
+                ? $this->psychologistConsultation
+                : $this->doctorConsultation;
+
+            $medical_consultations_num = $relation->count();
         }
         $code = $this->codes()->wherePivot('status', 'active')->first();
 

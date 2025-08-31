@@ -139,7 +139,7 @@ class User extends Authenticatable
     public function mealPlans()
     {
         return $this->belongsToMany(MealPlan::class, 'user_meal_plan')
-        ->withPivot(['created_at', 'updated_at']);;
+            ->withPivot(['created_at', 'updated_at']);;
     }
 
     public function exercisePlans()
@@ -152,6 +152,16 @@ class User extends Authenticatable
         return $this->hasMany(Consultation::class, 'user_id');
     }
 
+    public function doctorConsultation(): HasMany
+    {
+        return $this->hasMany(Consultation::class, 'doctor_id');
+    }
+
+    public function psychologistConsultation(): HasMany
+    {
+        return $this->hasMany(Consultation::class, 'psychologist_id');
+    }
+    
     public function scopeSearch($query, $value)
     {
         return $query->where('name', 'like', "%{$value}%")
@@ -170,6 +180,11 @@ class User extends Authenticatable
             $q->where('coach_id', $id)
                 ->orWhere('dietitian_id', $id);
         });
+    }
+
+    public function report(): HasOne
+    {
+        return $this->hasOne(Report::class, 'user_id');
     }
     public function codes()
     {

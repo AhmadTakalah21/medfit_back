@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('reports', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->string('name');
+            $table->int('age');
+            $table->decimal('length', 10, 2);
+            $table->decimal('weight_before_subscription', 10, 2);
+            $table->string('health_evaluation');
+            $table->string('psycology_evaluation');
+            $table->string('behavior_evaluation');
+            $table->decimal('current_weight', 10, 2);
+            $table->integer('received_plans_count');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('reports');
+    }
+};
