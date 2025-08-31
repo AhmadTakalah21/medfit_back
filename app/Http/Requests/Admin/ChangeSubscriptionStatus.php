@@ -17,7 +17,7 @@ class ChangeSubscriptionStatus extends FormRequest
     public function rules(): array
     {
         return [
-            'status' => ['required', 'in:0,1'],
+            'status' => ['required', 'in:active,inactive'],
         ];
     }
 }

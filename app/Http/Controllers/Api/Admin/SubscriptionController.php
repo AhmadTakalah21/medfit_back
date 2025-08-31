@@ -277,7 +277,7 @@ class SubscriptionController extends Controller
     {
         $user = User::query()->findOrFail($id);
 
-        $user->subscription->update([
+        $user->update([
             'status' => $request->status,
         ]);
 
