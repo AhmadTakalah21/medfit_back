@@ -118,9 +118,9 @@ class SubscriptionController extends Controller
                 'psychologist_id' => $data['psychologist_id'] ?? null,
                 'status'       => $data['status']       ?? 1, // Default to active
             ]);
-        }
 
-        $this->sendNotifications($request, $user);
+            $this->sendNotifications($request, $user);
+        }
 
         $subscription->load(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
 
