@@ -123,7 +123,7 @@ class SubscriptionController extends Controller
         }
 
         $subscription->load(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
-
+        
 
         return $this->dataSuccessResponse(
             __('messages.subscription_assigned_successfully'),

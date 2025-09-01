@@ -17,6 +17,7 @@ class SubscriptionResource extends JsonResource
                 'coach' => $this->coach ? new UserResource($this->coach) : null,
                 'dietitian' => $this->dietitian ? new UserResource($this->dietitian) : null,
                 'psychologist' => $this->psychologist ? new UserResource($this->psychologist) : null,
+                'doctor' => $this->doctor ? new UserResource($this->doctor) : null,
             ];
         }
 
