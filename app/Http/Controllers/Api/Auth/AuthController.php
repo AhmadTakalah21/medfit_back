@@ -41,6 +41,7 @@ class AuthController extends Controller
 
     public function register(RegisterRequest $request)
     {
+        // dd($request->validated());
         $data = $request->validated();
         $data['status'] = UserStatusEnum::PENDING->value;
         $user = $this->authService->register($data);

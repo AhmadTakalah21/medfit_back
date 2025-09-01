@@ -27,12 +27,13 @@ class RegisterRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => ['required', 'min:8', 'confirmed'],
-            'phone' =>['nullable', Rule::unique('users', 'phone'), 'regex:/^\+?[0-9]{10,15}$/'],
+            'phone' => ['nullable', Rule::unique('users', 'phone'), 'regex:/^\+?[0-9]{10,15}$/'],
             'code' => [
                 'required',
                 Rule::exists('codes', 'code')
                     ->where('status', CodeStatusEnum::ACTIVE->value)
             ],
+            'fcm_token' => ['nullable', 'string'],
         ];
     }
 }

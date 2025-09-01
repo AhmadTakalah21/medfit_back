@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Services\FirebaseService;
 use App\Services\NotificationService;
 use App\Services\SubscriptionService;
+use Illuminate\Container\Attributes\DB;
 use Illuminate\Http\Request;
 
 class SubscriptionController extends Controller
@@ -89,11 +90,13 @@ class SubscriptionController extends Controller
         // Check if subscription already exists for this user
         $existingSubscription = Subscription::where('user_id', $data['user_id'])->first();
 
-        $this->firebaseService->sendToToken(
-            token: $user->fcm_token,
-            title: 'اشعار جديد',
-            body: "تم فرزك الى موظف جديد",
-        );
+        if ($user->fcm_token != null) {
+            $this->firebaseService->sendToToken(
+                token: $user->fcm_token,
+                title: 'اشعار جديد',
+                body: "تم فرزك الى موظف جديد",
+            );
+        }
 
         if ($existingSubscription) {
             // Update existing subscription

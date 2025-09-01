@@ -20,6 +20,7 @@ class UserService
     }
     public function getUsers($filters, $request)
     {
+        // dd(User::query()->find(59));
         $cacheKey = 'admin.users_' . md5(json_encode($filters) . $request->per_page);
 
         //        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($filters, $request) {
@@ -39,6 +40,7 @@ class UserService
                 // 'dietitianSubscriptions'
             ])->withCount(['coachSubscriptions', 'doctorSubscriptions', 'dietitianSubscriptions'])
             ->latest();
+
 
         // If no 'role' filter is set, exclude admins
         if (empty($filters['role'])) {

@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use Throwable;
 use Kreait\Firebase\Factory;
+use Illuminate\Support\Facades\Log;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 
@@ -13,7 +15,7 @@ class FirebaseService
     public function __construct()
     {
         $firebase = (new Factory)
-            ->withServiceAccount(storage_path('app/wellness-tracker-app-d8def-firebase-adminsdk-fbsvc-f0b0c4dab6.json'));
+            ->withServiceAccount(storage_path('app/wellness_tracker_app_d8def_firebase_adminsdk_fbsvc_2356767e82.json'));
 
         $this->messaging = $firebase->createMessaging();
     }
@@ -31,13 +33,17 @@ class FirebaseService
 
     public function sendToToken(string $token, string $title, string $body, ?string $image = null, array $data = []): void
     {
-        $notification = $this->buildNotification($title, $body, $image);
+        try {
+            $notification = $this->buildNotification($title, $body, $image);
 
-        $message = CloudMessage::withTarget('token', $token)
-            ->withNotification($notification)
-            ->withData($data);
+            $message = CloudMessage::withTarget('token', $token)
+                ->withNotification($notification)
+                ->withData($data);
 
-        $this->messaging->send($message);
+            $this->messaging->send($message);
+        } catch (Throwable $e) {
+            Log::error($e->getMessage() . ' ' . $e->getFile() . ' ' . $e->getLine());
+        }
     }
 
     public function sendToTokens(array $tokens, string $title, string $body, ?string $image = null, array $data = []): void
