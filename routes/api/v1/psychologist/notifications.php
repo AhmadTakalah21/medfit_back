@@ -4,8 +4,8 @@ use App\Http\Controllers\Api\Admin\NotificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(NotificationController::class)
-    ->prefix('/v1/doctor/notifications')
-    ->name('v1.doctor.notifications.')
+    ->prefix('/v1/psychologist/notifications')
+    ->name('v1.psychologist.notifications.')
     ->middleware(['auth:sanctum', 'check.role:doctor'])
     ->group(function () {
         Route::post('/send', 'sendToSubscribers')->name('send');
