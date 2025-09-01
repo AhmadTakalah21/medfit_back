@@ -136,6 +136,11 @@ class User extends Authenticatable
         return $this->hasMany(Subscription::class, 'dietitian_id');
     }
 
+        public function psychologistSubscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class, 'psychologist_id');
+    }
+
     public function mealPlans()
     {
         return $this->belongsToMany(MealPlan::class, 'user_meal_plan')
@@ -161,7 +166,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(Consultation::class, 'psychologist_id');
     }
-    
+
     public function scopeSearch($query, $value)
     {
         return $query->where('name', 'like', "%{$value}%")

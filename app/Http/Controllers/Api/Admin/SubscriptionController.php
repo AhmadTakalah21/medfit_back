@@ -123,7 +123,7 @@ class SubscriptionController extends Controller
         }
 
         $subscription->load(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
-        
+
 
         return $this->dataSuccessResponse(
             __('messages.subscription_assigned_successfully'),
@@ -277,7 +277,9 @@ class SubscriptionController extends Controller
 
         $recipientIds = array_filter([
             $request->coach_id,
-            $request->dietitian_id
+            $request->dietitian_id,
+            $request->doctor_id,
+            $request->psychologist_id,
         ], fn($id) => $id !== null);
 
 

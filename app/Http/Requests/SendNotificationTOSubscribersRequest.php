@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Models\User;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Foundation\Http\FormRequest;
 
 class SendNotificationTOSubscribersRequest extends FormRequest
 {
@@ -24,7 +26,6 @@ class SendNotificationTOSubscribersRequest extends FormRequest
 
     public function rules(): array
     {
-
         return [
             'is_all' => ['required', 'boolean'],
             'userIds' => [
@@ -37,14 +38,23 @@ class SendNotificationTOSubscribersRequest extends FormRequest
                 'exists:users,id',
                 Rule::requiredIf(!filter_var($this->input('is_all'), FILTER_VALIDATE_BOOLEAN)),
                 function ($attribute, $value, $fail) {
-                    if (!user()->subscriptions()->where('user_id', $value)->exists())
+                    $user = User::query()->find(Auth::user()->id);
+
+                    $subRelation = match ($user->getRoleNames()->first()) {
+                        'coach' => $user->coachSubscriptions(),
+                        'doctor' => $user->doctorSubscriptions(),
+                        'psychologist' => $user->psychologistSubscriptions(),
+                        'dietitian' => $user->dietitianSubscriptions(),
+                    };
+
+                    if (!$subRelation->where('user_id', $value)->exists())
                         $fail('you don\'t have permission');
                 }
             ],
             'title' => ['required', 'string', 'max:255'],
             'message' => ['required', 'string'],
             'image' => ['nullable', 'file', 'image', 'max:5120'],
-            'time' => 'nullable',//This should be **LOCAL TIME** in the user's timezone
+            'time' => 'nullable', //This should be **LOCAL TIME** in the user's timezone
             'tz' => 'nullable'  //  Offset for that local time (UTC+3)
 
         ];
