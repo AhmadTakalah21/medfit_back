@@ -135,12 +135,11 @@ class NotificationService
 
     public function sendToSubscribers(array $data)
     {
-
         $subscriberIds = $data['userIds'] ?? match (user()->roles[0]->name) {
             'coach' => user()->coachSubscriptions()->pluck('user_id'),
             'dietitian' => user()->dietitianSubscriptions()->pluck('user_id'),
             'doctor' => user()->doctorSubscriptions()->pluck('user_id'),
-            default => null,
+            default => [],
         };
         // dd($subscriberIds);
 
