@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::controller(NotificationController::class)
     ->prefix('/v1/psychologist/notifications')
     ->name('v1.psychologist.notifications.')
-    ->middleware(['auth:sanctum', 'check.role:doctor'])
+    ->middleware(['auth:sanctum', 'check.role:psychologist'])
     ->group(function () {
         Route::post('/send', 'sendToSubscribers')->name('send');
         Route::get('/', 'getForCoach')->name('get');
