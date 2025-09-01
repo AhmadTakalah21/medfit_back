@@ -14,6 +14,7 @@ Route::controller(UserController::class)
             Route::get('/', 'show')->name('show');
             Route::get('/meal-plans', 'myMealPlans')->name('myMealPlans');
             Route::get('/exercise-plans', 'myExercisePlans')->name('myExercisePlans');
+            Route::put('/', 'update')->name('/user.update');
         });
     });
 

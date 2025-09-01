@@ -197,7 +197,7 @@ class NotificationService
 
 
 
-    protected function storeScheduledNotification(array $data, array $users)
+    protected function storeScheduledNotification($data, $users)
     {
 
         $normalizedOffset = $this->normalizeOffset($data['tz'] ?? '+00:00');

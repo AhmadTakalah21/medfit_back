@@ -44,6 +44,10 @@ class UserController extends Controller
         );
     }
 
+    public function update(){
+        
+    }
+
     public function myMealPlans(Request $request)
     {
         $user = user();
