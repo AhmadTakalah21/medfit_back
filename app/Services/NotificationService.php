@@ -236,7 +236,7 @@ class NotificationService
 
     public function getForDoctor($request)
     {
-        $notifications = user()->notifications()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
+        $notifications = user()->notifications()->latest()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
         return $notifications;
     }
 }
