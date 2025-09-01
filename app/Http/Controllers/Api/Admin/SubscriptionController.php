@@ -120,9 +120,10 @@ class SubscriptionController extends Controller
             ]);
 
             $this->sendNotifications($request, $user);
-
-            $subscription->load(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
         }
+
+        $subscription->load(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
+
 
         return $this->dataSuccessResponse(
             __('messages.subscription_assigned_successfully'),
