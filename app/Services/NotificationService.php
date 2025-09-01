@@ -142,6 +142,7 @@ class NotificationService
             'doctor' => user()->doctorSubscriptions()->pluck('user_id'),
             default => null,
         };
+        // dd($subscriberIds);
 
         if (!empty($data['image'])) {
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
@@ -210,7 +211,7 @@ class NotificationService
                 'image_url'   => $data['imageUrl'] ?? null,
                 'data'        => $data['data'] ?? null,
                 'sender_id'   => user()->id,
-                'receiver_id' => $user->id,
+                'receiver_id' => $user,
                 'send_at'     => $utcTime,
                 'timezone_offset' => $normalizedOffset,
                 'is_sent'     => false,
