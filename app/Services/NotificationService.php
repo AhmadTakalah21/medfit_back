@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Notifications\CustomNotification;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Support\Facades\Log;
 
 class NotificationService
 {
@@ -157,7 +158,7 @@ class NotificationService
     }
     public function getSubscribers($subscriptionIds)
     {
-        return Subscription::whereIn('id', $subscriptionIds)
+        return  Subscription::whereIn('user_id', $subscriptionIds)
             ->whereHas('user', fn($q) => $q->whereNotNull('fcm_token'))
             ->with('user:id,name,fcm_token')
             ->get()
@@ -178,20 +179,20 @@ class NotificationService
                         $data['imageUrl'] ?? null,
                         []
                     );
+                    Notification::create([
+                        'title'       => $data['title'],
+                        'message'     => $data['message'],
+                        'image_url'   => $data['imageUrl'] ?? null,
+                        'data'        => $data['data'] ?? null,
+                        'sender_id'   => user()->id,
+                        'receiver_id' => $user->id,
+                        'send_at'     => now()->format('H:i'),
+                        'is_sent'     => true,
+                    ]);
                 }
             } catch (Exception $e) {
+                Log::info($e->getMessage()  . ' file ' . $e->getFile() . ' line ' . $e->getLine());
             }
-
-            Notification::create([
-                'title'       => $data['title'],
-                'message'     => $data['message'],
-                'image_url'   => $data['imageUrl'] ?? null,
-                'data'        => $data['data'] ?? null,
-                'sender_id'   => user()->id,
-                'receiver_id' => $user->id,
-                'send_at'     => now()->format('H:i'),
-                'is_sent'     => true,
-            ]);
         }
     }
 

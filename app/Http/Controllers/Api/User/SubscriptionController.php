@@ -31,8 +31,13 @@ class SubscriptionController extends Controller
             }
             if ($sub->doctor_id) {
                 $coach = User::find($sub->coach_id);
-                $data['plans'][1]['department'] = DepartmentEnum::Medicine->value;
-                $data['plans'][1]['phone'] = $coach->phone;
+                $data['plans'][2]['department'] = DepartmentEnum::Medicine->value;
+                $data['plans'][2]['phone'] = $coach->phone;
+            }
+            if($sub->psychologist_id){
+                $psy = User::find($sub->psychologist_id);
+                $data['plans'][3]['department'] = DepartmentEnum::Psychologist->value;
+                $data['plans'][3]['phone'] = $psy->phone;
             }
         }
         $data['psy_phone'] = Setting::first()->psychological_support_number;
