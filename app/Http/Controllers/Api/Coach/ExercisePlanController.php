@@ -2,21 +2,24 @@
 
 namespace App\Http\Controllers\Api\Coach;
 
+use App\Models\ExercisePlan;
+use Illuminate\Http\Request;
+use App\Services\FirebaseService;
 use App\Http\Controllers\Controller;
+use App\Services\ExercisePlanService;
+use App\Http\Resources\ExercisePlanResource;
+use App\Http\Requests\User\AssignExercisePlansRequest;
 use App\Http\Requests\ExercisePlan\StoreExercisePlanRequest;
 use App\Http\Requests\ExercisePlan\UpdateExercisePlanRequest;
-use App\Http\Requests\User\AssignExercisePlansRequest;
-use App\Http\Resources\ExercisePlanResource;
-use App\Models\ExercisePlan;
-use App\Services\ExercisePlanService;
-use Illuminate\Http\Request;
 
 class ExercisePlanController extends Controller
 {
     protected ExercisePlanService $exercisePlanService;
-
-    public function __construct(ExercisePlanService $exercisePlanService)
-    {
+    protected FirebaseService $firebaseService;
+    public function __construct(
+        ExercisePlanService $exercisePlanService,
+        FirebaseService $firebaseService,
+    ) {
         $this->exercisePlanService = $exercisePlanService;
     }
 
@@ -66,10 +69,18 @@ class ExercisePlanController extends Controller
         $planId = $request->plan_id;
         foreach ($userIds as $userId) {
             $user = \App\Models\User::find($userId);
+            if ($user->fcm_token != null) {
+                $this->firebaseService->sendToToken(
+                    $user->fcm_token,
+                    'اشعار جديد',
+                    'تم اسناد برنامج تمارين جديد اليك'
+                );
+            }
+
             if ($user) {
                 $user->exercisePlans()->syncWithoutDetaching([$planId]);
             }
         }
         return $this->successResponse(__('messages.updated'));
     }
-} 
+}
