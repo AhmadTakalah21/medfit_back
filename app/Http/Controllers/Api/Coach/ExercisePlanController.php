@@ -11,6 +11,7 @@ use App\Http\Resources\ExercisePlanResource;
 use App\Http\Requests\User\AssignExercisePlansRequest;
 use App\Http\Requests\ExercisePlan\StoreExercisePlanRequest;
 use App\Http\Requests\ExercisePlan\UpdateExercisePlanRequest;
+use App\Models\Notification;
 
 class ExercisePlanController extends Controller
 {
@@ -81,6 +82,17 @@ class ExercisePlanController extends Controller
             if ($user) {
                 $user->exercisePlans()->syncWithoutDetaching([$planId]);
             }
+
+            Notification::create([
+                'title'       => 'New training program',
+                'message'     => 'A new diet program has been assigned to you.',
+                // 'image_url'   => $notification->image_url,
+                // 'data'        => $notification->data,
+                'sender_id'   => user()->id,
+                'receiver_id' => $user->id,
+                'send_at'     => now()->format('H:i'), // نفس الوقت
+                'is_sent'     => true,
+            ]);
         }
         return $this->successResponse(__('messages.updated'));
     }
