@@ -38,7 +38,7 @@ Route::controller(NotificationController::class)
     ->middleware(['auth:sanctum', 'check.role:dietitian'])
     ->group(function () {
         Route::post('/send', 'sendToSubscribers')->name('send');
-        Route::get('/', 'getForDietitian')->name('get');
+        Route::get('/', 'getForCoach')->name('get');
     });
 
 
