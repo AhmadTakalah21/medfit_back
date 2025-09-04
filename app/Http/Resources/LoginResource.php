@@ -20,8 +20,9 @@ class LoginResource extends JsonResource
             'name' => $this->name,
             'token' => $this->token,
             'phone' => $this->phone,
-            'status' => $this->status,  
+            'status' => $this->status,
             'role' => $this->roles->pluck('name')->implode(', '),
+            'v1' => 'false'
         ];
         return $data;
     }
