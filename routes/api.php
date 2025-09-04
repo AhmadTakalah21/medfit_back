@@ -80,6 +80,8 @@ require __DIR__ . '/api/v1/doctor/Reports.php';
 require __DIR__ . '/api/v1/psychologist/Reports.php';
 require __DIR__ . '/api/v1/coach/Reports.php';
 
+require __DIR__ . '/api/v1/coach/exercises.php';
+
 Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
     Route::apiResource('user', UserController::class);
     Route::apiResource('item', StoreController::class)->except(['update']);

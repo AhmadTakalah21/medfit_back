@@ -30,4 +30,3 @@ Route::controller(ExercisePlanController::class)
         Route::delete('/{id}', 'destroy')->name('destroy');
         Route::post('/assign', 'assign')->name('assign');
     });
-    

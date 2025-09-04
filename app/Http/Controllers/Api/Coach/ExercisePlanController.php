@@ -21,6 +21,7 @@ class ExercisePlanController extends Controller
         FirebaseService $firebaseService,
     ) {
         $this->exercisePlanService = $exercisePlanService;
+        $this->firebaseService = $firebaseService;
     }
 
     public function index(Request $request)
