@@ -2,15 +2,16 @@
 
 namespace App\Http\Controllers\Api\Dietitian;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\MealPlan\StoreMealPlanRequest;
-use App\Http\Requests\MealPlan\UpdateMealPlanRequest;
-use App\Http\Requests\User\AssignMealPlansRequest;
-use App\Http\Resources\MealPlanResource;
 use App\Models\MealPlan;
+use App\Models\Notification;
+use Illuminate\Http\Request;
 use App\Services\FirebaseService;
 use App\Services\MealPlanService;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\MealPlanResource;
+use App\Http\Requests\User\AssignMealPlansRequest;
+use App\Http\Requests\MealPlan\StoreMealPlanRequest;
+use App\Http\Requests\MealPlan\UpdateMealPlanRequest;
 
 class MealPlanController extends Controller
 {
@@ -81,6 +82,17 @@ class MealPlanController extends Controller
             if ($user) {
                 $user->mealPlans()->syncWithoutDetaching([$planId]);
             }
+
+            Notification::create([
+                'title'       => 'New diet program',
+                'message'     => 'A new diet program has been assigned to you.',
+                // 'image_url'   => $notification->image_url,
+                // 'data'        => $notification->data,
+                'sender_id'   => user()->id,
+                'receiver_id' => $user->id,
+                'send_at'     => now()->format('H:i'), // نفس الوقت
+                'is_sent'     => true,
+            ]);
         }
         return $this->successResponse(__('messages.updated'));
     }

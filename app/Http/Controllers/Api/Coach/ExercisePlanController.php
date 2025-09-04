@@ -85,7 +85,7 @@ class ExercisePlanController extends Controller
 
             Notification::create([
                 'title'       => 'New training program',
-                'message'     => 'A new diet program has been assigned to you.',
+                'message'     => 'A new training program has been assigned to you.',
                 // 'image_url'   => $notification->image_url,
                 // 'data'        => $notification->data,
                 'sender_id'   => user()->id,
