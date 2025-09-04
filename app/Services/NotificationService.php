@@ -231,7 +231,7 @@ class NotificationService
     }
     public function getForCoach($request)
     {
-        $notifications = user()->notifications()->latest()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
+        $notifications = user()->senderNotification()->latest()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
         return $notifications;
     }
 

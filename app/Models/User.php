@@ -101,6 +101,11 @@ class User extends Authenticatable
         return $this->hasMany(Notification::class, 'receiver_id');
     }
 
+    public function senderNotification(): HasMany
+    {
+        return $this->hasMany(Notification::class, 'sender_id');
+    }
+
     public function points(): HasMany
     {
         return $this->hasMany(Point::class, 'subscriber_id');
@@ -136,7 +141,7 @@ class User extends Authenticatable
         return $this->hasMany(Subscription::class, 'dietitian_id');
     }
 
-        public function psychologistSubscriptions(): HasMany
+    public function psychologistSubscriptions(): HasMany
     {
         return $this->hasMany(Subscription::class, 'psychologist_id');
     }
