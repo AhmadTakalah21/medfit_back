@@ -14,7 +14,7 @@ class UpdateSubscriberRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'age' => ['required', 'integer', 'min:1', 'max:120'],
+            'age' => ['nullable', 'integer', 'min:1', 'max:120'],
             'weight' => ['required', 'integer', 'min:1', 'max:500'],
             'length' => ['required', 'integer', 'min:30', 'max:300'],
             'chronic_diseases' => ['nullable', 'string', 'max:1000'],
@@ -59,4 +59,4 @@ class UpdateSubscriberRequest extends FormRequest
             'forearm_circumference.max' => 'Forearm circumference cannot exceed 200.',
         ];
     }
-} 
+}
