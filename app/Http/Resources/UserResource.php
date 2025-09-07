@@ -25,7 +25,11 @@ class UserResource extends JsonResource
                 ? $this->psychologistConsultation
                 : $this->doctorConsultation;
 
-            $medical_consultations_num = $relation->count();
+            if ($relation->count() > 0) {
+                $medical_consultations_num = $relation->count();
+            } else {
+                $medical_consultations_num = 0;
+            }
         }
         $code = $this->codes()->wherePivot('status', 'active')->first();
 
