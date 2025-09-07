@@ -75,7 +75,7 @@ class ExercisePlanController extends Controller
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
                     'اشعار جديد',
-                    'تم اسناد برنامج تمارين جديد اليك'
+                    'برنامجك الرياضي جاهز ! هيا نبدأ'
                 );
             }
 

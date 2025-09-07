@@ -2,12 +2,13 @@
 
 namespace App\Http\Resources;
 
-use App\Http\Resources\User\UserInformationResource;
-use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
-use App\Http\Resources\SubscriptionResource;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Resources\SubscriptionResource;
+use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\User\UserInformationResource;
 
 class UserResource extends JsonResource
 {
@@ -18,6 +19,7 @@ class UserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $medical_consultations_num = 0;
         if (!$this->hasRole('psychologist') && !$this->hasRole('doctor')) {
             $medical_consultations_num = null;
         } else {
