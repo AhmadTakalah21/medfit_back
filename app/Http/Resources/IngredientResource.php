@@ -7,6 +7,12 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class IngredientResource extends JsonResource
 {
+    public $quantity;
+    public function __construct($resource, $quantity = null)
+    {
+        parent::__construct($resource);
+        $this->quantity = $quantity;
+    }
     /**
      * Transform the resource into an array.
      *
@@ -18,9 +24,9 @@ class IngredientResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'unit' => (int)$this->unit->value,
-            'calories' => $this->calories,
-            'carbs' => $this->carbs,
-            'proteins' => $this->proteins,
+            'calories' => $this->calories * $this->quantity,
+            'carbs' => $this->carbs * $this->quantity,
+            'proteins' => $this->proteins * $this->quantity,
             'dietitian_id' => $this->dietitian_id,
         ];
     }

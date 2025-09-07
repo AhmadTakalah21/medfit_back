@@ -11,7 +11,7 @@ class MealIngredientResource extends JsonResource
         return [
             'id' => $this->id,
             'quantity' => $this->quantity,
-            'ingredient' => new IngredientResource($this->whenLoaded('ingredient')),
+            'ingredient' => new IngredientResource($this->whenLoaded('ingredient') , $this->quantity),
         ];
     }
 }
