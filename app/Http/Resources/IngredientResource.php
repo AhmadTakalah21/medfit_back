@@ -24,9 +24,9 @@ class IngredientResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'unit' => (int)$this->unit->value,
-            'calories' => $this->calories * $this->quantity,
-            'carbs' => $this->carbs * $this->quantity,
-            'proteins' => $this->proteins * $this->quantity,
+            'calories' => (string) ($this->calories * $this->quantity),
+            'carbs' => (string) ($this->carbs * $this->quantity),
+            'proteins' =>  (string)($this->proteins * $this->quantity),
             'dietitian_id' => $this->dietitian_id,
         ];
     }
