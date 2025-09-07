@@ -17,20 +17,20 @@ class ExercisePlanResource extends JsonResource
     {
         // Get existing exercise plan days
         $existingDays = $this->exercisePlanDays ?? collect();
-        
+
         // Create a collection of all 7 days
         $allDays = collect();
-        
+
         foreach (WeekDayEnum::cases() as $weekDay) {
             $existingDay = $existingDays->firstWhere('day', $weekDay->value);
-            
+
             if ($existingDay) {
                 // Use existing day with exercises
                 $allDays->push($existingDay);
             } else {
                 // Create a placeholder day with no exercises
                 $placeholderDay = (object) [
-                    'id' => null,
+                    'id' => 0,
                     'exercise_plan_id' => $this->id,
                     'day' => $weekDay->value,
                     'day_name' => $this->getDayName($weekDay->value),
@@ -39,7 +39,7 @@ class ExercisePlanResource extends JsonResource
                 $allDays->push($placeholderDay);
             }
         }
-        
+
         return [
             'id' => $this->id,
             'name' => $this->name,
@@ -56,7 +56,7 @@ class ExercisePlanResource extends JsonResource
             'updated_at' => $this->updated_at,
         ];
     }
-    
+
     /**
      * Get the day name for a given day number
      */
@@ -73,4 +73,4 @@ class ExercisePlanResource extends JsonResource
             default => 'Unknown'
         };
     }
-} 
+}

@@ -188,7 +188,9 @@ class User extends Authenticatable
     {
         return $query->whereHas('subscriptions', function ($q) use ($id) {
             $q->where('coach_id', $id)
-                ->orWhere('dietitian_id', $id);
+                ->orWhere('dietitian_id', $id)
+                ->orWhere('doctor_id', $id)
+                ->orWhere('psychologist_id', $id);
         });
     }
 
