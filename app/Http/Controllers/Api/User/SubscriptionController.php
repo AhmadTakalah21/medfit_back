@@ -40,7 +40,7 @@ class SubscriptionController extends Controller
                 $data['plans'][3]['phone'] = $psy->phone;
             }
         }
-        $data['psy_phone'] = Setting::first()->psychological_support_number;
+        $data['emergencies_phone'] = Setting::first()->psychological_support_number;
         return $this->dataSuccessResponse(__('messages.done'), $data);
     }
 }

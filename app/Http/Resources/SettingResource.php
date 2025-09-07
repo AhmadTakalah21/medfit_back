@@ -20,7 +20,7 @@ class SettingResource extends JsonResource
             'app_url_ios' => $this->app_url_ios,
             'email' => $this->email,
             'support_phone_number' => $this->support_phone_number,
-            'psychological_support_number' => $this->psychological_support_number
+            'emergencies_phone' => $this->psychological_support_number
 
         ];
     }
