@@ -27,7 +27,7 @@ class UpdateSettingRequest extends FormRequest
             'app_url_ios' => ['nullable', 'string', 'max:255'],
             'email' => ['sometimes', 'email'],
             'support_phone_number' => ['sometimes', 'string', 'max:255'],
-            'psychological_support_number' =>  ['sometimes', 'string', 'max:255']
+            'emergencies_phone' =>  ['sometimes', 'string', 'max:255']
         ];
     }
 }
