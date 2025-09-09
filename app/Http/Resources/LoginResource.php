@@ -22,7 +22,7 @@ class LoginResource extends JsonResource
             'phone' => $this->phone,
             'status' => $this->status,
             'role' => $this->roles->pluck('name')->implode(', '),
-            'v1' => 'false'
+            'v1' => (bool)'false'
         ];
         return $data;
     }
