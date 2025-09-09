@@ -2,18 +2,24 @@
 
 namespace App\Http\Controllers\Api\Dietitian;
 
+use Illuminate\Http\Request;
+use App\Services\FirebaseService;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\AddPointsRequest;
-use App\Http\Requests\Dietitian\UpdateSubscriberRequest;
-use App\Http\Resources\SubscriberHistoryResource;
-use App\Http\Resources\SubscriptionResource;
 use App\Http\Resources\UserResource;
 use App\Services\SubscriptionService;
-use Illuminate\Http\Request;
+use App\Http\Requests\AddPointsRequest;
+use App\Http\Resources\SubscriptionResource;
+use App\Http\Resources\SubscriberHistoryResource;
+use App\Http\Requests\Dietitian\UpdateSubscriberRequest;
 
 class DietitianController extends Controller
 {
-    public function __construct(protected SubscriptionService $subscriptionService) {}
+    public FirebaseService $firebase;
+
+    public function __construct(protected SubscriptionService $subscriptionService, FirebaseService $firebase)
+    {
+        $this->firebase = $firebase;
+    }
 
     /**
      * Get all subscribers assigned to the authenticated dietitian
@@ -54,6 +60,14 @@ class DietitianController extends Controller
         // Verify the subscription belongs to this dietitian
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $dietitianId);
 
+        $user = $subscription->user;
+        if ($user->fcm_token != null) {
+            $this->firebase->sendToToken(
+                $user->fcm_token,
+                'تم تعديل معلوماتك ',
+                'قام طبيب التغذية بتعديل معلوماتك'
+            );
+        }
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
 

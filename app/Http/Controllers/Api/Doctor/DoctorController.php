@@ -2,17 +2,23 @@
 
 namespace App\Http\Controllers\Api\Doctor;
 
+use Illuminate\Http\Request;
+use App\Services\FirebaseService;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\AddPointsRequest;
-use App\Http\Requests\Dietitian\UpdateSubscriberRequest;
-use App\Http\Resources\SubscriberHistoryResource;
 use App\Http\Resources\UserResource;
 use App\Services\SubscriptionService;
-use Illuminate\Http\Request;
+use App\Http\Requests\AddPointsRequest;
+use App\Http\Resources\SubscriberHistoryResource;
+use App\Http\Requests\Dietitian\UpdateSubscriberRequest;
 
 class DoctorController extends Controller
 {
-    public function __construct(protected SubscriptionService $subscriptionService) {}
+    public FirebaseService $firebase;
+
+    public function __construct(protected SubscriptionService $subscriptionService, FirebaseService $firebase)
+    {
+        $this->firebase = $firebase;
+    }
     public function getSubscribers(Request $request)
     {
         $doctorId = auth('sanctum')->id();
@@ -41,6 +47,15 @@ class DoctorController extends Controller
 
         // Verify the subscription belongs to this dietitian
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $doctorId);
+
+        $user = $subscription->user;
+        if ($user->fcm_token != null) {
+            $this->firebase->sendToToken(
+                $user->fcm_token,
+                'تم تعديل معلوماتك ',
+                'قام الطبيب بتعديل معلوماتك'
+            );
+        }
 
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Psychologist;
 
 use Illuminate\Http\Request;
+use App\Services\FirebaseService;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Services\SubscriptionService;
@@ -13,7 +14,12 @@ use App\Http\Requests\Dietitian\UpdateSubscriberRequest;
 
 class PsychologistController extends Controller
 {
-    public function __construct(protected SubscriptionService $subscriptionService) {}
+    public FirebaseService $firebase;
+
+    public function __construct(protected SubscriptionService $subscriptionService,  FirebaseService $firebase)
+    {
+        $this->firebase = $firebase;
+    }
 
     public function getSubscribers(Request $request)
     {
@@ -43,6 +49,14 @@ class PsychologistController extends Controller
         // Verify the subscription belongs to this dietitian
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $psychologistId);
 
+        $user = $subscription->user;
+        if ($user->fcm_token != null) {
+            $this->firebase->sendToToken(
+                $user->fcm_token,
+                'تم تعديل معلوماتك ',
+                'قام الطبيب النفسي بتعديل معلوماتك'
+            );
+        }
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
 

@@ -7,12 +7,17 @@ use App\Http\Requests\AddPointsRequest;
 use App\Http\Requests\Dietitian\UpdateSubscriberRequest;
 use App\Http\Resources\SubscriberHistoryResource;
 use App\Http\Resources\UserResource;
+use App\Services\FirebaseService;
 use App\Services\SubscriptionService;
 use Illuminate\Http\Request;
 
 class CoachController extends Controller
 {
-    public function __construct(protected SubscriptionService $subscriptionService) {}
+    public FirebaseService $firebase;
+    public function __construct(protected SubscriptionService $subscriptionService, FirebaseService $firebase)
+    {
+        $this->firebase = $firebase;
+    }
     public function getSubscribers(Request $request)
     {
         $coachId = auth('sanctum')->id();
@@ -44,6 +49,14 @@ class CoachController extends Controller
         // Verify the subscription belongs to this dietitian
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $coachId);
 
+        $user = $subscription->user;
+        if ($user->fcm_token != null) {
+            $this->firebase->sendToToken(
+                $user->fcm_token,
+                'تم تعديل معلوماتك ',
+                'قام المدرب بتعديل معلوماتك'
+            );
+        }
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
 

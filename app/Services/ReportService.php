@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Auth;
 class ReportService
 {
 
+    public FirebaseService $firebase;
+    public function __construct(FirebaseService $firebase)
+    {
+        $this->firebase = $firebase;
+    }
 
     public function create(array $data, int $id)
     {
@@ -37,6 +42,17 @@ class ReportService
         $data[$foreignKey] = $employee->id;
         $report = $user->report;
 
+        $admin = User::whereHas('roles', function ($q) {
+            $q->where('name', 'admin');
+        })->first();
+
+        if ($admin->fcm_token != null)
+            $this->firebase->sendToToken(
+                $admin->fcm_token,
+                'تقرير جديد !',
+                'تم ارسال تقرير جديد لك'
+            );
+
         if ($report == null) {
             $report = Report::query()
                 ->create($data);
@@ -51,7 +67,7 @@ class ReportService
     {
         $user = User::query()->findOrFail($id);
 
-        $report = Report::query()->where('user_id' , $user->id)->first();
+        $report = Report::query()->where('user_id', $user->id)->first();
 
         return $report;
     }

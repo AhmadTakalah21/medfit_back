@@ -8,6 +8,7 @@ use App\Models\Level;
 use App\Models\User;
 use App\Notifications\NewUserRegisteredNotification;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -37,7 +38,7 @@ class UserService
                 'codes'
                 // 'coachSubscriptions',
                 // 'doctorSubscriptions',
-                // 'dietitianSubscriptions'
+                // 'dietitianSubscr iptions'
             ])->withCount(['coachSubscriptions', 'doctorSubscriptions', 'dietitianSubscriptions'])
             ->latest();
 

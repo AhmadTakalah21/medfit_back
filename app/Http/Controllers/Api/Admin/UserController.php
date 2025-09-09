@@ -17,7 +17,7 @@ use App\Http\Requests\User\StoreUserRequest as UserStoreUserRequest;
 
 class UserController extends Controller
 {
-    public function __construct(private UserService $userService , private SubscriptionService $subscriptionService) {}
+    public function __construct(private UserService $userService, private SubscriptionService $subscriptionService) {}
 
     /**
      * Display a listing of the resource.
@@ -104,5 +104,4 @@ class UserController extends Controller
         $subscribers = $this->userService->getSubscribersForUser($userId, $request);
         return $this->paginateSuccessResponse(__('messages.done'), UserResource::collection($subscribers));
     }
-
 }
