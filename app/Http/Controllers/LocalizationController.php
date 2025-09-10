@@ -17,7 +17,7 @@ class LocalizationController extends Controller
         Log::info($request->validated());
         $user = user();
         $user->update([
-            'locale' => $request->local,
+            'locale' => $request->locale,
         ]);
         App::setLocale($request->locale);
         return $this->successResponse('language updated successfully to . ' . $request->locale);
