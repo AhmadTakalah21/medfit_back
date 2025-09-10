@@ -12,6 +12,7 @@ use App\Http\Requests\User\AssignExercisePlansRequest;
 use App\Http\Requests\ExercisePlan\StoreExercisePlanRequest;
 use App\Http\Requests\ExercisePlan\UpdateExercisePlanRequest;
 use App\Models\Notification;
+use Illuminate\Support\Facades\App;
 
 class ExercisePlanController extends Controller
 {
@@ -74,8 +75,8 @@ class ExercisePlanController extends Controller
             if ($user->fcm_token != null) {
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
-                    trans('notifications.sports_program_assignment.title', [], $user->local),
-                    trans('notifications.sports_program_assignment.body', [], $user->local)
+                    trans('notifications.sports_program_assignment.title', [], $user->local ?? App::getLocale()),
+                    trans('notifications.sports_program_assignment.body', [], $user->local ?? App::getLocale())
                 );
             }
 
