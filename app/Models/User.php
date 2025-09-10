@@ -35,7 +35,7 @@ class User extends Authenticatable
         'birthday',
         'level_id',
         'fcm_token',
-        'local',
+        'locale',
     ];
 
     /**
