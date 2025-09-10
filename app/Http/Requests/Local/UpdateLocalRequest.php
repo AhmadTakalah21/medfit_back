@@ -15,7 +15,7 @@ class UpdateLocalRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'local' => ['required', 'in:ar,en'],
+            'locale' => ['required', 'in:ar,en'],
         ];
     }
 }
