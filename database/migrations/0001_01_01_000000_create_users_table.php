@@ -25,7 +25,7 @@ return new class extends Migration
             $table->string('fcm_token')->nullable();
             $table->foreignId('level_id')->nullable()->constrained('levels')->cascadeOnDelete()->cascadeOnUpdate();
             $table->string('status')->default(UserStatusEnum::NONE->value)->index();
-            $table->string('local')->default('ar')->nullable();
+            $table->string('locale')->default('ar')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
