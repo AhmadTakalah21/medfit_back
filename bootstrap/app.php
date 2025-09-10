@@ -35,6 +35,10 @@ return Application::configure(basePath: dirname(__DIR__))
             'valid.code' => \App\Http\Middleware\EnsureValidCode::class,
 
         ]);
+
+        $middleware->group('api', [
+            \App\http\Middleware\SetLocale::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
 

@@ -10,4 +10,12 @@ return [
         'title' => 'Subscription Reminder',
         'body' => 'Your subscription expires in :days days',
     ],
+    'sports_program_assignment' => [
+        'title' => 'New sports program',
+        'body' => 'Your exercise program is ready! Let' . 's begin.'
+    ],
+    'diet_program_assignment' => [
+        'title' => 'New diet program',
+        'body' => 'Your diet program is ready! Let' . 's begin.'
+    ],
 ];

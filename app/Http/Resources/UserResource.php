@@ -21,12 +21,16 @@ class UserResource extends JsonResource
     {
         $medical_consultations_num = 0;
         if (!$this->hasRole('psychologist') && !$this->hasRole('doctor')) {
-            $medical_consultations_num = null;
+            if ($this->hasRole('user')) {
+                $medical_consultations_num = $this->subscriptions->count();
+            } else {
+                $medical_consultations_num = null;
+            }
         } else {
             $relation = $this->hasRole('psychologist')
                 ? $this->psychologistConsultation
                 : $this->doctorConsultation;
-        
+
             if ($relation->count() > 0) {
                 $medical_consultations_num = $relation->count();
             } else {

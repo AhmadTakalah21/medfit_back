@@ -42,7 +42,7 @@ class UserService
             ])->withCount(['coachSubscriptions', 'doctorSubscriptions', 'dietitianSubscriptions'])
             ->latest();
 
-
+        Log::info($query->get());
         // If no 'role' filter is set, exclude admins
         if (empty($filters['role'])) {
             $query->whereDoesntHave('roles', function ($q) {

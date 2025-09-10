@@ -75,8 +75,8 @@ class MealPlanController extends Controller
             if ($user->fcm_token != null) {
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
-                    'اشعار جديد',
-                    'برنامجك الغذائي جاهز ! هيا نبدأ'
+                    trans('notifications.diet_program_assignment.title'),
+                    trans('notifications.diet_program_assignment.body')
                 );
             }
             if ($user) {

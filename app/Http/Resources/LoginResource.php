@@ -14,6 +14,8 @@ class LoginResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $extra = 'false';
+
         $data = [
             'id' => $this->id,
             'email' => $this->email,
@@ -22,7 +24,7 @@ class LoginResource extends JsonResource
             'phone' => $this->phone,
             'status' => $this->status,
             'role' => $this->roles->pluck('name')->implode(', '),
-            'v1' => (bool)'false'
+            'v1' => $extra === true,
         ];
         return $data;
     }
