@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Traits\ResponseTrait;
 use Illuminate\Support\Facades\App;
 use App\Http\Requests\Local\UpdateLocalRequest;
+use Illuminate\Support\Facades\Log;
 
 class LocalizationController extends Controller
 {
@@ -13,6 +14,7 @@ class LocalizationController extends Controller
 
     public function updateLocal(UpdateLocalRequest $request)
     {
+        Log::info($request->validated());
         $user = user();
         $user->update([
             'locale' => $request->local,
