@@ -74,8 +74,8 @@ class ExercisePlanController extends Controller
             if ($user->fcm_token != null) {
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
-                    trans('notifications.sports_program_assignment.title'),
-                    trans('notifications.sports_program_assignment.body')
+                    trans('notifications.sports_program_assignment.title', [], $user->local),
+                    trans('notifications.sports_program_assignment.body', [], $user->local)
                 );
             }
 
