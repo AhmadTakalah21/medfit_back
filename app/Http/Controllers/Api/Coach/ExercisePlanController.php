@@ -80,8 +80,8 @@ class ExercisePlanController extends Controller
                 App::setLocale($local);
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
-                    trans('notifications.sports_program_assignment.title', [], $user->locale ?? App::getLocale()),
-                    trans('notifications.sports_program_assignment.body', [], $user->locale ?? App::getLocale())
+                    trans('notifications.sports_program_assignment.title'),
+                    trans('notifications.sports_program_assignment.body')
                 );
             }
 
