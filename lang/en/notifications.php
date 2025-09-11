@@ -21,5 +21,9 @@ return [
     'profile_updated' => [
         'title' => 'Profile Updated',
         'body' => 'Your personal information has been updated.'
-    ]
+    ],
+    'new_report' => [
+        'title' => 'New report !',
+        'body' => 'A new report has been sent to you',
+    ],
 ];

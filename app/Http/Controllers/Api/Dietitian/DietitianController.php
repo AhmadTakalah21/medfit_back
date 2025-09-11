@@ -61,13 +61,13 @@ class DietitianController extends Controller
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $dietitianId);
 
         $user = $subscription->user;
-        if ($user->fcm_token != null) {
-            $this->firebase->sendToToken(
-                $user->fcm_token,
-                'تم تعديل معلوماتك ',
-                'قام طبيب التغذية بتعديل معلوماتك'
-            );
-        }
+        // if ($user->fcm_token != null) {
+        //     $this->firebase->sendToToken(
+        //         $user->fcm_token,
+        //         'تم تعديل معلوماتك ',
+        //         'قام طبيب التغذية بتعديل معلوماتك'
+        //     );
+        // }
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
 

@@ -50,13 +50,13 @@ class PsychologistController extends Controller
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $psychologistId);
 
         $user = $subscription->user;
-        if ($user->fcm_token != null) {
-            $this->firebase->sendToToken(
-                $user->fcm_token,
-                'تم تعديل معلوماتك ',
-                'قام الطبيب النفسي بتعديل معلوماتك'
-            );
-        }
+        // if ($user->fcm_token != null) {
+        //     $this->firebase->sendToToken(
+        //         $user->fcm_token,
+        //         'تم تعديل معلوماتك ',
+        //         'قام الطبيب النفسي بتعديل معلوماتك'
+        //     );
+        // }
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
 

@@ -46,12 +46,15 @@ class ReportService
             $q->where('name', 'admin');
         })->first();
 
-        if ($admin->fcm_token != null)
+        if ($admin->fcm_token != null) {
+            $local = $admin->locale ?? 'ar';
             $this->firebase->sendToToken(
                 $admin->fcm_token,
-                'تقرير جديد !',
-                'تم ارسال تقرير جديد لك'
+                trans('notifications.new_report.title', [], $local),
+                trans('notifications.new_report.body', [], $local),
             );
+        }
+
 
         if ($report == null) {
             $report = Report::query()
