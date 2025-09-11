@@ -50,9 +50,10 @@ class NotificationService
         }
 
         $users = $usersQuery->get();
-
+        Log::info(['befror' => 'ddd']);
         if (!isset($data['time']) ||  empty($data['time']))
             foreach ($users as $user) {
+                Log::info(['after' => 'ddd']);
                 if ($user->roles[0]->name != 'user') {
                     continue;
                 }
