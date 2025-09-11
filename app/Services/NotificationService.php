@@ -50,7 +50,7 @@ class NotificationService
         }
 
         $users = $usersQuery->get();
-        Log::info(['befror' => $users]);
+
         if (!isset($data['time']) ||  empty($data['time']))
             foreach ($users as $user) {
                 Log::info(['after' => 'ddd']);
@@ -170,7 +170,6 @@ class NotificationService
 
     public function dispatchNotifications($users, array $data): void
     {
-        Log::info(['usersss' => $users]);
         foreach ($users as $user) {
             try {
                 if ($user->fcm_token) {
