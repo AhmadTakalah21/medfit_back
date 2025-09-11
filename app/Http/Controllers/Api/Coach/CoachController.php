@@ -10,6 +10,7 @@ use App\Http\Resources\UserResource;
 use App\Services\FirebaseService;
 use App\Services\SubscriptionService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class CoachController extends Controller
 {
@@ -50,6 +51,7 @@ class CoachController extends Controller
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $coachId);
 
         $user = $subscription->user;
+        Log::info(['user123' => $user]);
         if ($user->fcm_token != null) {
             $this->firebase->sendToToken(
                 $user->fcm_token,
