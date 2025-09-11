@@ -17,7 +17,6 @@ class NotificationController extends Controller
 
     public function send(SendNotificationToUsersRequest $request)
     {
-        Log::info(['rrrr' => $request->validated()]);
         $this->notificationService->sendToUsers($request->validated());
         return $this->successResponse(__('messages.done'));
     }

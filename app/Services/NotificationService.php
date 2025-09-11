@@ -50,7 +50,7 @@ class NotificationService
         }
 
         $users = $usersQuery->get();
-        Log::info(['befror' => 'ddd']);
+        Log::info(['befror' => $users]);
         if (!isset($data['time']) ||  empty($data['time']))
             foreach ($users as $user) {
                 Log::info(['after' => 'ddd']);
