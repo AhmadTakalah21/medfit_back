@@ -179,17 +179,17 @@ class NotificationService
                         $data['imageUrl'] ?? null,
                         []
                     );
-                    Notification::create([
-                        'title'       => $data['title'],
-                        'message'     => $data['message'],
-                        'image_url'   => $data['imageUrl'] ?? null,
-                        'data'        => $data['data'] ?? null,
-                        'sender_id'   => user()->id,
-                        'receiver_id' => $user->id,
-                        'send_at'     => now()->format('H:i'),
-                        'is_sent'     => true,
-                    ]);
                 }
+                Notification::create([
+                    'title'       => $data['title'],
+                    'message'     => $data['message'],
+                    'image_url'   => $data['imageUrl'] ?? null,
+                    'data'        => $data['data'] ?? null,
+                    'sender_id'   => user()->id,
+                    'receiver_id' => $user->id,
+                    'send_at'     => now()->format('H:i'),
+                    'is_sent'     => true,
+                ]);
             } catch (Exception $e) {
                 Log::info($e->getMessage()  . ' file ' . $e->getFile() . ' line ' . $e->getLine());
             }
