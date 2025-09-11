@@ -77,12 +77,12 @@ class ExercisePlanController extends Controller
             $user = \App\Models\User::find($userId);
             if ($user->fcm_token != null) {
                 $local = $user->locale ?? 'ar';
-                App::setLocale($local);
-                Log::info(['local22' => App::getLocale()]);
+                // App::setLocale($local);
+                // Log::info(['local22' => App::getLocale()]);
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
-                    trans('notifications.sports_program_assignment.title'),
-                    trans('notifications.sports_program_assignment.body')
+                    trans('notifications.sports_program_assignment.title', [], $local),
+                    trans('notifications.sports_program_assignment.body', [], $local)
                 );
             }
 
@@ -101,7 +101,7 @@ class ExercisePlanController extends Controller
                 'is_sent'     => true,
             ]);
         }
-        App::setLocale(config('app.locale'));
+        // App::setLocale(config('app.locale'));
         return $this->successResponse(__('messages.updated'));
     }
 }
