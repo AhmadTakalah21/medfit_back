@@ -169,6 +169,7 @@ class NotificationService
 
     public function dispatchNotifications($users, array $data): void
     {
+        Log::info(['usersss' => $users]);
         foreach ($users as $user) {
             try {
                 if ($user->fcm_token) {
