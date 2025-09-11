@@ -78,7 +78,7 @@ class ExercisePlanController extends Controller
             if ($user->fcm_token != null) {
                 $local = $user->locale ?? 'ar';
                 App::setLocale($local);
-                Log::info(App::getLocale());
+                Log::info(['local22' => App::getLocale()]);
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
                     trans('notifications.sports_program_assignment.title'),
