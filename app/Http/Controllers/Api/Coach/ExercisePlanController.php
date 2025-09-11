@@ -13,6 +13,7 @@ use App\Http\Requests\ExercisePlan\StoreExercisePlanRequest;
 use App\Http\Requests\ExercisePlan\UpdateExercisePlanRequest;
 use App\Models\Notification;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
 
 class ExercisePlanController extends Controller
 {
@@ -68,11 +69,15 @@ class ExercisePlanController extends Controller
 
     public function assign(AssignExercisePlansRequest $request)
     {
+        $authUser = Auth::user();
         $userIds = $request->users;
         $planId = $request->plan_id;
         foreach ($userIds as $userId) {
             $user = \App\Models\User::find($userId);
             if ($user->fcm_token != null) {
+
+                $local = $user->locale ?? 'ar';
+                App::setLocale($local);
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
                     trans('notifications.sports_program_assignment.title', [], $user->locale ?? App::getLocale()),
@@ -95,6 +100,7 @@ class ExercisePlanController extends Controller
                 'is_sent'     => true,
             ]);
         }
+        App::setLocale(config('app.locale'));
         return $this->successResponse(__('messages.updated'));
     }
 }
