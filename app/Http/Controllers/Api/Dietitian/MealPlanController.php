@@ -12,6 +12,7 @@ use App\Http\Resources\MealPlanResource;
 use App\Http\Requests\User\AssignMealPlansRequest;
 use App\Http\Requests\MealPlan\StoreMealPlanRequest;
 use App\Http\Requests\MealPlan\UpdateMealPlanRequest;
+use Illuminate\Support\Facades\Log;
 
 class MealPlanController extends Controller
 {
@@ -73,10 +74,12 @@ class MealPlanController extends Controller
         foreach ($userIds as $userId) {
             $user = \App\Models\User::find($userId);
             if ($user->fcm_token != null) {
+                $local = $user->locale ?? 'ar';
+                Log::info(['local123' => $local]);
                 $this->firebaseService->sendToToken(
                     $user->fcm_token,
-                    trans('notifications.diet_program_assignment.title', [], $user->local),
-                    trans('notifications.diet_program_assignment.body', [], $user->local)
+                    trans('notifications.diet_program_assignment.title', [], $local),
+                    trans('notifications.diet_program_assignment.body', [], $local)
                 );
             }
             if ($user) {
