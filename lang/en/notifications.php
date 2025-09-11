@@ -18,4 +18,8 @@ return [
         'title' => 'New diet program',
         'body' => 'Your diet program is ready! Let' . 's begin.'
     ],
+    'profile_updated' => [
+        'title' => 'Profile Updated',
+        'body' => 'Your personal information has been updated.'
+    ]
 ];

@@ -49,13 +49,13 @@ class DoctorController extends Controller
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $doctorId);
 
         $user = $subscription->user;
-        if ($user->fcm_token != null) {
-            $this->firebase->sendToToken(
-                $user->fcm_token,
-                'تم تعديل معلوماتك ',
-                'قام الطبيب بتعديل معلوماتك'
-            );
-        }
+        // if ($user->fcm_token != null) {
+        //     $this->firebase->sendToToken(
+        //         $user->fcm_token,
+        //         'تم تعديل معلوماتك ',
+        //         'قام الطبيب بتعديل معلوماتك'
+        //     );
+        // }
 
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);

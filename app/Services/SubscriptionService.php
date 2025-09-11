@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 
 class SubscriptionService
 {
-    public function getSubscribersByDietitian(int $dietitianId, $page ,$perPage = 15)
+    public function getSubscribersByDietitian(int $dietitianId, $page, $perPage = 15)
     {
         return User::whereHas('subscriptions', function ($query) use ($dietitianId) {
             $query->Where('dietitian_id', $dietitianId);
@@ -125,10 +125,10 @@ class SubscriptionService
 
     protected function sendSubscriberUpdateNotification(User $user)
     {
-
+        $local = $user->locale ?? 'ar';
         $notificationData = [
-            'title' => 'Profile Updated',
-            'message' => "Your health information has been updated",
+            'title' =>  trans('notifications.profile_updated.title', [], $local),
+            'message' => trans('notifications.profile_updated.body', [], $local),
             'imageUrl' => null,
             'data' => [
                 'type' => 'profile_update',
