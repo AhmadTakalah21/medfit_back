@@ -51,14 +51,6 @@ class CoachController extends Controller
         $subscription = $this->subscriptionService->getSubscriberDetails($subscriberId, $coachId);
 
         $user = $subscription->user;
-        Log::info(['user123' => $user]);
-        if ($user->fcm_token != null) {
-            $this->firebase->sendToToken(
-                $user->fcm_token,
-                'تم تعديل معلوماتك ',
-                'قام المدرب بتعديل معلوماتك'
-            );
-        }
         $data = $request->validated();
         $updatedUser = $this->subscriptionService->updateSubscriberInformation($subscription->user_id, $data);
 
