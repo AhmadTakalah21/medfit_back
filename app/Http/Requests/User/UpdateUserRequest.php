@@ -22,12 +22,21 @@ class UpdateUserRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'name' => ['nullable', 'filled'],
-            'email' => ['nullable', 'filled',Rule::unique('users','email')],
-            'password' => ['nullable', 'filled','min:8'],
-            'phone' =>  ['nullable', 'filled',Rule::unique('users','phone'),'regex:/^\+?[0-9]{10,15}$/'],
-            'role' => ['nullable', 'filled','exists:roles,name']
-        ];
+        $user = user();
+        if (!$user->hasRole('user')) {
+            return [
+                'name' => ['nullable', 'filled'],
+                'email' => ['nullable', 'filled', Rule::unique('users', 'email')],
+                'password' => ['nullable', 'filled', 'min:8'],
+                'phone' =>  ['nullable', 'filled', Rule::unique('users', 'phone'), 'regex:/^\+?[0-9]{10,15}$/'],
+                'role' => ['nullable', 'filled', 'exists:roles,name']
+            ];
+        } else {
+            return [
+                'name' => ['nullable', 'filled'],
+                'phone' =>  ['nullable', 'filled', Rule::unique('users', 'phone')->ignore($user->id), 'regex:/^\+?[0-9]{10,15}$/'],
+                'image' => ['nullable', 'filled', 'image'],
+            ];
+        }
     }
 }

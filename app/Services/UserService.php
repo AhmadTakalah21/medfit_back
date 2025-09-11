@@ -161,4 +161,19 @@ class UserService
         })->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
         return $subscribers;
     }
+
+    public function updateMyProfile(array $data)
+    {
+        $user = user();
+        if (array_key_exists('image', $data) && is_file($data['image'])) {
+            if ($user->image != null) {
+                $path = update_image($user->image, $data['image'], 'users');
+            } else {
+                $path = upload_image($data['image'], 'users');
+            }
+            $data['image'] = 'storage/' . $path;
+        }
+        $user->update($data);
+        return $user;
+    }
 }

@@ -2,9 +2,10 @@
 
 use App\Models\User;
 use App\Services\CacheService;
-use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Contracts\Auth\Authenticatable;
 
 if (!function_exists('user')) {
     function user(): User|Authenticatable|null
@@ -69,5 +70,25 @@ if (!function_exists('fileExistsInPublic')) {
     function fileExistsInPublic($path)
     {
         return Storage::disk('public')->exists($path);
+    }
+}
+
+if (!function_exists('upload_image')) {
+    function upload_image($image, $folder = 'uploads')
+    {
+        $extention = $image->getClientOriginalExtension();
+        $fileName = time() . '.' . $extention;
+        $path = $image->storeAs($folder, $fileName, 'public');
+        return $path;
+    }
+}
+
+if (!function_exists('update_image')) {
+    function update_image($oldPath, $newImage = null, $folder)
+    {
+        if (File::exists($oldPath)) {
+            File::delete($oldPath);
+        }
+        return upload_image($newImage, $folder);
     }
 }

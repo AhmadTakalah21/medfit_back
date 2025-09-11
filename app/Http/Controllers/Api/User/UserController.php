@@ -6,6 +6,7 @@ use App\Enums\UserStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\StoreUserInformationRequest;
 use App\Http\Requests\User\StoreUserUserRequest;
+use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Resources\ExercisePlanResource;
 use App\Http\Resources\MealPlanResource;
 use App\Http\Resources\UserResource;
@@ -44,8 +45,13 @@ class UserController extends Controller
         );
     }
 
-    public function update(){
-        
+    public function update(UpdateUserRequest $request)
+    {
+        $user = $this->userService->updateMyProfile($request->validated());
+        return $this->dataSuccessResponse(
+            __('messages.done'),
+            new UserResource($user)
+        );
     }
 
     public function myMealPlans(Request $request)

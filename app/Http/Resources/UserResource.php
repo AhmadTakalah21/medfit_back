@@ -72,6 +72,7 @@ class UserResource extends JsonResource
                 $endDate =  Carbon::parse($startDate)->addDays($validityDays);
                 return $endDate->format('Y-m-d H:i:s');
             }),
+            'image' => $this->image,
         ];
     }
     private function getSubscribersCount(): int
