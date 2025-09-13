@@ -9,7 +9,9 @@ use App\Models\User;
 use App\Notifications\CustomNotification;
 use Carbon\Carbon;
 use Exception;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
+use Stichoza\GoogleTranslate\GoogleTranslate;
 
 class NotificationService
 {
@@ -143,7 +145,6 @@ class NotificationService
             'doctor' => user()->doctorSubscriptions()->pluck('user_id'),
             default => [],
         };
-        // dd($subscriberIds);
 
         if (!empty($data['image'])) {
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
@@ -160,7 +161,7 @@ class NotificationService
     public function getSubscribers($subscriptionIds)
     {
         return  Subscription::whereIn('user_id', $subscriptionIds)
-            ->whereHas('user', fn($q) => $q->whereNotNull('fcm_token'))
+            // ->whereHas('user', fn($q) => $q->whereNotNull('fcm_token'))
             ->with('user:id,name,fcm_token')
             ->get()
             ->pluck('user')
@@ -170,6 +171,7 @@ class NotificationService
 
     public function dispatchNotifications($users, array $data): void
     {
+        $traslation = new GoogleTranslate();
         foreach ($users as $user) {
             try {
                 if ($user->fcm_token) {
@@ -181,15 +183,29 @@ class NotificationService
                         []
                     );
                 }
-                Notification::create([
-                    'title'       => $data['title'],
-                    'message'     => $data['message'],
+                $notification =  Notification::create([
+                    // 'title'       => $data['title'],
+                    // 'message'     => $data['message'],
                     'image_url'   => $data['imageUrl'] ?? null,
                     'data'        => $data['data'] ?? null,
                     'sender_id'   => user()->id,
                     'receiver_id' => $user->id,
                     'send_at'     => now()->format('H:i'),
                     'is_sent'     => true,
+                ]);
+
+                $traslation->setTarget('ar');
+                $notification->translations()->create([
+                    'locale' => 'ar',
+                    'title' => $traslation->translate($data['title']),
+                    'message' => $traslation->translate($data['message']),
+                ]);
+
+                $traslation->setTarget('en');
+                $notification->translations()->create([
+                    'locale' => 'en',
+                    'title' => $traslation->translate($data['title']),
+                    'message' => $traslation->translate($data['message']),
                 ]);
             } catch (Exception $e) {
                 Log::info($e->getMessage()  . ' file ' . $e->getFile() . ' line ' . $e->getLine());

@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Astrotomic\Translatable\Translatable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Astrotomic\Translatable\Contracts\Translatable as TranslatableContract;
 
-class Notification extends Model
+class Notification extends Model implements TranslatableContract
 {
+    use Translatable;
     /** @use HasFactory<\Database\Factories\NotificationFactory> */
     use HasFactory;
 
@@ -27,6 +31,13 @@ class Notification extends Model
     protected $casts = [
         'data' => 'array'
     ];
+
+    public $translatedAttributes = ['title', 'message'];
+
+    public function translations(): HasMany
+    {
+        return $this->hasMany(NotificationTranslation::class, 'notification_id');
+    }
 
     public function sender()
     {

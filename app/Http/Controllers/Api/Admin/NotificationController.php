@@ -8,7 +8,6 @@ use App\Http\Requests\SendNotificationToUsersRequest;
 use App\Http\Resources\Notification\NotificationResource;
 use App\Services\NotificationService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class NotificationController extends Controller
 {

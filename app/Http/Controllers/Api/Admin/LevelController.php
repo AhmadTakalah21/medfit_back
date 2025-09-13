@@ -11,9 +11,7 @@ use Illuminate\Http\Request;
 
 class LevelController extends Controller
 {
-    public function __construct(private LevelService $levelService)
-    {
-    }
+    public function __construct(private LevelService $levelService) {}
 
     /**
      * Display a listing of the resource.

@@ -4,17 +4,15 @@ namespace App\Http\Resources\Notification;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\App;
+use phpDocumentor\Reflection\Types\Parent_;
 use Stichoza\GoogleTranslate\GoogleTranslate;
 
 class NotificationResource extends JsonResource
 {
-
     public function toArray(Request $request): array
     {
         $user = user();
-
-        // $local = $user->locale ?? 'ar';
-        // $tr = new GoogleTranslate($local);
 
         return [
             'id'  => $this->id,

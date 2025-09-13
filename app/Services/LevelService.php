@@ -56,8 +56,9 @@ class LevelService
         }
 
         if (isset($data['image'])) {
-            deleteFromPublic($level->image_path);
-            $level->image_path = uploadToPublic($data['image'], 'levels');
+            if ($level->image != null)
+                deleteFromPublic($level->image);
+            $level->image = uploadToPublic($data['image'], 'levels');
         }
         $level->save();
 

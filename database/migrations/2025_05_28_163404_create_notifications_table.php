@@ -14,8 +14,8 @@ return new class extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->text('message');
+            // $table->string('title');
+            // $table->text('message');
             $table->string('image_url')->nullable();
             $table->json('data')->nullable();
             $table->foreignId('sender_id')->nullable()->constrained('users')->cascadeOnDelete();

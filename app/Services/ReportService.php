@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Notification;
 use App\Models\User;
 use App\Models\Report;
 use Illuminate\Support\Facades\Auth;
@@ -54,6 +55,29 @@ class ReportService
                 trans('notifications.new_report.body', [], $local),
             );
         }
+
+        $notification =  Notification::create([
+            // 'title'       => $data['title'],
+            // 'message'     => $data['message'],
+            // 'image_url'   => $data['imageUrl'] ?? null,
+            // 'data'        => $data['data'] ?? null,
+            'sender_id'   => user()->id,
+            'receiver_id' => $admin->id,
+            'send_at'     => now()->format('H:i'),
+            'is_sent'     => true,
+        ]);
+
+        $notification->translations()->create([
+            'locale' => 'ar',
+            'title' => trans('notifications.new_report.title', [], 'ar'),
+            'message' => trans('notifications.new_report.body', [], 'ar'),
+        ]);
+
+        $notification->translations()->create([
+            'locale' => 'en',
+            'title' => trans('notifications.new_report.title', [], 'en'),
+            'message' => trans('notifications.new_report.title', [], 'en'),
+        ]);
 
 
         if ($report == null) {
