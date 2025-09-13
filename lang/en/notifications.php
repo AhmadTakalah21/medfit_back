@@ -26,4 +26,8 @@ return [
         'title' => 'New report !',
         'body' => 'A new report has been sent to you',
     ],
+    'add_ponts' => [
+        'title' => 'You Received Points!',
+        'body' => ':sender awarded you :points point'
+    ],
 ];

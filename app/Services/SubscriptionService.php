@@ -145,9 +145,14 @@ class SubscriptionService
 
     protected function sendPointsNotification(User $subscriber, User $sender, int $points)
     {
+        $local = $subscriber->locale ?? 'ar';
         $notificationData = [
-            'title' => 'You Received Points!',
-            'message' => "{$sender->name} awarded you {$points} points.",
+            'title' => __('notifications.add_ponts.title', [], $local),
+            // 'message' => "{$sender->name} awarded you {$points} points.",
+            'message' => __('notifications.add_ponts.body', [
+                'sender' => $sender->name,
+                'points' => $points,
+            ], $local),
             'imageUrl' => null,
             'data' => [
                 'type' => 'points_update',
