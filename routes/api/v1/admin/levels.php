@@ -11,6 +11,6 @@ Route::controller(LevelController::class)
         Route::get('/', 'index')->name('index');
         Route::post('/', 'store')->name('store');
         Route::get('/{level}', 'show')->name('show');
-        Route::post('/{level}', 'update')->name('update');
+        Route::put('/{level}', 'update')->name('update');
         Route::delete('/{level}', 'destroy')->name('destroy');
     });
