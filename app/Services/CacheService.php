@@ -8,9 +8,9 @@ class CacheService
 {
     public static function forgetByPrefix(string $prefix)
     {
-        $prefix = 'medfit_cache_' . $prefix;
+        // $prefix = $prefix;
         DB::table('cache')
-            ->where('key', 'like', "$prefix%")
+            ->where('key', 'like', "%$prefix%")
             ->delete();
     }
 }

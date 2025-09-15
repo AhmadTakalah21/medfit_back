@@ -50,7 +50,7 @@ class ItemController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateItemRequest $request, Item $item)
+    public function update(UpdateItemRequest $request, $item)
     {
         return $this->dataSuccessResponse(
             __('messages.updated'),

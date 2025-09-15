@@ -50,9 +50,10 @@ class ItemService
         return Item::with(['currentTranslation', 'level'])->findOrFail($id);
     }
 
-    public function update(Item $item, $data)
+    public function update($item, $data)
     {
         return DB::transaction(function () use ($item, $data) {
+            $item = Item::query()->findOrFail($item);
             if (isset($data['price'])) {
                 $item->price = $data['price'];
             }
@@ -66,8 +67,31 @@ class ItemService
                 deleteFromPublic($item->image_path);
                 $item->image_path = uploadToPublic($data['image'], 'items');
             }
+
             $item->save();
-            $item->syncTranslations($data, ['name', 'description'], true);
+
+            if (isset($data['name'])) {
+                foreach ($data['name'] as $locale => $name) {
+                    $item->translations()->updateOrCreate(
+                        ['locale' => $locale],
+                        [
+                            'name' => $name,
+                        ]
+                    );
+                }
+            }
+
+            if (isset($data['description'])) {
+                foreach ($data['description'] as $locale => $description) {
+                    $item->translations()->updateOrCreate(
+                        ['locale' => $locale],
+                        [
+                            'description' => $description,
+                        ]
+                    );
+                }
+            }
+
             forgetCacheByPrefix('items_');
             return $item;
         });
