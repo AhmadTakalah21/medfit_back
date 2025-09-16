@@ -28,6 +28,6 @@ return [
     ],
     'add_ponts' => [
         'title' => 'لقد تلقيت نقاط !',
-        'body' => ':sender منحك :ponts نقطة'
+        'body' => ':sender منحك :points نقطة'
     ],
 ];

@@ -61,7 +61,8 @@ if (!function_exists('pathFromPublic')) {
 if (!function_exists('deleteFromPublic')) {
     function deleteFromPublic($path)
     {
-        return Storage::disk('public')->delete($path);
+        if ($path != null)
+            return Storage::disk('public')->delete($path);
     }
 }
 
