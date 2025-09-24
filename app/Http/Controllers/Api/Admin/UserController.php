@@ -14,6 +14,7 @@ use App\Http\Requests\User\UpdateUserRequest;
 use App\Http\Requests\User\UpdateUserUserRequest;
 use App\Http\Requests\User\AssignMealPlansRequest;
 use App\Http\Requests\User\StoreUserRequest as UserStoreUserRequest;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -64,7 +65,7 @@ class UserController extends Controller
     //    }
     public function update(UpdateUserUserRequest $request, User $user)
     {
-        Log::info(['dataaaa' => $data]);
+        Log::info(['dataaa' => $request->validated()]);
         return $this->dataSuccessResponse(
             __('messages.updated'),
             new UserResource($this->userService->updateUser($user, $request->validated()))
