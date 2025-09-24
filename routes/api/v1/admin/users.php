@@ -14,7 +14,7 @@ Route::controller(UserController::class)
         //        Route::put('/customers/{customer}', 'updateUser')->name('update');
         Route::post('/', 'store')->name('store');
         Route::get('/{id}', 'show')->name('show');
-        Route::put('/{user}', 'update')->name('update');
+        Route::post('/{user}', 'update')->name('update');
         Route::delete('/{id}', 'destroy')->name('destroy');
     });
 
