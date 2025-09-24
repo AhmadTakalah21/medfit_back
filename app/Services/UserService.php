@@ -80,7 +80,7 @@ class UserService
     }
     public function updateUser($user, $data)
     {
-
+        Log::info(['dataaaa' => $data]);
         $levelChanged = isset($data['level_id']) && $user->level_id != $data['level_id'];
 
         $user->update([
