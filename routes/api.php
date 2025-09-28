@@ -33,11 +33,17 @@ Route::post('/test-fcm', function (\Illuminate\Http\Request $request, FirebaseSe
     return response()->json(['message' => 'Notification sent successfully']);
 });
 
-Route::middleware(['auth:sanctum'])
-->prefix('/v1')
-->group(function () {
-    Route::post('update_local', [LocalizationController::class, 'updateLocal']);
+Route::get('/v1/check-version', function () {
+    return response()->json([
+        'is_v1' => false,
+    ]);
 });
+
+Route::middleware(['auth:sanctum'])
+    ->prefix('/v1')
+    ->group(function () {
+        Route::post('update_local', [LocalizationController::class, 'updateLocal']);
+    });
 // Route::get('/user', function (Request $request) {
 //     return $request->user();
 // })->middleware('auth:sanctum');
