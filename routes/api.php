@@ -29,7 +29,6 @@ Route::post('/test-fcm', function (\Illuminate\Http\Request $request, FirebaseSe
             'custom_key' => 'custom_value'
         ]
     );
-
     return response()->json(['message' => 'Notification sent successfully']);
 });
 

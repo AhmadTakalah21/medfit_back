@@ -14,7 +14,7 @@ class LoginResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $extra = false;
+        $extra = true;
 
         $data = [
             'id' => $this->id,
