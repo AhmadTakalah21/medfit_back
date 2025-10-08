@@ -34,7 +34,7 @@ Route::post('/test-fcm', function (\Illuminate\Http\Request $request, FirebaseSe
 
 Route::get('/v1/check-version', function () {
     return response()->json([
-        'is_v1' => true,
+        'is_v1' => 1,
     ]);
 });
 
