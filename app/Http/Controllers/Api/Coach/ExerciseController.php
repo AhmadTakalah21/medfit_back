@@ -29,7 +29,7 @@ class ExerciseController extends Controller
     public function store(StoreExerciseRequest $request)
     {
         $data = $request->validated();
-        
+
         // Handle file upload
         if ($request->hasFile('link_file')) {
             $file = $request->file('link_file');
@@ -37,7 +37,7 @@ class ExerciseController extends Controller
             $data['link'] = $path;
         }
         unset($data['link_file']);
-        
+
         $exercise = $this->exerciseService->create($data);
         return $this->dataSuccessResponse(
             __('messages.created'),
@@ -57,7 +57,7 @@ class ExerciseController extends Controller
     public function update(UpdateExerciseRequest $request, Exercise $exercise)
     {
         $data = $request->validated();
-        
+
         $exercise = $this->exerciseService->update($exercise, $data);
         return $this->dataSuccessResponse(
             __('messages.updated'),
@@ -65,14 +65,13 @@ class ExerciseController extends Controller
         );
     }
 
-    public function destroy(Exercise $exercise)
+    public function destroy($exercise)
     {
-        $exercise = $this->exerciseService->find($exercise->id);
+        $exercise = $this->exerciseService->find($exercise);
         if ($exercise->coach_id !== auth()->id()) {
             return $this->errorResponse(__('messages.unauthorized'), 403);
         }
         $this->exerciseService->delete($exercise);
         return $this->successResponse(__('messages.deleted'));
     }
-
-} 
+}
