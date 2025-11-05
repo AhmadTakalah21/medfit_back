@@ -60,8 +60,9 @@ class MealController extends Controller
         );
     }
 
-    public function destroy(Meal $meal)
+    public function destroy($meal)
     {
+        $meal = $this->mealService->find($meal);
         $this->mealService->delete($meal);
         return $this->successResponse(__('messages.deleted'));
     }
