@@ -51,4 +51,12 @@ class NotificationController extends Controller
         $notifications = $this->notificationService->getForDoctor($request);
         return $this->paginateSuccessResponse(__('messages.done'), NotificationResource::collection($notifications));
     }
+
+    public function show($id)
+    {
+        return $this->dataSuccessResponse(
+            'success',
+            $this->notificationService->show($id),
+        );
+    }
 }

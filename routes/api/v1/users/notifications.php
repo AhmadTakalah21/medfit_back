@@ -9,4 +9,5 @@ Route::controller(NotificationController::class)
     ->middleware('auth:sanctum')
     ->group(function () {
         Route::get('/', 'index')->name('index');
+        Route::get('/{id}', 'show');
     });

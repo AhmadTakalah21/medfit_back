@@ -21,6 +21,7 @@ return new class extends Migration
             $table->foreignId('sender_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->foreignId('receiver_id')->constrained('users')->cascadeOnDelete();
             $table->string('timezone_offset')->nullable();
+            $table->datetimes('read_at')->nullable();
             $table->timestamps();
         });
     }

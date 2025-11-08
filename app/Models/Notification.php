@@ -25,6 +25,7 @@ class Notification extends Model implements TranslatableContract
         'send_at',
         'timezone_offset',
         'image_url',
+        'read_at'
     ];
 
 

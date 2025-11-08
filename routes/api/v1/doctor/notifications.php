@@ -10,4 +10,5 @@ Route::controller(NotificationController::class)
     ->group(function () {
         Route::post('/send', 'sendToSubscribers')->name('send');
         Route::get('/', 'getForCoach')->name('get');
+        Route::get('/{id}', 'show');
     });

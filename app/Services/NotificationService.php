@@ -257,4 +257,11 @@ class NotificationService
         $notifications = user()->notifications()->latest()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
         return $notifications;
     }
+
+    public function show($id)
+    {
+        $notification = Notification::query()->findOrFail($id);
+        $notification->update(['read_at' => now()]);
+        return $notification;
+    }
 }
