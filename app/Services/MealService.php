@@ -33,14 +33,17 @@ class MealService
         return $meal->fresh(['mealIngredients.ingredient']);
     }
 
-    public function update(Meal $meal, array $data): Meal
+    public function update($meal, array $data): Meal
     {
-        $ingredients = $data['ingredients'] ?? null;
-        unset($data['ingredients']);
-        $meal->update($data);
-        if ($ingredients !== null) {
+        $meal = Meal::query()->findOrFail($meal);
+
+        if (isset($data['ingredients'])) {
+            $ingredients = $data['ingredients'] ?? null;
+            unset($data['ingredients']);
             $this->syncIngredients($meal, $ingredients);
         }
+
+        $meal->update($data);
         return $meal->fresh(['mealIngredients.ingredient']);
     }
 

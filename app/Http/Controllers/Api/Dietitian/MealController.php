@@ -51,7 +51,7 @@ class MealController extends Controller
         );
     }
 
-    public function update(UpdateMealRequest $request, Meal $meal)
+    public function update(UpdateMealRequest $request, $meal)
     {
         $meal = $this->mealService->update($meal, $request->validated());
         return $this->dataSuccessResponse(
