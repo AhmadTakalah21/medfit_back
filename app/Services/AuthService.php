@@ -2,21 +2,22 @@
 
 namespace App\Services;
 
-use App\Enums\CodeStatusEnum;
-use App\Enums\CodeUserStatusEnum;
-use App\Enums\UserStatusEnum;
-use App\Models\Code;
-use App\Models\CodeUser;
-use App\Models\User;
-use App\Traits\ResponseTrait;
 use Exception;
-use Illuminate\Auth\AuthenticationException;
+use App\Models\Code;
+use App\Models\User;
+use App\Models\CodeUser;
+use App\Enums\CodeStatusEnum;
+use App\Enums\UserStatusEnum;
+use App\Traits\ResponseTrait;
+use App\Enums\CodeUserStatusEnum;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\ValidationException;
-
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Auth\AuthenticationException;
+
+use Illuminate\Validation\ValidationException;
+use App\Exceptions\IncorrectUsernameOrPasswordException;
 
 class AuthService
 {
@@ -43,7 +44,7 @@ class AuthService
             $user['token'] = $token;
             return $user;
         }
-        throw new Exception(__('messages.wrong_email_or_password'));
+        throw new IncorrectUsernameOrPasswordException(__('messages.wrong_email_or_password'));
     }
 
     public function register($data)

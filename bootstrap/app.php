@@ -1,5 +1,6 @@
 <?php
 
+use App\Exceptions\IncorrectUsernameOrPasswordException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -80,6 +81,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
                 if ($exception instanceof ThrottleRequestsException) {
                     return exceptionResponse(__('exception.too_many_requests'), 429);
+                }
+
+                if ($exception instanceof IncorrectUsernameOrPasswordException) {
+                    return exceptionResponse(__('auth.incorrect_username_or_password'));
                 }
                 // if ($exception instanceof QueryException) {
                 //     $errorInfo = $exception->getPrevious()->errorInfo[1];
