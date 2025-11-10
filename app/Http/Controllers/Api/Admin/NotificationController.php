@@ -64,7 +64,7 @@ class NotificationController extends Controller
     {
         return $this->dataSuccessResponse(
             'success',
-            $this->notificationService->numOfNotRead(),
+            ['num_of_not_read' => $this->notificationService->numOfNotRead()],
         );
     }
 }
