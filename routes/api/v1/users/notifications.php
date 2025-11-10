@@ -10,4 +10,5 @@ Route::controller(NotificationController::class)
     ->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/{id}', 'show');
+        Route::get('/num-of-not-read', 'numOfNotRead')->name('num-of-not-read');
     });

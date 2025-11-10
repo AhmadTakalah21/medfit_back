@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Api\User;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Notification\NotificationResource;
 use App\Models\Notification;
+use App\Services\NotificationService;
 use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
+    public function __construct(protected NotificationService $notificationService) {}
     public function index(Request $request)
     {
         $nots = Notification::where('receiver_id', user()->id)
@@ -19,6 +21,14 @@ class NotificationController extends Controller
         return $this->paginateSuccessResponse(
             __('messages.done'),
             NotificationResource::collection($nots)
+        );
+    }
+
+    public function numOfNotRead()
+    {
+        return $this->dataSuccessResponse(
+            'success',
+            $this->notificationService->numOfNotRead(),
         );
     }
 }

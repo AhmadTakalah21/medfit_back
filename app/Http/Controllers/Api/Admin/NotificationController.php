@@ -59,4 +59,12 @@ class NotificationController extends Controller
             $this->notificationService->show($id),
         );
     }
+
+    public function numOfNotRead()
+    {
+        return $this->dataSuccessResponse(
+            'success',
+            $this->notificationService->numOfNotRead(),
+        );
+    }
 }

@@ -264,4 +264,9 @@ class NotificationService
         $notification->update(['read_at' => now()]);
         return $notification;
     }
+
+    public function numOfNotRead()
+    {
+        return Notification::where('receiver_id', user()->id)->whereNull('read_at')->count();
+    }
 }
