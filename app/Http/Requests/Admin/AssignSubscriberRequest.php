@@ -14,7 +14,8 @@ class AssignSubscriberRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'user_id' => ['required', 'integer', 'exists:users,id'],
+            'user_id' => ['required', 'array', 'exists:users,id'],
+            'user_id.*' => ['integer', 'exists:users,id'],
             'level_id' => ['required', 'integer', 'exists:levels,id'],
             'coach_id' => ['nullable', 'integer', 'exists:users,id'],
             'dietitian_id' => ['nullable', 'integer', 'exists:users,id'],

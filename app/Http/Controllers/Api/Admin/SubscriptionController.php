@@ -12,8 +12,8 @@ use App\Models\User;
 use App\Services\FirebaseService;
 use App\Services\NotificationService;
 use App\Services\SubscriptionService;
-use Illuminate\Container\Attributes\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SubscriptionController extends Controller
 {
@@ -47,88 +47,96 @@ class SubscriptionController extends Controller
         $data = $request->validated();
 
         // Check if user exists and has user role
-        $user = User::role('user')->find($data['user_id']);
-        if (!$user) {
-            return $this->errorResponse(__('messages.user_not_found'), null, 404);
-        }
 
-        $user->level_id = $data['level_id'];
-        $user->status = UserStatusEnum::ACTIVE->value;
-        $user->save();
+        DB::beginTransaction();
+        try {
+            foreach ($data['user_id'] as $userId) {
+                $user = User::role('user')->find($userId);
+                if (!$user) {
+                    return $this->errorResponse(__('messages.user_not_found'), null, 404);
+                }
 
-        // Check if coach exists and has coach role (if provided)
-        if (isset($data['coach_id'])) {
-            $coach = User::role('coach')->find($data['coach_id']);
-            if (!$coach) {
-                return $this->errorResponse(__('messages.coach_not_found'), null, 404);
+                $user->level_id = $data['level_id'];
+                $user->status = UserStatusEnum::ACTIVE->value;
+                $user->save();
+
+                // Check if coach exists and has coach role (if provided)
+                if (isset($data['coach_id'])) {
+                    $coach = User::role('coach')->find($data['coach_id']);
+                    if (!$coach) {
+                        return $this->errorResponse(__('messages.coach_not_found'), null, 404);
+                    }
+                }
+
+                // Check if dietitian exists and has dietitian role (if provided)
+                if (isset($data['dietitian_id'])) {
+                    $dietitian = User::role('dietitian')->find($data['dietitian_id']);
+                    if (!$dietitian) {
+                        return $this->errorResponse(__('messages.dietitian_not_found'), null, 404);
+                    }
+                }
+
+                // Check if doctor exists and has doctor role (if provided)
+                if (isset($data['doctor_id'])) {
+                    $doctor = User::role('doctor')->find($data['doctor_id']);
+                    if (!$doctor) {
+                        return $this->errorResponse(__('messages.doctor_not_found'), null, 404);
+                    }
+                }
+
+                if (isset($data['psychologist_id'])) {
+                    $psychologist = User::role('psychologist')->find($data['psychologist_id']);
+                    if (!$psychologist) {
+                        return $this->errorResponse(__('messages.psychologist_not_found'), null, 404);
+                    }
+                }
+
+                // Check if subscription already exists for this user
+                $existingSubscription = Subscription::where('user_id', $data['user_id'])->first();
+
+                // if ($user->fcm_token != null) {
+                //     $this->firebaseService->sendToToken(
+                //         token: $user->fcm_token,
+                //         title: 'اشعار جديد',
+                //         body: "تم فرزك الى موظف جديد",
+                //     );
+                // }
+
+                if ($existingSubscription) {
+                    // Update existing subscription
+                    $existingSubscription->update([
+                        'coach_id'     => $data['coach_id']     ?? $existingSubscription->coach_id,
+                        'dietitian_id' => $data['dietitian_id'] ?? $existingSubscription->dietitian_id,
+                        'doctor_id'    => $data['doctor_id']    ?? $existingSubscription->doctor_id,
+                        'psychologist_id' => $data['psychologist_id'] ?? $existingSubscription->psychologist_id,
+                        'status'       => $data['status']       ?? $existingSubscription->status,
+                    ]);
+                    $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
+                } else {
+                    // Create new subscription
+                    $subscription = Subscription::create([
+                        'user_id'      => $data['user_id'],
+                        'coach_id'     => $data['coach_id']     ?? null,
+                        'dietitian_id' => $data['dietitian_id'] ?? null,
+                        'doctor_id'    => $data['doctor_id']    ?? null,
+                        'psychologist_id' => $data['psychologist_id'] ?? null,
+                        'status'       => $data['status']       ?? 1, // Default to active
+                    ]);
+
+                    $this->sendNotifications($request, $user);
+                }
+
+                $subscription->load(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
+                DB::commit();
+                return $this->dataSuccessResponse(
+                    __('messages.subscription_assigned_successfully'),
+                    new SubscriptionResource($subscription)
+                );
             }
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return $this->errorResponse($e->getMessage(), null, 500);
         }
-
-        // Check if dietitian exists and has dietitian role (if provided)
-        if (isset($data['dietitian_id'])) {
-            $dietitian = User::role('dietitian')->find($data['dietitian_id']);
-            if (!$dietitian) {
-                return $this->errorResponse(__('messages.dietitian_not_found'), null, 404);
-            }
-        }
-
-        // Check if doctor exists and has doctor role (if provided)
-        if (isset($data['doctor_id'])) {
-            $doctor = User::role('doctor')->find($data['doctor_id']);
-            if (!$doctor) {
-                return $this->errorResponse(__('messages.doctor_not_found'), null, 404);
-            }
-        }
-
-        if (isset($data['psychologist_id'])) {
-            $psychologist = User::role('psychologist')->find($data['psychologist_id']);
-            if (!$psychologist) {
-                return $this->errorResponse(__('messages.psychologist_not_found'), null, 404);
-            }
-        }
-
-        // Check if subscription already exists for this user
-        $existingSubscription = Subscription::where('user_id', $data['user_id'])->first();
-
-        // if ($user->fcm_token != null) {
-        //     $this->firebaseService->sendToToken(
-        //         token: $user->fcm_token,
-        //         title: 'اشعار جديد',
-        //         body: "تم فرزك الى موظف جديد",
-        //     );
-        // }
-
-        if ($existingSubscription) {
-            // Update existing subscription
-            $existingSubscription->update([
-                'coach_id'     => $data['coach_id']     ?? $existingSubscription->coach_id,
-                'dietitian_id' => $data['dietitian_id'] ?? $existingSubscription->dietitian_id,
-                'doctor_id'    => $data['doctor_id']    ?? $existingSubscription->doctor_id,
-                'psychologist_id' => $data['psychologist_id'] ?? $existingSubscription->psychologist_id,
-                'status'       => $data['status']       ?? $existingSubscription->status,
-            ]);
-            $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
-        } else {
-            // Create new subscription
-            $subscription = Subscription::create([
-                'user_id'      => $data['user_id'],
-                'coach_id'     => $data['coach_id']     ?? null,
-                'dietitian_id' => $data['dietitian_id'] ?? null,
-                'doctor_id'    => $data['doctor_id']    ?? null,
-                'psychologist_id' => $data['psychologist_id'] ?? null,
-                'status'       => $data['status']       ?? 1, // Default to active
-            ]);
-
-            $this->sendNotifications($request, $user);
-        }
-
-        $subscription->load(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
-
-
-        return $this->dataSuccessResponse(
-            __('messages.subscription_assigned_successfully'),
-            new SubscriptionResource($subscription)
-        );
     }
 
 
