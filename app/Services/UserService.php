@@ -81,7 +81,7 @@ class UserService
     public function updateUser($user, $data)
     {
         $user = User::findOrFail($user);
-        
+
         $levelChanged = isset($data['level_id']) && $user->level_id != $data['level_id'];
 
         $user->update([

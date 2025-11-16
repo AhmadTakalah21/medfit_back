@@ -24,6 +24,8 @@ class UserInformationResource extends JsonResource
             'forearm_circumference' => $this->forearm_circumference,
             'created_at' => $this->created_at?->toDateTimeString(),
 
+            'is_in_gym' => $this->is_in_gym,
+            'train_problems' => $this->train_problems,
             'total_points' => $user->total_points,
         ];
     }
