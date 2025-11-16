@@ -14,7 +14,7 @@ class SubscriptionService
     {
         return User::whereHas('subscriptions', function ($query) use ($dietitianId) {
             $query->Where('dietitian_id', $dietitianId);
-        })->with(['information', 'subscriptions.coach'])->latest()
+        })->with(['information', 'subscriptions.coach', 'codes'])->latest()
             ->paginate(page: $page ?? 1, perPage: $perPage ?? 10);
     }
 
@@ -29,7 +29,7 @@ class SubscriptionService
     {
         return User::whereHas('subscriptions', function ($query) use ($doctorId) {
             $query->Where('doctor_id', $doctorId);
-        })->with(['information', 'subscriptions.dietitian'])->latest()
+        })->with(['information', 'subscriptions.dietitian', 'codes'])->latest()
             ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
     }
 
@@ -37,7 +37,7 @@ class SubscriptionService
     {
         return User::whereHas('subscriptions', function ($query) use ($psychologistId) {
             $query->where('psychologist_id', $psychologistId);
-        })->with(['information', 'subscriptions.dietitian'])->latest()
+        })->with(['information', 'subscriptions.dietitian', 'codes'])->latest()
             ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
     }
 

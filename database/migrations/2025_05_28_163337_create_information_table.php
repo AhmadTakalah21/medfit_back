@@ -25,6 +25,9 @@ return new class extends Migration
             $table->float('thigh_circumference', 5)->nullable(); // محيط الفخذ
             $table->float('forearm_circumference', 5)->nullable(); // محيط الزند
 
+            $table->boolean('is_in_gym')->default(true);
+            $table->string('train_problems')->nullable();
+
             $table->foreignId('user_id')->index()->constrained('users')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamps();
             $table->index('created_at');

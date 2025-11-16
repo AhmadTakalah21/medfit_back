@@ -26,7 +26,8 @@ class StoreUserInformationRequest extends FormRequest
             'shoulder' => ['nullable', 'numeric', 'min:10', 'max:200'],
             'thigh_circumference' => ['nullable', 'numeric', 'min:10', 'max:200'],
             'forearm_circumference' => ['nullable', 'numeric', 'min:10', 'max:200'],
-
+            'is_in_gym' => ['boolean', 'nullable'],
+            'train_problems' => ['nullable', 'string']
         ];
     }
 }

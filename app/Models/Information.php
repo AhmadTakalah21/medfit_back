@@ -23,6 +23,8 @@ class Information extends Model
         'thigh_circumference',
         'forearm_circumference',
         'user_id',
+        'is_in_gym',
+        'train_problems'
     ];
 
     public function user(): BelongsTo

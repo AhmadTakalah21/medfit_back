@@ -24,12 +24,12 @@ class ExerciseService
     public function create(array $data): Exercise
     {
         $data['coach_id'] = Auth::id();
-        
+
         // Convert numeric values in description to integers
         if (isset($data['description']) && is_array($data['description'])) {
             $data['description'] = $this->convertDescriptionToIntegers($data['description']);
         }
-    
+
         $exercise = Exercise::create($data);
         return $exercise->fresh();
     }
@@ -40,7 +40,7 @@ class ExerciseService
         if (isset($data['description']) && is_array($data['description'])) {
             $data['description'] = $this->convertDescriptionToIntegers($data['description']);
         }
-        
+
         $exercise->update($data);
         return $exercise->fresh();
     }
@@ -64,14 +64,14 @@ class ExerciseService
         if (isset($description['rounds']) && is_numeric($description['rounds'])) {
             $description['rounds'] = (int) $description['rounds'];
         }
-        
+
         // Convert repeats array values to integers if they're numeric
         if (isset($description['repeats']) && is_array($description['repeats'])) {
-            $description['repeats'] = array_map(function($item) {
+            $description['repeats'] = array_map(function ($item) {
                 return is_numeric($item) ? (int) $item : $item;
             }, $description['repeats']);
         }
-        
+
         return $description;
     }
-} 
+}
