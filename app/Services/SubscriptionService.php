@@ -22,7 +22,7 @@ class SubscriptionService
     {
         return User::whereHas('subscriptions', function ($query) use ($coachId) {
             $query->Where('coach_id', $coachId);
-        })->with(['information', 'subscriptions.dietitian'])->latest()
+        })->with(['information', 'subscriptions.dietitian', 'codes'])->latest()
             ->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
     }
     public function getSubscribersByDoctor(int $doctorId, $perPage = 15)

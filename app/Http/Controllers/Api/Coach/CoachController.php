@@ -25,7 +25,7 @@ class CoachController extends Controller
         $perPage = $request->get('per_page', 15);
 
         $subscribers = $this->subscriptionService->getSubscribersByCoach($coachId, $perPage);
-
+        
         return $this->paginateSuccessResponse(
             __('messages.subscribers_retrieved'),
             UserResource::collection($subscribers)
