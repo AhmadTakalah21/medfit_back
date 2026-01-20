@@ -45,9 +45,9 @@ class MealPlanService
         return $mealPlan->fresh(['mealPlanDays.meals']);
     }
 
-    public function delete(MealPlan $mealPlan): void
+    public function delete($mealPlan): void
     {
-        $mealPlan->delete();
+        $this->find($mealPlan)->delete();
     }
 
     public function find(int $id): ?MealPlan
@@ -70,15 +70,15 @@ class MealPlanService
 
     protected function notifySubscribersAboutMealPlan(MealPlan $mealPlan)
     {
-       
 
-        $dietitian=user();
+
+        $dietitian = user();
 
         $subscribers = $dietitian->dietitianSubscriptions()
-        ->with('user')
-        ->get()
-        ->pluck('user')
-        ->filter();
+            ->with('user')
+            ->get()
+            ->pluck('user')
+            ->filter();
 
         if ($subscribers->isNotEmpty()) {
             $notificationData = [
@@ -91,12 +91,12 @@ class MealPlanService
                     'dietitian_id' => $dietitian->id,
                 ],
             ];
-            
+
             app(NotificationService::class)->dispatchNotifications(
-                $subscribers,  
+                $subscribers,
                 $notificationData
             );
         }
-        
+
     }
 }

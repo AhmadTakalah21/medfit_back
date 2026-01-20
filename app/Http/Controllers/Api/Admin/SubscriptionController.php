@@ -59,7 +59,7 @@ class SubscriptionController extends Controller
                 $user->level_id = $data['level_id'];
                 $user->status = UserStatusEnum::ACTIVE->value;
                 $user->save();
-
+oc
                 // Check if coach exists and has coach role (if provided)
                 if (isset($data['coach_id'])) {
                     $coach = User::role('coach')->find($data['coach_id']);

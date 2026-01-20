@@ -30,8 +30,6 @@ Route::controller(DietitianController::class)
     });
 
 
-
-
 Route::controller(NotificationController::class)
     ->prefix('/v1/dietitian/notifications')
     ->name('v1.dietitian.notifications.')
@@ -55,8 +53,6 @@ Route::controller(IngredientController::class)
     });
 
 
-
-
 Route::controller(MealController::class)
     ->prefix('/v1/dietitian/meals')
     ->name('v1.dietitian.meals.')
@@ -77,10 +73,10 @@ Route::controller(MealPlanController::class)
     ->group(function () {
         Route::get('/', 'index')->name('index');
         Route::post('/', 'store')->name('store');
+        Route::post('/assign', 'assign')->name('assign');
         Route::get('/{mealPlan}', 'show')->name('show');
         Route::put('/{mealPlan}', 'update')->name('update');
         Route::delete('/{mealPlan}', 'destroy')->name('destroy');
-        Route::post('/assign', 'assign')->name('assign');
     });
 
 

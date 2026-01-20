@@ -23,4 +23,5 @@ class MealPlan extends Model
     {
         return $this->belongsTo(User::class, 'dietitian_id');
     }
+
 }
