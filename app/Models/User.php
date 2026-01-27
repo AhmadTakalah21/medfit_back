@@ -222,7 +222,7 @@ class User extends Authenticatable
         return Attribute::make(
             get: function ($value) {
                 $code = $this->codes()->latest()->first();
-                if ($code && !$code->pivot?->created_at())
+                if ($code && !$code->pivot?->created_at)
                     return UserStatusEnum::EXPIRED;
                 return $value;
             }
