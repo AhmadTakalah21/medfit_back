@@ -34,7 +34,7 @@ class Code extends Model
     public function isValid(): bool
     {
         $expireDate = Carbon::parse($this->created_at)->addDays($this->validity_days);
-        if ($expireDate->lessThan(now())) {
+        if ($expireDate->lessThanOrEqualTo(now())) {
             return false;
         }
         return true;
