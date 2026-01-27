@@ -224,10 +224,9 @@ class User extends Authenticatable
             get: function ($value) {
                 $code = $this->codes()->latest()->first();
                 if ($code && Carbon::parse($code->pivot?->created_at)->addDays($code->validity_days)->isPast())
-                    return UserStatusEnum::EXPIRED;
+                    return UserStatusEnum::EXPIRED->value;
                 return $value;
             }
-
         );
     }
 

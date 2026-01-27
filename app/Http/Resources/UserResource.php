@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Enums\UserStatusEnum;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -47,7 +48,7 @@ class UserResource extends JsonResource
             'birthday' => $this['birthday'],
             'age' => round(Carbon::parse($this['birthday'])->diffInYears()) ?? 0,
             'level' => new LevelResource($this->level),
-            'status' => $this['status'],
+            'status' => UserStatusEnum::fromValue($this->status),
             'role' => $this->roles?->pluck('name')?->implode(', '),
             'information' => new UserInformationResource($this->whenLoaded('information')),
             'subscription' => new SubscriptionResource($this->whenLoaded('subscription')),
@@ -63,18 +64,19 @@ class UserResource extends JsonResource
                 return $this->codes->first()?->code;
             }),
             'subscription_end_date' => $this->whenLoaded('codes', function () {
-                $code = $this->codes->first();
+                $code = $this->codes()->latest()->first();
                 if (!$code) {
                     return null;
                 }
                 $startDate = $code->pivot?->created_at;
                 $validityDays = $code->validity_days ?? 0;
-                $endDate =  Carbon::parse($startDate)->addDays($validityDays);
+                $endDate = Carbon::parse($startDate)->addDays($validityDays);
                 return $endDate->format('Y-m-d H:i:s');
             }),
             'image' => $this->image,
         ];
     }
+
     private function getSubscribersCount(): int
     {
         return ($this->coach_subscriptions_count ?? 0)
@@ -82,6 +84,7 @@ class UserResource extends JsonResource
             + ($this->dietitian_subscriptions_count ?? 0)
             + ($this->psychologist_subscriptions_count ?? 0);
     }
+
     private function shouldShowSubscribersCount(): bool
     {
         $roles = $this->roles?->pluck('name')?->toArray() ?? [];
