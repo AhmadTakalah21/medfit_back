@@ -20,7 +20,9 @@ class SubscriptionController extends Controller
     public function __construct(
         protected SubscriptionService $subscriptionService,
         // protected FirebaseService $firebaseService,
-    ) {}
+    )
+    {
+    }
 
     /**
      * Get all subscriptions with pagination
@@ -59,7 +61,7 @@ class SubscriptionController extends Controller
                 $user->level_id = $data['level_id'];
                 $user->status = UserStatusEnum::ACTIVE->value;
                 $user->save();
-oc
+
                 // Check if coach exists and has coach role (if provided)
                 if (isset($data['coach_id'])) {
                     $coach = User::role('coach')->find($data['coach_id']);
@@ -105,22 +107,22 @@ oc
                 if ($existingSubscription) {
                     // Update existing subscription
                     $existingSubscription->update([
-                        'coach_id'     => $data['coach_id']     ?? $existingSubscription->coach_id,
+                        'coach_id' => $data['coach_id'] ?? $existingSubscription->coach_id,
                         'dietitian_id' => $data['dietitian_id'] ?? $existingSubscription->dietitian_id,
-                        'doctor_id'    => $data['doctor_id']    ?? $existingSubscription->doctor_id,
+                        'doctor_id' => $data['doctor_id'] ?? $existingSubscription->doctor_id,
                         'psychologist_id' => $data['psychologist_id'] ?? $existingSubscription->psychologist_id,
-                        'status'       => $data['status']       ?? $existingSubscription->status,
+                        'status' => $data['status'] ?? $existingSubscription->status,
                     ]);
                     $subscription = $existingSubscription->fresh(['user.information', 'coach', 'dietitian', 'doctor', 'psychologist']);
                 } else {
                     // Create new subscription
                     $subscription = Subscription::create([
-                        'user_id'      => $data['user_id'],
-                        'coach_id'     => $data['coach_id']     ?? null,
+                        'user_id' => $data['user_id'],
+                        'coach_id' => $data['coach_id'] ?? null,
                         'dietitian_id' => $data['dietitian_id'] ?? null,
-                        'doctor_id'    => $data['doctor_id']    ?? null,
+                        'doctor_id' => $data['doctor_id'] ?? null,
                         'psychologist_id' => $data['psychologist_id'] ?? null,
-                        'status'       => $data['status']       ?? 1, // Default to active
+                        'status' => $data['status'] ?? 1, // Default to active
                     ]);
 
                     $this->sendNotifications($request, $user);
