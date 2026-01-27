@@ -117,7 +117,7 @@ class SubscriptionController extends Controller
                 } else {
                     // Create new subscription
                     $subscription = Subscription::create([
-                        'user_id' => $data['user_id'],
+                        'user_id' => $userId,
                         'coach_id' => $data['coach_id'] ?? null,
                         'dietitian_id' => $data['dietitian_id'] ?? null,
                         'doctor_id' => $data['doctor_id'] ?? null,
