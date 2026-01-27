@@ -94,7 +94,7 @@ class SubscriptionController extends Controller
                 }
 
                 // Check if subscription already exists for this user
-                $existingSubscription = Subscription::where('user_id', $data['user_id'])->first();
+                $existingSubscription = Subscription::where('user_id', $userId)->first();
 
                 // if ($user->fcm_token != null) {
                 //     $this->firebaseService->sendToToken(
