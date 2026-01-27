@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -23,9 +24,19 @@ class Code extends Model
     {
         return $this->belongsToMany(User::class)->withTimestamps()->withPivot('status');
     }
+
     public function scopeSearch($query, $value)
     {
         return $query->where('code', 'like', "%{$value}%")
             ->orWhere('status', 'like', "%{$value}%");
+    }
+
+    public function isValid(): bool
+    {
+        $expireDate = Carbon::parse($this->created_at)->addDays($this->validity_days);
+        if ($expireDate->lessThan(now())) {
+            return false;
+        }
+        return true;
     }
 }

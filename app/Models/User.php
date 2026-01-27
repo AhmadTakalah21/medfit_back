@@ -3,6 +3,8 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserStatusEnum;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,13 +12,16 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Traits\HasRoles;
 use Laravel\Sanctum\HasApiTokens;
+use function Pest\Laravel\get;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, HasApiTokens, HasRoles;
+
     protected $guard_name = 'web';
 
     /**
@@ -82,6 +87,7 @@ class User extends Authenticatable
     {
         return $this->levels->last();
     }
+
     public function levels()
     {
         return $this->belongsToMany(Level::class, 'user_levels')
@@ -180,12 +186,14 @@ class User extends Authenticatable
             ->orWhere('email', 'like', "%{$value}%")
             ->orWhere('phone', 'like', "%{$value}%");
     }
+
     public function scopeRole($query, $role)
     {
         return $query->whereHas('roles', function ($q) use ($role) {
             $q->where('name', $role);
         });
     }
+
     public function scopeEmployeeId($query, $id)
     {
         return $query->whereHas('subscriptions', function ($q) use ($id) {
@@ -200,6 +208,7 @@ class User extends Authenticatable
     {
         return $this->hasOne(Report::class, 'user_id');
     }
+
     public function codes()
     {
         return $this->belongsToMany(Code::class)
@@ -207,4 +216,17 @@ class User extends Authenticatable
             ->withTimestamps()
             ->withPivot('status');
     }
+
+    public function status(): Attribute
+    {
+        return Attribute::make(
+            get: function ($value) {
+                $code = $this->codes()->latest()->first();
+                if ($code && !$code->isValid())
+                    return UserStatusEnum::EXPIRED;
+                return $value;
+            }
+        );
+    }
+
 }
