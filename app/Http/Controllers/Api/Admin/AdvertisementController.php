@@ -12,7 +12,9 @@ use Illuminate\Http\Request;
 
 class AdvertisementController extends Controller
 {
-    public function __construct(private AdvertisementService $advertisementService) {}
+    public function __construct(private AdvertisementService $advertisementService)
+    {
+    }
 
     /**
      * Display a listing of the resource.
@@ -49,7 +51,7 @@ class AdvertisementController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateAdvertisementRequest $request, Advertisement $advertisement)
+    public function update($advertisement, UpdateAdvertisementRequest $request)
     {
         return $this->dataSuccessResponse(
             __('messages.updated'),

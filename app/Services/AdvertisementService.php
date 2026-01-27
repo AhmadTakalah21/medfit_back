@@ -49,9 +49,10 @@ class AdvertisementService
         return $advertisement;
     }
 
-    public function update(Advertisement $advertisement, $data)
+    public function update($advertisement, $data)
     {
         return DB::transaction(function () use ($advertisement, $data) {
+            $advertisement = $this->show($advertisement);
 
             if (isset($data['type'])) {
                 $advertisement->type = $data['type'];
@@ -66,6 +67,7 @@ class AdvertisementService
                 deleteFromPublic($advertisement->image_path);
                 $advertisement->image_path = uploadToPublic($data['image'], 'advertisements');
             }
+
             $advertisement->save();
             $advertisement->syncTranslations($data, ['title', 'description'], true);
             forgetCacheByPrefix('advertisements_');
