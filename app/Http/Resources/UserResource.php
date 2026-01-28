@@ -21,12 +21,8 @@ class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         $medical_consultations_num = 0;
-        if (!$this->hasRole('psychologist') && !$this->hasRole('doctor')) {
-            if ($this->hasRole('user')) {
-                $medical_consultations_num = $this->subscriptions->count();
-            } else {
-                $medical_consultations_num = null;
-            }
+        if ($this->hasRole('user')) {
+            $medical_consultations_num = $this->consultation->count();
         } else {
             $relation = $this->hasRole('psychologist')
                 ? $this->psychologistConsultation
