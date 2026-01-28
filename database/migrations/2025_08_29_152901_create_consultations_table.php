@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->id();
             $table->foreignId('doctor_id')->nullable()->constrained('users')->onDelete('set null');
             $table->foreignId('psychologist_id')->nullable()->constrained('users')->onDelete('set null');
-            $table->foreignId('user_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->string('medical_consultation');
             $table->timestamps();
         });

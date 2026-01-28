@@ -12,10 +12,10 @@ return new class extends Migration {
     {
         Schema::create('subscriptions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users', 'id');
-            $table->foreignId('coach_id')->nullable()->constrained('users', 'id');
-            $table->foreignId('dietitian_id')->nullable()->constrained('users', 'id');
-            $table->foreignId('psychologist_id')->nullable()->constrained('users', 'id');
+            $table->foreignId('user_id')->constrained('users', 'id')->cascadeOnDelete();
+            $table->foreignId('coach_id')->nullable()->constrained('users', 'id')->onDelete('set null');
+            $table->foreignId('dietitian_id')->nullable()->constrained('users', 'id')->onDelete('set null');
+            $table->foreignId('psychologist_id')->nullable()->constrained('users', 'id')->onDelete('set null');
             $table->tinyInteger('status')->default(0);
             $table->timestamps();
         });
