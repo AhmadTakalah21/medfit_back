@@ -13,6 +13,7 @@ use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Illuminate\Session\TokenMismatchException;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -34,11 +35,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'check.role' => \App\Http\Middleware\CheckRole::class,
             'valid.code' => \App\Http\Middleware\EnsureValidCode::class,
-
         ]);
 
         $middleware->group('api', [
             \App\Http\Middleware\SetLocale::class,
+            SubstituteBindings::class,
+
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
