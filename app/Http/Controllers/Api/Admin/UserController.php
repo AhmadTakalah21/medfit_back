@@ -65,7 +65,7 @@ class UserController extends Controller
     //        $data = UserResource::make($user);
     //        return $this->dataSuccessResponse(__('messages.updated'), $data);
     //    }
-    public function update(UpdateUserUserRequest $request, $user)
+    public function update(UpdateUserUserRequest $request, User $user)
     {
         return $this->dataSuccessResponse(
             __('messages.updated'),

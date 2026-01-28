@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Notifications\NewUserRegisteredNotification;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Spatie\Permission\Models\Role;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -19,6 +20,7 @@ class UserService
         $users = User::withoutRole('admin')->latest()->paginate($num);
         return $users;
     }
+
     public function getUsers($filters, $request)
     {
         // dd(User::query()->find(59));
@@ -78,10 +80,9 @@ class UserService
         $user = User::whereId($id)->update($data);
         return $user;
     }
-    public function updateUser($user, $data)
-    {
-        $user = User::findOrFail($user);
 
+    public function updateUser(User $user, $data)
+    {
         $levelChanged = isset($data['level_id']) && $user->level_id != $data['level_id'];
 
         $user->update([
@@ -94,6 +95,9 @@ class UserService
             'level_id' => $data['level_id'] ?? $user->level_id,
             'status' => $data['status'] ?? $user->status,
         ]);
+        if (!empty($data['role'])) {
+            $user->roles()->sync(Role::query()->where('name', $data['role'])->pluck('id')->toArray());
+        }
 
         //        return $user->load('currentLevel');
 
@@ -104,6 +108,7 @@ class UserService
 
         return $user;
     }
+
     public function destroy(string $id)
     {
         return User::whereId($id)->delete();

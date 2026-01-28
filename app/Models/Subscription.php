@@ -17,10 +17,6 @@ class Subscription extends Model
         'doctor_id',
         'status',
         'psychologist_id'
-        // 'start_date',
-        // 'end_date',
-        // 'duration',
-        // 'price',
     ];
 
     protected $casts = [

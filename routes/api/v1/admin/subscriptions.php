@@ -32,5 +32,5 @@ Route::controller(SubscriptionController::class)
         // Get available users for assignment
         Route::get('/users/list', 'getUsers')->name('users.list');
 
-        Route::post('/change-status/{id}' , 'changeStatus')->name('change.state');
+        Route::post('/change-status/{id}', 'changeStatus')->name('change.state');
     });
