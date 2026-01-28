@@ -75,9 +75,9 @@ class AdvertisementService
         });
     }
 
-    public function destroy($advertisement)
+    public function destroy(Advertisement $advertisement)
     {
-        $this->show($advertisement)->delete();
+        $advertisement->delete();
         forgetCacheByPrefix('advertisements_');
         return true;
     }

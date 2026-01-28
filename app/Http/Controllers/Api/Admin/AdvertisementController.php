@@ -62,7 +62,7 @@ class AdvertisementController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($advertisement)
+    public function destroy(Advertisement $advertisement)
     {
         $delete = $this->advertisementService->destroy($advertisement);
         if ($delete == 0)

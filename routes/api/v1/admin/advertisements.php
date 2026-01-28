@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Admin\AdvertisementController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 
 Route::controller(AdvertisementController::class)
     ->prefix('/v1/admin/advertisements')

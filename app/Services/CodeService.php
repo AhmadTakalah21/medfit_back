@@ -41,9 +41,9 @@ class CodeService
         return $code->fresh();
     }
 
-    public function destroy(Code  $code)
+    public function destroy($code)
     {
-        $code->delete();
+        Code::query()->findOrFail($code)->delete();
         forgetCacheByPrefix('admin.codes_');
         return true;
     }

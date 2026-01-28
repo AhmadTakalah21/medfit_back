@@ -12,7 +12,9 @@ use Illuminate\Http\Request;
 
 class CodeController extends Controller
 {
-    public function __construct(private CodeService $codeService) {}
+    public function __construct(private CodeService $codeService)
+    {
+    }
 
     /**
      * Display a listing of the resource.
@@ -38,7 +40,7 @@ class CodeController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Code  $code)
+    public function show(Code $code)
     {
         $data = CodeResource::make($code);
         return $this->dataSuccessResponse(__('messages.done'), $data);
@@ -47,7 +49,7 @@ class CodeController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Code  $code, UpdateCodeRequest $request)
+    public function update(Code $code, UpdateCodeRequest $request)
     {
         $data = $request->validated();
         $user = $this->codeService->update($code, $data);
@@ -59,7 +61,7 @@ class CodeController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Code $code)
+    public function destroy($code)
     {
         $delete = $this->codeService->destroy($code);
         if (!$delete)
