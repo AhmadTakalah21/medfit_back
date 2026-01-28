@@ -15,7 +15,7 @@ Route::controller(UserController::class)
         Route::post('/', 'store')->name('store');
         Route::get('/{id}', 'show')->name('show');
         Route::put('/{user}', 'update')->name('update');
-        Route::delete('/{id}', 'destroy')->name('destroy');
+        Route::delete('/{user}', 'destroy')->name('destroy');
     });
 
 Route::controller(CoachController::class)

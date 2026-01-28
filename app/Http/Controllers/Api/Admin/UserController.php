@@ -18,7 +18,9 @@ use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
-    public function __construct(private UserService $userService, private SubscriptionService $subscriptionService) {}
+    public function __construct(private UserService $userService, private SubscriptionService $subscriptionService)
+    {
+    }
 
     /**
      * Display a listing of the resource.
@@ -74,9 +76,9 @@ class UserController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(User $user)
     {
-        $delete = $this->userService->destroy($id);
+        $delete = $user->delete();
         if ($delete == 0)
             return $this->errorResponse(__('messages.general_error'), '', 400);
         return $this->successResponse(__('messages.deleted'));
