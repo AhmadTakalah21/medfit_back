@@ -15,7 +15,9 @@ class ConsultationController extends Controller
 {
     use ResponseTrait;
 
-    public function __construct(protected ConsultationService $consultationService) {}
+    public function __construct(protected ConsultationService $consultationService)
+    {
+    }
 
     public function index()
     {
@@ -26,9 +28,9 @@ class ConsultationController extends Controller
         );
     }
 
-    public function store(AddConsultationRequest $request ,int $userId)
+    public function store(AddConsultationRequest $request, int $userId)
     {
-        $consultation = $this->consultationService->create($request->validated() , $userId);
+        $consultation = $this->consultationService->create($request->validated(), $userId);
         return $this->dataSuccessResponse(__('messages.done'), $consultation);
     }
 
@@ -37,7 +39,9 @@ class ConsultationController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return $this->successResponse(
+            $this->consultationService->getById($id),
+        );
     }
 
     public function update(Request $request, string $id)

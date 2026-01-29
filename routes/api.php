@@ -90,6 +90,7 @@ require __DIR__ . '/api/v1/doctor/Reports.php';
 require __DIR__ . '/api/v1/psychologist/Reports.php';
 require __DIR__ . '/api/v1/coach/Reports.php';
 
+require __DIR__ . '/api/v1/admin/consultations.php';
 
 Route::group(['middleware' => ['auth:sanctum', 'role:admin']], function () {
     Route::apiResource('user', UserController::class);

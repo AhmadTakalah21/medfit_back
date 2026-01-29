@@ -13,8 +13,12 @@ class ConsultationService
         $user = Auth::user();
 
         $consultation = Consultation::with(['user', 'doctor', 'psychologist'])
-            ->where('doctor_id', $user->id)
-            ->orWhere('psychologist_id', $user->id)
+            ->when($user->hasAnyRole(['doctor', 'psychologist']), function ($query) use ($user) {
+                $query->where(function ($query) use ($user) {
+                    $query->where('doctor_id', $user->id)
+                        ->orWhere('psychologist_id', $user->id);
+                });
+            })
             ->paginate(10);
 
         return $consultation;
@@ -38,5 +42,10 @@ class ConsultationService
             ->create($data);
 
         return $consultation;
+    }
+
+    public function getById($id)
+    {
+        return Consultation::with(['user', 'doctor', 'psychologist'])->findOrFail($id);
     }
 }

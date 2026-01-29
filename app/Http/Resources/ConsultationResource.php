@@ -19,6 +19,7 @@ class ConsultationResource extends JsonResource
 
         if ($user->hasRole('admin')) {
             return [
+                'id' => $this->id,
                 'user' => $this->user ?? new UserResource($this->user),
                 'doctor' => $this->doctor ?? new UserResource($this->docrore),
                 'psychologist' => $this->psychologist ?? new UserResource($this->psychologist),
