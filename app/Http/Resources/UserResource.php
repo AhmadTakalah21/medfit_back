@@ -55,6 +55,9 @@ class UserResource extends JsonResource
                 $this->shouldShowSubscribersCount(),
                 $this->getSubscribersCount()
             ),
+            'medical_consultations' => $this->whenLoaded('consultation', function () {
+                return $this->consultation->pluck('medical_consultation')->toArray();
+            }),
             'medical_consultations_num' => $medical_consultations_num,
             'code' => $this->whenLoaded('codes', function () {
                 return $this->codes->first()?->code;

@@ -37,7 +37,8 @@ class UserService
             ->with([
                 'information',
                 'subscription',
-                'codes'
+                'codes',
+                'consultation'
                 // 'coachSubscriptions',
                 // 'doctorSubscriptions',
                 // 'dietitianSubscr iptions'
@@ -53,7 +54,6 @@ class UserService
         }
 
         return $query->paginate($request->per_page);
-        //        });
     }
 
     public function create($data)
