@@ -94,7 +94,7 @@ class ReportService
     {
         $user = User::query()->findOrFail($id);
 
-        $report = Report::query()->where('user_id', $user->id)->first();
+        $report = Report::query()->where('user_id', $user->id)->get();
 
         return $report;
     }
