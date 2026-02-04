@@ -14,7 +14,9 @@ class ReportController extends Controller
 {
     use ResponseTrait;
 
-    public function __construct(protected ReportService $reportService) {}
+    public function __construct(protected ReportService $reportService)
+    {
+    }
 
     public function index()
     {
@@ -31,12 +33,12 @@ class ReportController extends Controller
     {
         $report = $this->reportService->show($id);
         if ($report) {
-            return  $this->dataSuccessResponse(
+            return $this->dataSuccessResponse(
                 'success',
-                new ReportResource($report),
+                ReportResource::collection($report),
             );
         }
-        return  $this->notFoundResponse(error_number: 10);
+        return $this->notFoundResponse(error_number: 10);
     }
 
     public function update(Request $request, string $id)
