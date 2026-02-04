@@ -24,6 +24,10 @@ class ReportResource extends JsonResource
             'behavior_evaluation' => $this->behavior_evaluation,
             'current_weight' => $this->current_weight,
             'received_plans_count' => $this->received_plans_count,
+            'coach_id' => $this->coach_id,
+            'doctor_id' => $this->doctor_id,
+            'dietitian_id' => $this->dietitian_id,
+            'psychologist_id' => $this->psychologist_id
         ];
     }
 }
