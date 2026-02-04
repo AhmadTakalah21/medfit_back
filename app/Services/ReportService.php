@@ -11,6 +11,7 @@ class ReportService
 {
 
     public FirebaseService $firebase;
+
     public function __construct(FirebaseService $firebase)
     {
         $this->firebase = $firebase;
@@ -32,7 +33,6 @@ class ReportService
         $data['behavior_evaluation'] = $data['behavior'];
         $data['received_plans_count'] = $data['plans_count'];
 
-
         $foreignKey = match ($employee->getRoleNames()->first()) {
             'doctor' => 'doctor_id',
             'psychologist' => 'psychologist_id',
@@ -41,7 +41,7 @@ class ReportService
         };
 
         $data[$foreignKey] = $employee->id;
-        $report = $user->report;
+        $report = $user->report()->where($foreignKey, $employee->id)->first();
 
         $admin = User::whereHas('roles', function ($q) {
             $q->where('name', 'admin');
@@ -56,15 +56,15 @@ class ReportService
             );
         }
 
-        $notification =  Notification::create([
+        $notification = Notification::create([
             // 'title'       => $data['title'],
             // 'message'     => $data['message'],
             // 'image_url'   => $data['imageUrl'] ?? null,
             // 'data'        => $data['data'] ?? null,
-            'sender_id'   => user()->id,
+            'sender_id' => user()->id,
             'receiver_id' => $admin->id,
-            'send_at'     => now()->format('H:i'),
-            'is_sent'     => true,
+            'send_at' => now()->format('H:i'),
+            'is_sent' => true,
         ]);
 
         $notification->translations()->create([
