@@ -24,7 +24,7 @@ return [
     ],
     'new_report' => [
         'title' => 'New report !',
-        'body' => 'A new report has been sent to you',
+        'body' => 'A new report has been sent to you by user :user to customer :customer',
     ],
     'add_ponts' => [
         'title' => 'You Received Points!',

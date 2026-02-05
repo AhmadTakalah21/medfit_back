@@ -57,10 +57,6 @@ class ReportService
         }
 
         $notification = Notification::create([
-            // 'title'       => $data['title'],
-            // 'message'     => $data['message'],
-            // 'image_url'   => $data['imageUrl'] ?? null,
-            // 'data'        => $data['data'] ?? null,
             'sender_id' => user()->id,
             'receiver_id' => $admin->id,
             'send_at' => now()->format('H:i'),
@@ -70,7 +66,10 @@ class ReportService
         $notification->translations()->create([
             'locale' => 'ar',
             'title' => trans('notifications.new_report.title', [], 'ar'),
-            'message' => trans('notifications.new_report.body', [], 'ar'),
+            'message' => trans('notifications.new_report.body ', [
+                'customer' => $user->name,
+                'user' => $employee->name,
+            ], 'ar'),
         ]);
 
         $notification->translations()->create([

@@ -96,13 +96,6 @@ class SubscriptionController extends Controller
                 // Check if subscription already exists for this user
                 $existingSubscription = Subscription::where('user_id', $userId)->first();
 
-                // if ($user->fcm_token != null) {
-                //     $this->firebaseService->sendToToken(
-                //         token: $user->fcm_token,
-                //         title: 'اشعار جديد',
-                //         body: "تم فرزك الى موظف جديد",
-                //     );
-                // }
 
                 if ($existingSubscription) {
                     // Update existing subscription

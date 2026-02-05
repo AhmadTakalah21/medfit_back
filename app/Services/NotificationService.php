@@ -41,7 +41,6 @@ class NotificationService
     // }
     public function sendToUsers(array $data)
     {
-
         $usersQuery = User::whereNotNull('fcm_token');
 
         if (!empty($data['userIds'])) {
@@ -52,17 +51,14 @@ class NotificationService
         }
 
         $users = $usersQuery->get();
-
-        if (!isset($data['time']) ||  empty($data['time']))
+        if (empty($data['time']))
             foreach ($users as $user) {
-                Log::info(['after' => 'ddd']);
                 if ($user->roles[0]->name != 'user') {
                     continue;
                 }
                 $this->dispatchNotifications([$user], $data);
             }
         else {
-
             $this->storeScheduledNotification($data, $users);
         }
     }
@@ -92,8 +88,6 @@ class NotificationService
 
     protected function normalizeOffset(string $offset): string
     {
-
-
         $cleaned = preg_replace('/[^0-9:+.-]/', '', $offset);
 
 
@@ -106,36 +100,6 @@ class NotificationService
 
         return '+00:00';
     }
-    // public function sendToUsers(array $data)
-    // {
-    //     $usersQuery = User::whereNotNull('fcm_token');
-
-    //     if (!empty($data['userIds'])) {
-    //         $usersQuery->whereIn('id', $data['userIds']);
-    //     }
-
-    //     if (!empty($data['image'])) {
-    //         $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
-    //     }
-
-    //     $users = $usersQuery->get();
-
-    //     foreach ($users as $user) {
-    //         // الوقت بصيغة ساعة ودقيقة
-    //         $sendAtTime = $data['time'] ?? now()->format('H:i');
-
-    //         Notification::create([
-    //             'title'       => $data['title'],
-    //             'message'     => $data['message'],
-    //             'image_url'   => $data['imageUrl'] ?? null,
-    //             'data'        => $data['data'] ?? null,
-    //             'sender_id'   => user()->id,
-    //             'receiver_id' => $user->id,
-    //             'send_at'     => $sendAtTime, // نخزنها كنص ساعة:دقيقة
-    //             'is_sent'     => false
-    //         ]);
-    //     }
-    // }
 
     public function sendToSubscribers(array $data)
     {
@@ -150,7 +114,7 @@ class NotificationService
             $data['imageUrl'] = CustomNotification::handleImageUpload($data['image']);
         }
 
-        if (!isset($data['time']) ||  empty($data['time'])) {
+        if (!isset($data['time']) || empty($data['time'])) {
             $subscribers = $this->getSubscribers($subscriberIds);
             $this->dispatchNotifications($subscribers, $data);
         } else {
@@ -158,9 +122,10 @@ class NotificationService
             $this->storeScheduledNotification($data, $subscriberIds);
         }
     }
+
     public function getSubscribers($subscriptionIds)
     {
-        return  Subscription::whereIn('user_id', $subscriptionIds)
+        return Subscription::whereIn('user_id', $subscriptionIds)
             // ->whereHas('user', fn($q) => $q->whereNotNull('fcm_token'))
             ->with('user:id,name,fcm_token')
             ->get()
@@ -183,15 +148,13 @@ class NotificationService
                         []
                     );
                 }
-                $notification =  Notification::create([
-                    // 'title'       => $data['title'],
-                    // 'message'     => $data['message'],
-                    'image_url'   => $data['imageUrl'] ?? null,
-                    'data'        => $data['data'] ?? null,
-                    'sender_id'   => user()->id,
+                $notification = Notification::create([
+                    'image_url' => $data['imageUrl'] ?? null,
+                    'data' => $data['data'] ?? null,
+                    'sender_id' => user()->id,
                     'receiver_id' => $user->id,
-                    'send_at'     => now()->format('H:i'),
-                    'is_sent'     => true,
+                    'send_at' => now()->format('H:i'),
+                    'is_sent' => true,
                 ]);
 
                 $traslation->setTarget('ar');
@@ -208,11 +171,10 @@ class NotificationService
                     'message' => $traslation->translate($data['message']),
                 ]);
             } catch (Exception $e) {
-                Log::info($e->getMessage()  . ' file ' . $e->getFile() . ' line ' . $e->getLine());
+                Log::info($e->getMessage() . ' file ' . $e->getFile() . ' line ' . $e->getLine());
             }
         }
     }
-
 
 
     protected function storeScheduledNotification($data, $users)
@@ -223,15 +185,15 @@ class NotificationService
 
         foreach ($users as $user) {
             Notification::create([
-                'title'       => $data['title'],
-                'message'     => $data['message'],
-                'image_url'   => $data['imageUrl'] ?? null,
-                'data'        => $data['data'] ?? null,
-                'sender_id'   => user()->id,
+                'title' => $data['title'],
+                'message' => $data['message'],
+                'image_url' => $data['imageUrl'] ?? null,
+                'data' => $data['data'] ?? null,
+                'sender_id' => user()->id,
                 'receiver_id' => $user,
-                'send_at'     => $utcTime,
+                'send_at' => $utcTime,
                 'timezone_offset' => $normalizedOffset,
-                'is_sent'     => false,
+                'is_sent' => false,
             ]);
         }
     }
@@ -240,12 +202,14 @@ class NotificationService
     {
         return Notification::where('sender_id', user()->id)->orWhere('receiver_id', user()->id)->latest()->paginate($request->per_page);
     }
+
     public function getForDietitian($request)
     {
         $notifications = user()->notifications()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
 
         return $notifications;
     }
+
     public function getForCoach($request)
     {
         $notifications = user()->senderNotification()->latest()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);

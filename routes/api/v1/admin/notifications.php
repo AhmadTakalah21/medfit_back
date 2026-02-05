@@ -4,7 +4,6 @@ use App\Http\Controllers\Api\Admin\NotificationController;
 use Illuminate\Support\Facades\Route;
 
 
-
 Route::controller(NotificationController::class)
     ->prefix('/v1/admin/notifications')
     ->name('v1.admin.notifications.')
