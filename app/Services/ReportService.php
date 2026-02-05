@@ -81,7 +81,6 @@ class ReportService
                     'customer' => $user->name,
                     'user' => $employee->name,
                 ], $local),
-                data: ['id' => $notification->id],
             );
         }
 
