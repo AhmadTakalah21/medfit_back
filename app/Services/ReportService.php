@@ -66,7 +66,7 @@ class ReportService
         $notification->translations()->create([
             'locale' => 'ar',
             'title' => trans('notifications.new_report.title', [], 'ar'),
-            'message' => trans('notifications.new_report.body ', [
+            'message' => trans('notifications.new_report.body', [
                 'customer' => $user->name,
                 'user' => $employee->name,
             ], 'ar'),

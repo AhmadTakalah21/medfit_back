@@ -24,7 +24,7 @@ return [
     ],
     'new_report' => [
         'title' => 'تقرير جديد !',
-        'body' => 'تم انشاء تقرير جديد للمستخدم :customer من قبل :user',
+        'body' => 'تم انشاء تقرير جديد للمشترك :customer من قبل :user',
     ],
     'add_ponts' => [
         'title' => 'لقد تلقيت نقاط !',
