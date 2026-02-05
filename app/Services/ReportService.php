@@ -52,7 +52,10 @@ class ReportService
             $this->firebase->sendToToken(
                 $admin->fcm_token,
                 trans('notifications.new_report.title', [], $local),
-                trans('notifications.new_report.body', [], $local),
+                trans('notifications.new_report.body', [
+                    'customer' => $user->name,
+                    'user' => $employee->name,
+                ], $local),
             );
         }
 
