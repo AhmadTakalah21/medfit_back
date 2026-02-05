@@ -47,18 +47,6 @@ class ReportService
             $q->where('name', 'admin');
         })->first();
 
-        if ($admin->fcm_token != null) {
-            $local = $admin->locale ?? 'ar';
-            $this->firebase->sendToToken(
-                $admin->fcm_token,
-                trans('notifications.new_report.title', [], $local),
-                trans('notifications.new_report.body', [
-                    'customer' => $user->name,
-                    'user' => $employee->name,
-                ], $local),
-            );
-        }
-
         $notification = Notification::create([
             'sender_id' => user()->id,
             'receiver_id' => $admin->id,
@@ -78,9 +66,24 @@ class ReportService
         $notification->translations()->create([
             'locale' => 'en',
             'title' => trans('notifications.new_report.title', [], 'en'),
-            'message' => trans('notifications.new_report.title', [], 'en'),
+            'message' => trans('notifications.new_report.title', [
+                'customer' => $user->name,
+                'user' => $employee->name,
+            ], 'en'),
         ]);
 
+        if ($admin->fcm_token != null) {
+            $local = $admin->locale ?? 'ar';
+            $this->firebase->sendToToken(
+                $admin->fcm_token,
+                trans('notifications.new_report.title', [], $local),
+                trans('notifications.new_report.body', [
+                    'customer' => $user->name,
+                    'user' => $employee->name,
+                ], $local),
+                data: ['id' => $notification->id],
+            );
+        }
 
         if ($report == null) {
             $report = Report::query()
