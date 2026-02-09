@@ -10,6 +10,7 @@ use App\Notifications\CustomNotification;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Stichoza\GoogleTranslate\GoogleTranslate;
 
@@ -212,7 +213,9 @@ class NotificationService
 
     public function getForCoach($request)
     {
-        $notifications = user()->senderNotification()->latest()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
+        $user = Auth::user();
+        $notifications = Notification::query()->where('sender_id', $user->id)->orWhere('receiver_id', $user->id)->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
+//        $notifications = user()->senderNotification()->latest()->paginate(page: $request->page ?? 1, perPage: $request->per_page ?? 10);
         return $notifications;
     }
 

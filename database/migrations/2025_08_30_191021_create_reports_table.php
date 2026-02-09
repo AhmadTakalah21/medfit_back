@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -23,10 +22,10 @@ return new class extends Migration
             $table->string('behavior_evaluation');
             $table->decimal('current_weight', 10, 2);
             $table->integer('received_plans_count');
-            $table->foreignId('coach_id')->nullable()->constrained('users');
-            $table->foreignId('doctor_id')->nullable()->constrained('users');
-            $table->foreignId('psychologist_id')->nullable()->constrained('users');
-            $table->foreignId('dietitian_id')->nullable()->constrained('users');
+            $table->foreignId('coach_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->foreignId('doctor_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->foreignId('psychologist_id')->nullable()->constrained('users')->onDelete('set null');
+            $table->foreignId('dietitian_id')->nullable()->constrained('users')->onDelete('set null');
             $table->timestamps();
         });
     }

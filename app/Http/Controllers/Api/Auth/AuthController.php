@@ -21,7 +21,9 @@ use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    public function __construct(private AuthService $authService, private UserService $userService) {}
+    public function __construct(private AuthService $authService, private UserService $userService)
+    {
+    }
 
     public function logout()
     {

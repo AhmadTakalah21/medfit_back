@@ -31,7 +31,6 @@ class AuthService
 
     public function login($user, $data): mixed
     {
-        //
         if ($user && Hash::check($data['password'], $user->password)) {
             $tokenResult = $user->createToken('auth_token');
             $token = $tokenResult->plainTextToken;

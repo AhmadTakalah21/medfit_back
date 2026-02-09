@@ -277,7 +277,6 @@ class SubscriptionController extends Controller
             'data' => [],
         ];
 
-
         $recipientIds = array_filter([
             $request->coach_id,
             $request->dietitian_id,
@@ -285,9 +284,7 @@ class SubscriptionController extends Controller
             $request->psychologist_id,
         ], fn($id) => $id !== null);
 
-
         $users = User::whereIn('id', $recipientIds)->get();
-
 
         app(NotificationService::class)->dispatchNotifications($users, $notificationData);
     }

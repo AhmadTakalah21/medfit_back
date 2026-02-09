@@ -23,7 +23,6 @@ class IngredientResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        Log::info($this->quantity);
         return [
             'id' => $this->id,
             'name' => $this->name,
